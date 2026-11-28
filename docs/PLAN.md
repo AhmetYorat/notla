@@ -1,0 +1,178 @@
+# BANÜ Not Paylaşım — Ekip Planı
+
+> IEEE BANÜ CS teknik ekibi · 4 kişi · Son güncelleme: 28 Kasım 2026
+
+## 1. Ne yapıyoruz?
+
+Bandırma Onyedi Eylül Üniversitesi öğrencilerinin ders notlarını paylaştığı, **sadece BANÜ öğrencilerine açık** bir web platformu.
+
+**MVP kapsamı**
+
+- Sadece `@ogr.bandirma.edu.tr` öğrenci maili ile giriş (şifresiz, mailden gelen link/kod). Personel mailleri MVP'de yok
+- Fakülte → bölüm → program → ders yapısı (Bologna kataloğundan hazır gelir)
+- Not yükleme (PDF / görsel), derse göre listeleme, arama, önizleme, indirme
+- Yükleyenin **gerçek adı** notta görünür (profilde ad-soyad zorunlu)
+- "Bu notu raporla" + admin paneli
+- "Dersimi bulamadım" → ders önerisi, admin onayı
+
+**MVP dışı (sonra):** yorum, puanlama, bildirim, profil sayfaları, mobil uygulama.
+
+**Teknoloji:** Next.js 16 (App Router, `src/`) · Tailwind 4 · Supabase (Postgres + Auth + RLS) · Cloudflare R2 (dosyalar) · Vercel. Hepsi ücretsiz katman.
+
+> ⚠️ Bu Next.js sürümü alıştığımızdan farklı olabilir (örn. `middleware.ts` artık `proxy.ts`). Kod yazmadan önce `node_modules/next/dist/docs/` altındaki ilgili rehberi okuyun.
+
+## 2. Takvim
+
+| Dönem | Hedef |
+|---|---|
+| **Hafta 0** · 30 Kas – 6 Ara | Sözleşme PR'ı (bkz. §4), herkesin ortamı kurulu |
+| **Aralık** · 7 – 31 Ara | Herkes kendi dilimini sahte verilerle uçtan uca bitirir |
+| **Ocak** · finaller | Yavaş mod: sadece küçük düzeltmeler, zorunlu iş yok |
+| **Şubat başı** · tatil | Entegrasyon haftası (sahteleri kaldır), kapalı test, ekipçe 30–50 not yükle |
+| **Bahar dönemi başı** | 🚀 Yayın — kulüp tanıtımlarıyla duyuru |
+| **Bahar vizelerine kadar** | Geri bildirimle iyileştirme |
+
+## 3. Bağımsız çalışma kuralları
+
+Amaç: **"X'in şunu bitirmesini bekliyorum" cümlesi hiç kurulmasın.**
+
+1. **Herkes bir özelliğin baştan sona sahibi (dikey dilim).** Sayfası, veritabanı tablosu, güvenlik kuralları (RLS) ve testi aynı kişide. "Biri frontend, biri backend" bölüşümü yok, çünkü bekleme orada başlar.
+2. **Önce sözleşme, sonra kod.** Hafta 0'da tablolar, tipler ve paylaşılan fonksiyonların imzaları tek bir PR ile `main`'e girer. Ondan sonra herkes bu imzalara göre yazar, içinin dolmasını beklemez.
+3. **Her bağımlılığın sahte bir yedeği var.** Başkasının işi hazır değilse sahte sürümü kullanırsın (bkz. §5). Gerçeği geldiğinde imza aynı olduğu için kodun değişmez.
+4. **Klasör sahipliği.** Herkes kendi klasörlerine yazar. Başkasının klasöründe değişiklik gerekiyorsa sahibine sorulur veya PR'da sahibi reviewer yapılır. Bu sayede merge conflict neredeyse hiç olmaz.
+5. **Herkesin kendi veritabanı var.** Herkes Supabase'i yerelde çalıştırır (Supabase CLI + Docker). Şema değişiklikleri repodaki migration dosyalarıyla paylaşılır. Docker çalıştıramayan için ortak bir "dev" Supabase projesi açılır.
+6. **1 gün kuralı.** Bir şey seni 1 günden fazla bloke ediyorsa sahte sürümle devam et ve kanala yaz. Bekleyerek geçen gün yok.
+
+## 4. Kim neyin sahibi?
+
+| | **Kişi A** — Giriş & Profil | **Kişi B** — Ders Kataloğu | **Kişi C** — Notlar | **Kişi D** — Moderasyon & Arayüz |
+|---|---|---|---|---|
+| **İsim** | _______ | _______ | _______ | _______ |
+| **Sayfalar** | `/giris`, `/auth/*`, `/profil` | `/dersler` (göz at + ara), `/ders-oner`, `/admin/ders-talepleri` | `/dersler/[kod]` (dersin notları), `/notlar/[id]`, `/yukle` | `/` (ana sayfa), ortak layout + menü, `/admin`, `/admin/raporlar`, `/kullanim-sartlari`, `/kvkk` |
+| **Tablolar** | `profiles` | `faculties`, `departments`, `programs`, `courses`, `program_courses`, `course_requests` | `notes` + R2 bucket | `reports` |
+| **Ortak kod** | `src/lib/auth.ts`, `src/proxy.ts` | `src/lib/catalog.ts`, `<CoursePicker>` | `src/lib/notes.ts` | `src/components/ui/*`, `<ReportButton>` |
+| **Ekstra** | Mail gönderimi (Supabase + Resend SMTP), alan adı kısıtı | Bologna seed script'i (`scripts/seed-bologna`) | R2 yükleme/indirme yetkisi, dosya tipi/boyut kontrolü, önizleme | Tasarım dili, mobil görünüm, yasal metinler |
+
+**Sen (proje sorumlusu)** bu dört kişiden biri olarak kendi dilimini yaparken ek olarak: Hafta 0 sözleşme PR'ını hazırlar, PR'ları inceler ve haftalık toplantıyı yönetirsin.
+
+## 5. Sözleşmeler (Hafta 0 PR'ı)
+
+Bu PR `main`'e girdiği anda dört kişi de birbirini beklemeden çalışabilir. İçeriği:
+
+### 5.1 Veritabanı şeması
+
+Her sahibin tabloları **kendi migration dosyasında** durur (`supabase/migrations/..._a_profiles.sql` gibi). Hafta 0'da sadece kolonlar tanımlanır. RLS kurallarını her sahip kendi dilimi içinde yazar.
+
+| Tablo | Sahip | Önemli kolonlar |
+|---|---|---|
+| `profiles` | A | `id` (= auth kullanıcı), `full_name` (zorunlu, gerçek ad), `program_id?`, `role` (`user`/`admin`) |
+| `faculties` | B | `id`, `name` |
+| `departments` | B | `id`, `faculty_id`, `name` |
+| `programs` | B | `id`, `department_id`, `name`, `level` (`onlisans`/`lisans`) |
+| `courses` | B | `id`, `code` (tekil, örn. `YMM4123`), `name` |
+| `program_courses` | B | `program_id`, `course_id`, `semester` — ortak dersler (FIZ1101 gibi) tek kayıt olur |
+| `course_requests` | B | `id`, `code`, `name`, `requested_by`, `status` |
+| `notes` | C | `id`, `course_id`, `uploader_id`, `title`, `description?`, `term` (örn. `2026-Güz`), `instructor?`, `file_path`, `file_type`, `file_size`, `status` (`active`/`hidden`) |
+| `reports` | D | `id`, `note_id`, `reporter_id`, `reason`, `details?`, `status` (`open`/`resolved`) |
+
+`notes.status` kolonu D'nin "notu gizle" işi için baştan konur. Adminin bu kolonu güncelleyebilmesini sağlayan RLS kuralını C yazar, D sadece kullanır.
+
+### 5.2 Paylaşılan fonksiyonlar ve sahte sürümleri
+
+| Sağlayan | İmza | Hafta 0'daki sahte sürüm |
+|---|---|---|
+| A | `getCurrentUser(): Promise<CurrentUser \| null>`<br>`requireUser()` / `requireAdmin()` | `.env.local` içindeki `DEV_FAKE_USER=student` veya `admin` ile sabit bir kullanıcı döner |
+| B | `getCourseByCode(code)`, `searchCourses(query)`<br>`<CoursePicker onSelect={...} />` | `seed/fixtures/courses.json` içindeki ~10 elle yazılmış dersten okur (YMM4123 dahil) |
+| C | `listNotesByCourse(courseId)`, `getNote(id)`, `setNoteStatus(id, status)` | Fixture'dan birkaç sahte not döner |
+| D | `<Button>`, `<Input>`, `<Card>`, `<ReportButton noteId />` | Düz Tailwind ile sade hâlleri. Sonra D içlerini güzelleştirir, **prop'lar değişmez** |
+
+Kurallar:
+- Tipler `src/lib/types.ts` dosyasında tek yerde durur.
+- Sahte veriden gerçeğe geçiş **sadece fonksiyonun içini** değiştirir. Çağıran kod değişmez.
+- Bir imza değişecekse önce kanalda konuşulur, sonra tek bir küçük PR ile yapılır.
+
+### 5.3 Proje iskeleti
+
+- Klasör yapısı (§4'teki sayfalar boş `page.tsx` olarak)
+- Supabase istemci kurulumu, `.env.example` (Supabase + R2 anahtarları)
+- Yerel Supabase kurulumu için README adımları
+- CI: her PR'da `lint` + `typecheck` + `build`
+
+## 6. Kişi bazlı yol haritası
+
+Her kişinin işleri **sırayla** yazıldı. Hiçbir madde başkasının bitirmesini gerektirmiyor.
+
+**Kişi A — Giriş & Profil**
+1. Supabase Auth ile mailden link/kod ile giriş
+2. Sadece `@ogr.bandirma.edu.tr` kabul (hem arayüzde hem sunucuda)
+3. Resend (veya benzeri) SMTP bağlantısı. Supabase'in kendi mail limiti çok düşük
+4. `proxy.ts` ile giriş yapmamış kullanıcıyı `/giris`'e yönlendirme
+5. İlk girişte ad-soyad (zorunlu) ve program seçtiren kısa profil ekranı
+6. `profiles` RLS: herkes kendi profilini düzenler, isimler giriş yapmış herkese görünür
+
+**Kişi B — Ders Kataloğu**
+1. Bologna seed script'i: her programın son 3–4 müfredatını çeker, koda göre birleştirir, seçmeli grup satırlarını (`BLMSEC3.YY` gibi) atar, sonucu `seed/courses.json`'a yazar. İstekler arası bekleme konur, tek seferlik çalışır
+2. Fakülte → program → ders göz atma sayfası
+3. Ders kodu/adıyla arama (Türkçe karakter duyarsız: "fizik" = "FİZİK")
+4. `<CoursePicker>` bileşeni (C'nin yükleme formunda kullanılacak)
+5. "Dersimi bulamadım" formu + admin onay sayfası
+
+**Kişi C — Notlar**
+1. Cloudflare R2 ile yükleme: bucket **private** olur. Sunucu, giriş kontrolünden sonra kısa ömürlü yükleme linki (presigned URL) üretir, tarayıcı dosyayı doğrudan R2'ye gönderir. Sadece PDF/JPG/PNG, **en fazla 20 MB** (hem istemcide hem sunucuda kontrol)
+   - R2, Supabase'in RLS kurallarını bilmez. Bu yüzden indirme de sunucudan geçer: not `active` ve kullanıcı giriş yapmışsa kısa ömürlü bir indirme linki verilir. R2 anahtarları asla tarayıcıya gitmez
+2. `/yukle` formu (ders seçimi için `<CoursePicker>`)
+3. `/dersler/[kod]`: dersin bilgisi + notları, yeniden eskiye
+4. `/notlar/[id]`: önizleme, indirme, yükleyen adı, `<ReportButton>`
+5. `notes` RLS: `active` notları giriş yapmış herkes görür, kullanıcı sadece kendi notunu düzenler/siler, admin `status` değiştirebilir
+
+**Kişi D — Moderasyon & Arayüz**
+1. Ortak layout, üst menü, renk/tipografi kararları, `components/ui`
+2. Ana sayfa (son yüklenenler, popüler dersler, arama kutusu)
+3. `<ReportButton>` + `reports` tablosu ve RLS
+4. `/admin/raporlar`: açık raporlar, "notu gizle", "raporu kapat"
+5. Kullanım şartları + KVKK aydınlatma metni + telif kaldırma talebi açıklaması
+6. Mobil görünüm turu (bütün sayfalar, Şubat'ta)
+
+## 7. Entegrasyon (Şubat başı)
+
+Sahte sürümlerin gerçekleriyle değiştirildiği tek hafta. Sıra:
+
+1. A'nın gerçek `getCurrentUser`'ı → `DEV_FAKE_USER` kaldırılır
+2. B'nin gerçek seed'i → fixture dersler kaldırılır
+3. C'nin gerçek notları + D'nin raporlama akışı uçtan uca test edilir
+4. Kulüpten 10–20 kişiyle kapalı test
+
+İmzalar Hafta 0'dan beri aynı kaldığı için bu hafta büyük kod değişikliği değil, **ayar ve test haftası** olmalı.
+
+## 8. Git ve PR düzeni
+
+- `main` korumalı, doğrudan push yok
+- Branch adı: `<isim>/<kısa-konu>` (örn. `elif/upload-form`)
+- Küçük PR'lar (ideal: 1–2 günlük iş). En az 1 onay. Başka birinin klasörüne dokunuyorsa o kişi onaylar
+- CI yeşil olmadan merge yok
+- Migration dosyaları asla sonradan düzenlenmez. Değişiklik yeni bir migration ile yapılır
+
+## 9. Haftalık ritim
+
+- **Haftada 1 kez, 20 dk:** herkes 3 soruya cevap verir: Ne bitti? Bu hafta ne yapacağım? Beni bloke eden bir şey var mı?
+- Bloke olan → §3'teki 1 gün kuralı
+- Ocak'ta toplantı iki haftada bire iner
+
+## 10. "Bitti" ne demek?
+
+Bir iş şu durumda bitmiş sayılır:
+- `main`'e merge edilmiş ve CI yeşil
+- Telefonda da düzgün görünüyor
+- RLS kuralı yazılmış ve "başkasının verisine erişemiyorum" diye elle denenmiş
+- Sahte veriyle de, (varsa) gerçek veriyle de çalışıyor
+
+## 11. Kararlar
+
+**Verilen (28 Kasım 2026)**
+- Görünen ad: **gerçek ad** (ad-soyad zorunlu)
+- Giriş: **sadece öğrenci** (`@ogr.bandirma.edu.tr`), personel MVP'de yok
+- Dosya deposu: **Cloudflare R2** (private bucket, presigned URL)
+- Maksimum dosya boyutu: **20 MB**
+
+**Açık**
+- [ ] Projenin adı ve alan adı
