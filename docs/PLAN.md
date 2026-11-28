@@ -50,7 +50,7 @@ Amaç: **"X'in şunu bitirmesini bekliyorum" cümlesi hiç kurulmasın.**
 | **İsim** | _______ | _______ | _______ | _______ |
 | **Sayfalar** | `/giris`, `/auth/*`, `/profil` | `/dersler` (göz at + ara), `/ders-oner`, `/admin/ders-talepleri` | `/dersler/[kod]` (dersin notları), `/notlar/[id]`, `/yukle` | `/` (ana sayfa), ortak layout + menü, `/admin`, `/admin/raporlar`, `/kullanim-sartlari`, `/kvkk` |
 | **Tablolar** | `profiles` | `faculties`, `departments`, `programs`, `courses`, `program_courses`, `course_requests` | `notes` + R2 bucket | `reports` |
-| **Ortak kod** | `src/lib/auth.ts`, `src/proxy.ts` | `src/lib/catalog.ts`, `<CoursePicker>` | `src/lib/notes.ts` | `src/components/ui/*`, `<ReportButton>` |
+| **Ortak kod** | `src/lib/auth.ts`, `src/proxy.ts` | `src/lib/catalog.ts`, `<CoursePicker>` | `src/lib/notes.ts` | `DESIGN.md`, `src/components/ui/*`, `<ReportButton>` |
 | **Ekstra** | Mail gönderimi (Supabase + Resend SMTP), alan adı kısıtı | Bologna seed script'i (`scripts/seed-bologna`) | R2 yükleme/indirme yetkisi, dosya tipi/boyut kontrolü, önizleme | Tasarım dili, mobil görünüm, yasal metinler |
 
 **Sen (proje sorumlusu)** bu dört kişiden biri olarak kendi dilimini yaparken ek olarak: Hafta 0 sözleşme PR'ını hazırlar, PR'ları inceler ve haftalık toplantıyı yönetirsin.
@@ -97,6 +97,7 @@ Kurallar:
 - Supabase istemci kurulumu, `.env.example` (Supabase + R2 anahtarları)
 - Yerel Supabase kurulumu için README adımları
 - CI: her PR'da `lint` + `typecheck` + `build`
+- `DESIGN.md` ilk sürümü (D) ve ortak skill seti `.claude/skills/` altında (bkz. §9)
 
 ## 6. Kişi bazlı yol haritası
 
@@ -126,7 +127,7 @@ Her kişinin işleri **sırayla** yazıldı. Hiçbir madde başkasının bitirme
 5. `notes` RLS: `active` notları giriş yapmış herkes görür, kullanıcı sadece kendi notunu düzenler/siler, admin `status` değiştirebilir
 
 **Kişi D — Moderasyon & Arayüz**
-1. Ortak layout, üst menü, renk/tipografi kararları, `components/ui`
+1. `DESIGN.md` ilk sürümü (renk, yazı, boşluk, animasyon token'ları) + ortak layout, üst menü, `components/ui`
 2. Ana sayfa (son yüklenenler, popüler dersler, arama kutusu)
 3. `<ReportButton>` + `reports` tablosu ve RLS
 4. `/admin/raporlar`: açık raporlar, "notu gizle", "raporu kapat"
@@ -152,21 +153,45 @@ Sahte sürümlerin gerçekleriyle değiştirildiği tek hafta. Sıra:
 - CI yeşil olmadan merge yok
 - Migration dosyaları asla sonradan düzenlenmez. Değişiklik yeni bir migration ile yapılır
 
-## 9. Haftalık ritim
+## 9. Ortak tasarım ve AI skill'leri
+
+**Sorun:** Dört kişi ayrı sayfalar yapıyor. Herkes AI'a kendi tarzında yazdırırsa site dört farklı siteye benzer.
+
+**Çözüm iki parça:**
+
+1. **`DESIGN.md` tek kaynak.** Repo kökünde durur, sahibi D. Renkler, yazı tipleri, boşluklar, köşe yarıçapları, animasyon süreleri ve eğrileri (token'lar) burada yazılı. Kimse yeni renk veya ölçü uydurmaz, buradaki token'ları kullanır. Değişiklikler sadece PR ile ve D'nin onayıyla girer.
+2. **Ortak skill seti.** [Emil Kowalski'nin skill'leri](https://github.com/emilkowalski/skills) (MIT lisanslı) Hafta 0 PR'ında repoya `.claude/skills/` altına eklenir. Claude Code kullanan herkes repoyu açtığında aynı kurallarla çalışır, kimsenin ayrıca kurmasına gerek kalmaz. Mobil uygulamaya yönelik olanlar (`animate-expo`, `write-swift`) eklenmez.
+
+**Ne zaman hangisi?**
+
+| Durum | Skill | Nasıl |
+|---|---|---|
+| Yeni bileşen, hover/press durumları, genel cila | `emil-design-eng` | Otomatik, normal şekilde iste |
+| Bir şeye animasyon eklemek | `animate` | Otomatik |
+| Toast, modal, ikon gibi bir kütüphane seçimi | `pick-ui-library` | `/pick-ui-library` yaz. Seçimi D yapar, `DESIGN.md`'ye yazar, herkes aynısını kullanır |
+| Sayfan bitti, PR açmadan önce | `break-ui` | "Bu sayfayı en kötü verilerle dene" |
+| Telefonda kontrol | `mobile-native` | Otomatik ("telefonda düzgün görünsün") |
+| Oturumda tasarım düzeltmesi yaptın | `learn-taste` | Oturum sonunda `/learn-taste`. Düzeltmeyi `DESIGN.md`'ye kural olarak ekler, PR ile D onaylar |
+| Hangisini kullanacağını bilmiyorsun | `ask-emil` | `/ask-emil` yazıp durumu anlat |
+
+Claude Code kullanmayan biri için skill'ler zorunlu değil. **`DESIGN.md`'ye uymak herkes için zorunlu.**
+
+## 10. Haftalık ritim
 
 - **Haftada 1 kez, 20 dk:** herkes 3 soruya cevap verir: Ne bitti? Bu hafta ne yapacağım? Beni bloke eden bir şey var mı?
 - Bloke olan → §3'teki 1 gün kuralı
 - Ocak'ta toplantı iki haftada bire iner
 
-## 10. "Bitti" ne demek?
+## 11. "Bitti" ne demek?
 
 Bir iş şu durumda bitmiş sayılır:
 - `main`'e merge edilmiş ve CI yeşil
 - Telefonda da düzgün görünüyor
 - RLS kuralı yazılmış ve "başkasının verisine erişemiyorum" diye elle denenmiş
 - Sahte veriyle de, (varsa) gerçek veriyle de çalışıyor
+- Arayüz işiyse: `DESIGN.md`'ye uyuyor ve `break-ui` ile en kötü veriyle (uzun ders adı, boş liste, uzun isim) denenmiş
 
-## 11. Kararlar
+## 12. Kararlar
 
 **Verilen (28 Kasım 2026)**
 - Görünen ad: **gerçek ad** (ad-soyad zorunlu)
