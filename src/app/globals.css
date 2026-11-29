@@ -375,13 +375,43 @@ select:focus-visible {
   }
 }
 
+/*
+ * Ana buton (primary): fosforlu kalem renginde. Hover'da logodaki gibi hafif
+ * eğilir (-1.5deg) ve bir ton koyulaşır; basınca küçülür. Tailwind'in
+ * transition sınıflarını ezer (katmansız CSS).
+ */
+.btn-marker {
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-marker:hover {
+    transform: rotate(-1.5deg);
+    background-color: var(--c-marker-strong);
+  }
+  .btn-marker:hover:active {
+    transform: rotate(-1.5deg) scale(0.97);
+  }
+}
+.btn-marker:focus-visible {
+  background-color: var(--c-marker-strong);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .btn-marker,
   .marker-sweep,
   .marker-sweep::before,
   .marker-hover,
   .marker-hover::before,
   .marker-outline {
     transition: none;
+  }
+  /* Ana buton eğilmez, sadece renk değişir */
+  .btn-marker:hover,
+  .btn-marker:hover:active {
+    transform: none;
   }
   /* Hareket yok: imleç sabit, belirsiz çubuk ortada sabit durur */
   .code-caret,

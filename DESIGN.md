@@ -36,7 +36,7 @@ Tailwind sınıfı olarak kullanılır: `bg-bg`, `text-fg-muted`, `border-border
 | `danger-soft` | `#fdecec` | `#3a1717` | Hata mesajı zemini |
 | `danger-fg` | `#ffffff` | `#2a0a0a` | Danger zemini üstündeki metin |
 
-Başka renk yok. `marker` buton, zemin veya ikon rengi olarak kullanılmaz. Durum bilgisini sadece renkle verme, metin veya ikon da ekle.
+Başka renk yok. `marker` zemin rengi olarak kullanılmaz; **tek istisna ana buton** (`primary`): sayfadaki en önemli işlem markanın rengiyle işaretlenir. Durum bilgisini sadece renkle verme, metin veya ikon da ekle.
 
 ## Tema
 
@@ -55,7 +55,7 @@ Notla'nın kimliği: ders notunun altını fosforlu kalemle çizmek. Nerede kull
 3. **Metin seçimi:** `::selection` kalem rengindedir (global)
 4. **Hover = kalem (sitenin ortak dili):** Fareyle üzerine gelinen her şey kalemle boyanır. Sadece fareli cihazlarda ve klavye odağında (`focus-visible`).
    - **Bağlantılar ve metin:** `group` sınıflı öğenin içindeki `<span className="marker-hover">` yazının tamamı kalemle boyanır (`--dur-base`). **Varsayılan düz**: açı sabit olduğu için uzun yazıda eğik kalem yazıdan kayar. Sadece kısa olduğu bilinen yerler (menü, alt bilgi, tema düğmesi) `[--marker-tilt:-1.5deg]` ile logodaki gibi eğik olur. Uzunluğu değişebilen metne (başlık, ders adı) eğim verme. Menü, alt bilgi, not kartı başlığı, ders arama sonuçları, not sayfasındaki ders bağlantısı.
-   - **Butonlar:** `primary`, `secondary`, `ghost` otomatik olarak `marker-sweep` alır: hafif eğik kalem soldan sağa butonu boyar, köşeleri butondan azıcık taşar. `danger` hariç (kırmızı anlam taşır).
+   - **Butonlar:** `primary` zaten kalem renginde; hover'da logodaki gibi -1.5° eğilir ve bir ton koyulaşır. `secondary` ve `ghost` `marker-sweep` alır: hafif eğik kalem soldan sağa butonu boyar. `danger` durağanken yumuşak (açık kırmızı zemin, kırmızı yazı), hover'da tam kırmızı. **Pasif** butonlar içi boş, kesikli çerçeveli ve soluk yazılı ("şu an kullanılamaz"). `danger` hariç (kırmızı anlam taşır).
    - **Dosya kutusu:** Not kartında kutunun çevresi kalemle çizilir (`.marker-outline`, `--dur-draw`).
    - **İstisna:** Form seçenekleri (radyo/onay satırları) bağlantı değildir, sade `surface-muted` hover kullanır.
    - Yeni bir bağlantı yazarken `hover:text-fg` gibi kendi hover'ını yazma; `group` + `marker-hover` kullan.
@@ -146,7 +146,7 @@ Dosya türü kutusu (`<FileTypeIcon>`): listede notun solunda önizleme görseli
 
 Büyük önizleme (`<NotePreview>`): not sayfasında, 3:4 dikey sayfa, sayfanın üstü görünür. Önizleme yoksa ya da link açılmazsa dosya türü kutusu ve "Önizleme yok" yazısı çıkar, boş kutu hiçbir zaman çıkmaz. Telefonda küçük (başlık ilk ekranda kalsın). Örnek önizlemeler `public/ornek-onizleme/` altında (sadece sahte veri için). Bağlantıyı buton gibi göstermek için `buttonClassName({ variant, size })` kullan (`<Link className={buttonClassName({ size: "sm" })}>`). Yeni sayfa önce bunları kullanır; kendi buton/input stilini yazmaz.
 
-Buton hiyerarşisi: sayfa içeriğinde **en fazla 1 `primary`** (mürekkep). Gerisi `secondary` veya `ghost`. Üst menüdeki "Not yükle" `secondary` + "+" ikonudur: koyu modda beyaz `primary` hap logodaki kalemle yarışıyordu, menü sakin kalır. Prop imzaları değişmez, iç görünüm D tarafından güzelleştirilir (PLAN §5.2).
+Buton hiyerarşisi: sayfa içeriğinde **en fazla 1 `primary`** (fosforlu kalem renginde; hover'da logodaki gibi hafif eğilir ve koyulaşır). Gerisi `secondary` veya `ghost`. Üst menüdeki "Not yükle" `secondary` + "+" ikonudur: koyu modda beyaz `primary` hap logodaki kalemle yarışıyordu, menü sakin kalır. Prop imzaları değişmez, iç görünüm D tarafından güzelleştirilir (PLAN §5.2).
 
 ## Değişiklik süreci
 

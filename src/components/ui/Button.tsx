@@ -12,16 +12,23 @@ const base =
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium " +
   "transition-[transform,background-color,border-color,color] duration-(--dur-fast) ease-out " +
   "active:scale-[0.97] motion-reduce:active:scale-100 " +
-  "disabled:pointer-events-none disabled:opacity-50";
+  // Pasif: içi boş, kesikli çerçeve, soluk yazı. Gri dolu buton tıklanabilir
+  // sanılıyordu; kesikli çizgi "şu an kullanılamaz" diyor (dosya alanıyla aynı dil).
+  "disabled:pointer-events-none disabled:border disabled:border-dashed disabled:border-border-strong " +
+  "disabled:bg-transparent disabled:text-fg-subtle disabled:shadow-none";
 
-// marker-sweep: hover'da fosforlu kalem soldan sağa butonu boyar (globals.css).
-// danger bilerek hariç: kırmızı anlam taşır, kalemle boyanmaz.
+// primary: fosforlu kalem renginde (sayfadaki en önemli işlem markanın rengiyle).
+//   Hover'da logodaki gibi hafif eğilir ve bir ton koyulaşır (btn-marker, globals.css).
+// marker-sweep: secondary/ghost hover'ında kalem soldan sağa butonu boyar.
+// danger bilerek kalemsiz: kırmızı anlam taşır.
 const variants: Record<ButtonVariant, string> = {
-  primary: "marker-sweep bg-accent text-accent-fg shadow-sm",
+  primary: "btn-marker border border-marker-strong bg-marker text-marker-fg shadow-sm",
   secondary:
     "marker-sweep border border-border-strong bg-surface text-fg shadow-sm",
   ghost: "marker-sweep bg-transparent text-fg",
-  danger: "bg-danger text-danger-fg shadow-sm hover:bg-danger-hover",
+  // Durağanken yumuşak (açık kırmızı zemin, kırmızı yazı); üzerine gelince tam kırmızı.
+  danger:
+    "border border-danger/40 bg-danger-soft text-danger hover:border-danger hover:bg-danger hover:text-danger-fg",
 };
 
 const sizes: Record<ButtonSize, string> = {
