@@ -29,7 +29,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="tr"
       className={`h-full ${geist.variable} ${geistMono.variable}`}
     >
-      <body className="flex min-h-full flex-col bg-bg text-fg">
+      {/* suppressHydrationWarning: tarayıcı eklentileri (ColorZilla, Grammarly...)
+          <body>'ye özellik ekliyor. Sadece body'nin kendi özelliklerini susturur,
+          içerideki gerçek uyumsuzluklar yine uyarı verir. */}
+      <body
+        suppressHydrationWarning
+        className="flex min-h-full flex-col bg-bg text-fg"
+      >
         <header className="sticky top-0 z-20 border-b border-border bg-bg/80 backdrop-blur-md">
           <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-2 px-4 sm:px-6">
             <Link
