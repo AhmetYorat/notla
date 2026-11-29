@@ -182,9 +182,9 @@ Her dosyanın başında `// Sahibi: Kişi X` yazar. **Başkasının klasöründe
 Ayrıntısı [docs/PLAN.md](docs/PLAN.md)'de; kısaca:
 
 - **Herkes bir dilimin sahibi.** A giriş ve profil, B ders kataloğu, C notlar, D moderasyon ve arayüz.
-- **Arayüz: karma model.** Ekranların görünümünü D çizer, sayfanın mantığını sahibi bağlar. D'nin ekranı henüz yoksa sahibi sade bir formla ilerler, beklemez.
+- **Herkes kendi ekranını da yapar.** `src/components/ui/` bileşenleriyle ve `DESIGN.md` kurallarıyla. Yeni bir bileşen lazımsa (kod kutusu, dosya sürükle-bırak gibi) D'den iste; beklerken sade bir yer tutucuyla devam et.
 - **Kimse kimseyi beklemez.** Bir şey seni 1 günden fazla bloke ediyorsa sahte sürümle devam et ve grupta yaz.
-- **Tasarım:** Yeni renk ya da ölçü uydurma, `DESIGN.md`'deki token'ları ve `src/components/ui/` bileşenlerini kullan. Arayüz içeren her PR'ı D onaylar.
+- **Tasarım:** Yeni renk ya da ölçü uydurma, `DESIGN.md`'deki token'ları kullan. Arayüz içeren her PR'ı D onaylar.
 
 ### Git düzeni
 
