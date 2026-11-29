@@ -112,7 +112,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 >
                   <path d="M10 4.5v11M4.5 10h11" />
                 </svg>
-                Not yükle
+                {/* Telefonda kısa: menü tek satıra sığsın */}
+                <span className="sm:hidden">Yükle</span>
+                <span className="hidden sm:inline">Not yükle</span>
               </Link>
             </nav>
           </div>

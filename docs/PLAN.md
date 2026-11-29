@@ -235,5 +235,6 @@ Kimsenin dilimine tam oturmayan ama atlanırsa pahalıya patlayacak işler.
 - Repo: **public** (29 Kasım 2026)
 
 **Açık**
+- [ ] **Yasal metinler:** taslaklar hazır (`/kvkk`, `/kullanim-sartlari`). Yayından önce: veri sorumlusu ve iletişim e-postası `src/lib/site.ts`'e yazılacak, metinler hukukçuya/üniversite hukuk birimine okutulacak, sonra `legalDraft: false`. Kayıt ekranında (A) şartlara ve aydınlatma metnine bağlantı olacak
 - [ ] **Alan adı — Hafta 0 bitmeden.** A'yı bloke eder: alan adı olmadan doğrulama maili gitmez
 - [ ] Hesap silinince notlar: silinsin mi, yoksa "Silinmiş kullanıcı" adıyla kalsın mı? (Öneri: kalsın, isim kaldırılır. İsteyen önce notlarını kendisi silebilir)
