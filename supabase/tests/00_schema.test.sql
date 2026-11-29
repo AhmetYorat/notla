@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(14);
+select plan(15);
 
 select has_table('public', t, t || ' tablosu var')
 from unnest(array['profiles','faculties','departments','programs','courses',
@@ -23,6 +23,8 @@ select ok(
   '2026-Güz' ~ '^[0-9]{4}-(Güz|Bahar|Yaz)$'
   and not ('2025-2026 Bahar Yaz Okulu' ~ '^[0-9]{4}-(Güz|Bahar|Yaz)$'),
   'dönem biçimi: 2026-Güz geçerli, serbest metin geçersiz');
+
+select has_column('public', 'notes', 'thumbnail_path', 'notes.thumbnail_path var (önizleme)');
 
 select * from finish();
 rollback;

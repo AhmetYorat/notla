@@ -134,6 +134,7 @@ Her kişinin işleri **sırayla** yazıldı. Hiçbir madde başkasının bitirme
    4. Tarayıcı "bitti" der → sunucu R2'deki dosyanın **gerçek boyutuna ve ilk baytlarına** (PDF/JPG/PNG imzası) bakar. Uyuyorsa not `active` olur, uymuyorsa dosya ve not silinir
    - R2, Supabase'in RLS kurallarını bilmez. Bu yüzden indirme de sunucudan geçer: not `active` ve kullanıcı giriş yapmışsa kısa ömürlü bir indirme linki verilir. R2 anahtarları asla tarayıcıya gitmez
    - **Temizlik:** 24 saatten eski `pending` notlar ve dosyaları günde bir silinir (Vercel Cron)
+   - **Önizleme:** Yükleme sırasında tarayıcı küçük bir önizleme üretir (PDF'in ilk sayfası `pdf.js` ile, fotoğrafın küçüğü canvas ile; ~200px, WebP, 15–30 KB) ve R2'ye asıl dosyanın yanına koyar. Anahtarı `notes.thumbnail_path`'e yazılır. Listelerde sunucu kısa ömürlü link üretir (`NoteWithThumbnail.thumbnailUrl`). Önizleme üretilemezse kart dosya türü etiketini gösterir, yükleme yine de başarılı olur
 2. Kötüye kullanım ve depolama sınırları:
    - Kullanıcı başına **günde en fazla 10 yükleme** (sunucuda, `notes` tablosundan sayılır)
    - Görseller yüklenmeden önce tarayıcıda küçültülür (en uzun kenar ~2000 px, JPEG ~%80). Telefondan çekilen 8 MB'lık fotoğraf ~500 KB'a iner

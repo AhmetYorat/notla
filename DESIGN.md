@@ -125,7 +125,9 @@ Klavyeyle odaklanan her etkileşimli öğede görünür: `:focus-visible` → 2p
 
 ## Bileşenler
 
-`src/components/ui/` altında, `index.ts` üzerinden alınır: `Button`, `Input`, `Card`, `ReportButton`, `Highlight`, `NoteCard`, `NoteList`, `formatFileSize`, `fileTypeLabel`. Not listesi gösteren her sayfa `<NoteList notes={...} />` kullanır, kendi kartını yazmaz. Bağlantıyı buton gibi göstermek için `buttonClassName({ variant, size })` kullan (`<Link className={buttonClassName({ size: "sm" })}>`). Yeni sayfa önce bunları kullanır; kendi buton/input stilini yazmaz.
+`src/components/ui/` altında, `index.ts` üzerinden alınır: `Button`, `Input`, `Card`, `ReportButton`, `Highlight`, `NoteCard`, `NoteList`, `formatFileSize`, `fileTypeLabel`. Not listesi gösteren her sayfa `<NoteList notes={...} />` kullanır, kendi kartını yazmaz.
+
+Not önizlemesi: kartın solunda notun küçük önizlemesi (3:4 dikey sayfa, sayfanın üstü görünür) durur. Önizleme yoksa ya da link açılmazsa dosya türü etiketi (PDF/PNG/JPG) gösterilir; boş kutu hiçbir zaman çıkmaz. Örnek önizlemeler `public/ornek-onizleme/` altında (sadece sahte veri için). Bağlantıyı buton gibi göstermek için `buttonClassName({ variant, size })` kullan (`<Link className={buttonClassName({ size: "sm" })}>`). Yeni sayfa önce bunları kullanır; kendi buton/input stilini yazmaz.
 
 Buton hiyerarşisi: üst menüdeki "Not yükle" dışında, sayfa içeriğinde **en fazla 1 `primary`** (mürekkep). Gerisi `secondary` veya `ghost`. Prop imzaları değişmez, iç görünüm D tarafından güzelleştirilir (PLAN §5.2).
 

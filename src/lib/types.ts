@@ -92,9 +92,17 @@ export type Note = {
   fileType: NoteFileType;
   /** bayt */
   fileSize: number;
+  /** Önizleme görselinin R2 anahtarı (PDF'in ilk sayfası / fotoğrafın küçüğü). Yoksa null. */
+  thumbnailPath: string | null;
   status: NoteStatus;
   createdAt: string;
 };
+
+/**
+ * Listelerde kullanılan not: önizleme için tarayıcının açabileceği kısa ömürlü
+ * link eklenmiş hali. Link sunucuda üretilir (R2 presigned GET); DB kolonu değil.
+ */
+export type NoteWithThumbnail = Note & { thumbnailUrl: string | null };
 
 // ---- Raporlar. Sahibi: D ----
 

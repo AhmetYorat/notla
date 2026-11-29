@@ -2,12 +2,16 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Note } from "@/lib/types";
 import { fileTypeLabel, formatFileSize } from "./format";
+import { NoteThumb } from "./NoteThumb";
 
 export type NoteCardProps = {
   note: Pick<
     Note,
     "id" | "title" | "uploaderName" | "term" | "fileType" | "fileSize"
-  >;
+  > & {
+    /** Önizleme linki (sunucuda üretilir). Yoksa dosya türü etiketi gösterilir. */
+    thumbnailUrl?: string | null;
+  };
 };
 
 /**
@@ -20,14 +24,9 @@ export function NoteCard({ note }: NoteCardProps) {
   return (
     <Link
       href={`/notlar/${note.id}`}
-      className="group flex items-center gap-3 rounded-md px-3 py-4 transition-colors duration-(--dur-fast) ease-out hover:bg-surface-muted sm:gap-4 sm:px-5"
+      className="group flex items-center gap-3 rounded-md px-3 py-3 sm:py-4 transition-colors duration-(--dur-fast) ease-out hover:bg-surface-muted sm:gap-4 sm:px-5"
     >
-      <span
-        aria-hidden="true"
-        className="flex h-11 w-9 shrink-0 items-end justify-center sm:h-12 sm:w-10 rounded-sm border border-border-strong bg-surface pb-1.5 font-mono text-xs font-medium text-fg-muted"
-      >
-        {type}
-      </span>
+      <NoteThumb url={note.thumbnailUrl} typeLabel={type} />
       <span className="flex min-w-0 flex-1 flex-col gap-1">
         {/* -mx-1 px-1: line-clamp kırpmasın diye kalem kenar payına yer açar */}
         <span className="-mx-1 line-clamp-2 break-words px-1 font-medium text-fg">
@@ -43,8 +42,7 @@ export function NoteCard({ note }: NoteCardProps) {
             <span>{note.term}</span>
             <Dot />
             <span className="font-mono text-xs">
-              <span className="sr-only">{type}, </span>
-              {formatFileSize(note.fileSize)}
+              {type} {formatFileSize(note.fileSize)}
             </span>
           </span>
         </span>
