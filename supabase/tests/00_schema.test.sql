@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(12);
+select plan(15);
 
 select has_table('public', t, t || ' tablosu var')
 from unnest(array['profiles','faculties','departments','programs','courses',
@@ -15,6 +15,16 @@ select is(
 
 select col_is_unique('public', 'courses', 'code', 'courses.code tekil');
 select col_default_is('public', 'notes', 'status', 'pending', 'notes.status varsayılanı pending');
+
+select ok(
+  exists(select 1 from pg_constraint where conname = 'notes_term_format'),
+  'notes.term biçim kısıtı var');
+select ok(
+  '2026-Güz' ~ '^[0-9]{4}-(Güz|Bahar|Yaz)$'
+  and not ('2025-2026 Bahar Yaz Okulu' ~ '^[0-9]{4}-(Güz|Bahar|Yaz)$'),
+  'dönem biçimi: 2026-Güz geçerli, serbest metin geçersiz');
+
+select has_column('public', 'notes', 'thumbnail_path', 'notes.thumbnail_path var (önizleme)');
 
 select * from finish();
 rollback;

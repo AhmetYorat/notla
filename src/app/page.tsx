@@ -1,40 +1,73 @@
-import Link from "next/link";
-import { Card } from "@/components/ui";
+// Sahibi: Kişi D
+import { Suspense } from "react";
+import { Highlight } from "@/components/ui";
+import { HomeSearch } from "./_components/HomeSearch";
+import {
+  PopularCourses,
+  RecentNotes,
+  RecentNotesSkeleton,
+} from "./_components/HomeFeed";
+
+const steps = [
+  {
+    title: "Dersini bul",
+    body: "Ders kodunu ya da adını yaz. Bütün BANÜ dersleri hazır.",
+  },
+  {
+    title: "Notlara göz at",
+    body: "Önceki dönemlerden özetler, formül kağıtları, ders notları.",
+  },
+  {
+    title: "Sen de bırak",
+    body: "Elindeki notu yükle. Bir sonraki dönem birinin işine yarar.",
+  },
+];
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-12 px-4 py-12 sm:px-6">
-      <section className="flex flex-col gap-4">
-        <h1 className="max-w-2xl text-balance text-3xl font-semibold tracking-tight">
-          Ders notlarını bul, paylaş.
-        </h1>
-        <p className="max-w-prose text-lg text-fg-muted">
-          Notla, BANÜ öğrencilerinin ders notlarını birbiriyle paylaştığı sade
-          bir platform. Dersini seç, notlara göz at ya da kendi notunu yükle.
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-20 px-4 pt-16 pb-20 sm:px-6 sm:pt-24">
+      <section className="flex flex-col gap-6">
+        <p className="text-sm font-medium text-fg-muted">
+          Bandırma Onyedi Eylül Üniversitesi öğrencileri için
         </p>
-        <div>
-          <Link
-            href="/dersler"
-            className="inline-flex h-11 items-center justify-center rounded-md bg-accent px-4 text-base font-medium text-accent-fg shadow-sm transition-[transform,background-color] duration-(--dur-fast) ease-out hover:bg-accent-hover active:scale-[0.97] motion-reduce:active:scale-100"
-          >
-            Derslere göz at
-          </Link>
+        <h1 className="max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
+          Bütün ders notları, <Highlight animate>tek yerde.</Highlight>
+        </h1>
+        <p className="max-w-xl text-lg text-fg-muted">
+          Öğrencilerin birbirine bıraktığı notlar. Dersini ara, göz at, sen de
+          bir şey bırak.
+        </p>
+        <div className="mt-2 max-w-xl">
+          <HomeSearch />
         </div>
       </section>
 
-      <section aria-labelledby="son-yuklenenler" className="flex flex-col gap-4">
-        <h2
-          id="son-yuklenenler"
-          className="text-xl font-semibold tracking-tight"
-        >
-          Son yüklenenler
+      <section aria-labelledby="nasil-calisir" className="flex flex-col gap-6">
+        <h2 id="nasil-calisir" className="text-sm font-medium text-fg-muted">
+          Nasıl çalışır?
         </h2>
-        <Card>
-          <p className="text-base text-fg-muted">
-            Yakında. Yeni yüklenen notlar burada listelenecek.
-          </p>
-        </Card>
+        <ol className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3">
+          {steps.map((s, i) => (
+            <li key={s.title} className="flex flex-col gap-2 bg-surface p-6">
+              <span className="font-mono text-sm text-fg-subtle">
+                0{i + 1}
+              </span>
+              <h3 className="text-lg font-semibold tracking-tight">
+                {s.title}
+              </h3>
+              <p className="text-fg-muted">{s.body}</p>
+            </li>
+          ))}
+        </ol>
       </section>
+
+      <Suspense fallback={<RecentNotesSkeleton />}>
+        <RecentNotes />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <PopularCourses />
+      </Suspense>
     </main>
   );
 }

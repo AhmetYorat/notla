@@ -15,6 +15,11 @@ export async function getCourseByCode(code: string): Promise<Course | null> {
   return courses.find((x) => tr(x.code) === c) ?? null;
 }
 
+/** Not sayfasında dersin kodunu/adını göstermek için. */
+export async function getCourseById(id: string): Promise<Course | null> {
+  return courses.find((x) => x.id === id) ?? null;
+}
+
 /** Kod veya ada göre arar, Türkçe harf duyarsız, en fazla 20 sonuç. */
 export async function searchCourses(query: string): Promise<Course[]> {
   const q = tr(query.trim());

@@ -15,10 +15,14 @@
   --c-fg: #1c1c1a;
   --c-fg-muted: #5c5c57;
   --c-fg-subtle: #6b6b66;
-  --c-accent: #2f4fd8;
-  --c-accent-hover: #2440b8;
-  --c-accent-soft: #eaeefc;
-  --c-accent-fg: #ffffff;
+  --c-accent: #18181b;
+  --c-accent-hover: #3f3f46;
+  --c-accent-soft: #f0f0ee;
+  --c-accent-fg: #fafaf9;
+  --c-marker: #e2ff5c;
+  --c-marker-fg: #1a2000;
+  /* Açık zeminde görünür kalem tonu (ince çizgi, ikon): beyazda ~3:1 */
+  --c-marker-strong: #7a9a00;
   --c-danger: #c62828;
   --c-danger-hover: #a81f1f;
   --c-danger-soft: #fdecec;
@@ -28,13 +32,18 @@
   --dur-fast: 120ms;
   --dur-base: 180ms;
   --dur-slow: 260ms;
+  --dur-hero: 650ms;
+  --dur-draw: 600ms;
 
   color-scheme: light;
 }
 
-/* Koyu mod */
-@media (prefers-color-scheme: dark) {
-  :root {
+/*
+ * Koyu mod. Tema düğmesi <html data-theme="light|dark"> yazar; yoksa sistem
+ * tercihi geçerli. Aynı değerler iki yerde: kullanıcı "Koyu" seçtiyse ve
+ * seçim yokken sistem koyu moddaysa.
+ */
+:root[data-theme="dark"] {
     --c-bg: #121211;
     --c-surface: #1b1b1a;
     --c-surface-muted: #252523;
@@ -43,10 +52,37 @@
     --c-fg: #ededeb;
     --c-fg-muted: #a3a39d;
     --c-fg-subtle: #8c8c86;
-    --c-accent: #7c93ff;
-    --c-accent-hover: #98aaff;
-    --c-accent-soft: #1e2547;
-    --c-accent-fg: #0e1230;
+    --c-accent: #fafaf9;
+    --c-accent-hover: #d4d4d8;
+    --c-accent-soft: #26262a;
+    --c-accent-fg: #18181b;
+    --c-marker: #d4f53c;
+    --c-marker-fg: #1a2000;
+    --c-marker-strong: #d4f53c;
+    --c-danger: #f87171;
+    --c-danger-hover: #fca5a5;
+    --c-danger-soft: #3a1717;
+    --c-danger-fg: #2a0a0a;
+
+    color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --c-bg: #121211;
+    --c-surface: #1b1b1a;
+    --c-surface-muted: #252523;
+    --c-border: #333330;
+    --c-border-strong: #4a4a46;
+    --c-fg: #ededeb;
+    --c-fg-muted: #a3a39d;
+    --c-fg-subtle: #8c8c86;
+    --c-accent: #fafaf9;
+    --c-accent-hover: #d4d4d8;
+    --c-accent-soft: #26262a;
+    --c-accent-fg: #18181b;
+    --c-marker: #d4f53c;
+    --c-marker-fg: #1a2000;
+    --c-marker-strong: #d4f53c;
     --c-danger: #f87171;
     --c-danger-hover: #fca5a5;
     --c-danger-soft: #3a1717;
@@ -75,14 +111,18 @@
   --color-danger-hover: var(--c-danger-hover);
   --color-danger-soft: var(--c-danger-soft);
   --color-danger-fg: var(--c-danger-fg);
+  --color-marker: var(--c-marker);
+  --color-marker-fg: var(--c-marker-fg);
+  --color-marker-strong: var(--c-marker-strong);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
 }
 
 @theme {
-  /* Yazı */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
+  /* Yazı (aileler yukarıda, Geist next/font ile layout.tsx'te yüklenir) */
   --text-*: initial;
   --text-xs: 0.75rem;
   --text-xs--line-height: 1rem;
@@ -98,6 +138,10 @@
   --text-2xl--line-height: 2.125rem;
   --text-3xl: 2.25rem;
   --text-3xl--line-height: 2.5rem;
+  --text-4xl: 3rem;
+  --text-4xl--line-height: 3.25rem;
+  --text-5xl: 3.75rem;
+  --text-5xl--line-height: 4rem;
 
   --font-weight-*: initial;
   --font-weight-normal: 400;
@@ -120,6 +164,17 @@
   --ease-*: initial;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* İmza animasyonu: fosforlu kalem soldan sağa çizilir (sadece <Highlight animate>) */
+  --animate-marker: marker-in var(--dur-hero) var(--ease-in-out) 250ms both;
+  @keyframes marker-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
 }
 
 html {
@@ -127,6 +182,7 @@ html {
   color: var(--c-fg);
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
+  accent-color: var(--c-accent);
 }
 
 body {
@@ -143,8 +199,22 @@ body {
   outline-offset: 2px;
 }
 
+/*
+ * Yazı alanları (arama, input, textarea): genel kalın odak çizgisi yok,
+ * tıklayınca ağır duruyordu. Odak, çerçevenin koyulaşmasıyla gösterilir
+ * (klavyeyle gezen de nerede olduğunu görür).
+ */
+input:not([type="checkbox"], [type="radio"]):focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+  border-color: var(--c-fg-muted);
+}
+
+/* Metin seçimi de fosforlu kalem: küçük ama akılda kalan bir detay */
 ::selection {
-  background: var(--c-accent-soft);
+  background: var(--c-marker);
+  color: var(--c-marker-fg);
 }
 
 /* Hareket azaltma: transform/kayma yok, sadece anlık renk/opaklık. */
@@ -154,6 +224,139 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Fosforlu kalem hover'ı (bağlantılar, menü, not kartı başlığı).
+ * Kalem yazının arkasında ayrı bir katman (::before); hover'da soldan sağa
+ * açılır (scaleX 0 → 1, sadece transform: akıcı). Yazı kalem üstü rengine döner.
+ * Varsayılan DÜZ: açı sabit olduğu için uzun yazıda eğik kalem yazıdan kayıyor.
+ * Kısa olduğu bilinen yerler (menü, alt bilgi) [--marker-tilt:-1.5deg] ile
+ * logodaki gibi eğik olur.
+ * Çok satırlı metinde (not başlığı) sarmalayan span inline-block olmalı.
+ */
+.marker-hover {
+  position: relative;
+  isolation: isolate;
+  transition: color var(--dur-base) var(--ease-out);
+}
+.marker-hover::before {
+  content: "";
+  position: absolute;
+  inset: 0.06em -0.25em 0;
+  z-index: -1;
+  border-radius: 4px;
+  background: var(--c-marker);
+  transform-origin: left center;
+  transform: rotate(var(--marker-tilt, 0deg)) scaleX(0);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .marker-hover {
+    color: var(--c-marker-fg);
+  }
+  .group:hover .marker-hover::before {
+    transform: rotate(var(--marker-tilt, 0deg)) scaleX(1);
+  }
+}
+.group:focus-visible .marker-hover {
+  color: var(--c-marker-fg);
+}
+.group:focus-visible .marker-hover::before {
+  transform: rotate(var(--marker-tilt, 0deg)) scaleX(1);
+}
+/*
+ * Fosforlu kalem çerçevesi: <FileTypeIcon> kutusunun çevresi hover'da kalemle
+ * çizilir. SVG yolu pathLength=1 ile normalize edilir; dashoffset 1 → 0 çizgiyi
+ * baştan sona "çizer". Başlık boyamasıyla aynı anda başlar, biraz daha uzun sürer.
+ */
+.marker-outline {
+  fill: none;
+  stroke: var(--c-marker);
+  /*
+   * Gizliyken iz kalmasın: düz uç (butt), çizgiden uzun boşluk ve opacity 0.
+   * Çizilince ek yeri kalmasın: çizgi yolun %4 fazlası (1.04), sonu başının
+   * üstüne biner; yol da köşeden değil kenarın ortasından başlar (FileTypeIcon).
+   * Asimetrik: hover'da çizgi --dur-draw (600ms) boyunca SABİT hızla (linear)
+   * kalem gibi çizilir (ease-in-out ortada hızlanıp "birden çizildi" hissi veriyordu);
+   * ayrılınca --dur-fast'te söner, sonra sessizce başa sarılır.
+   */
+  stroke-linecap: butt;
+  stroke-dasharray: 1.04 2;
+  stroke-dashoffset: 1.04;
+  opacity: 0;
+  /* Çıkış: önce söner, söndükten sonra başa sarılır (görünmeden) */
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    stroke-dashoffset 0s linear var(--dur-fast);
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .marker-outline {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition:
+      opacity 0s,
+      stroke-dashoffset var(--dur-draw) linear;
+  }
+}
+.group:focus-visible .marker-outline {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    opacity 0s,
+    stroke-dashoffset var(--dur-draw) linear;
+}
+
+/*
+ * Fosforlu kalem butonu: Button'un primary/secondary/ghost hover'ı.
+ * Kalem butonun arkasında, logodaki gibi hafif eğik katman (::before);
+ * hover'da soldan sağa açılır. Köşeleri butondan hafifçe taşar: kalem izi hissi.
+ * Tailwind'in transition sınıfları katmanlı olduğu için buradakiler onları ezer.
+ */
+.marker-sweep {
+  position: relative;
+  isolation: isolate;
+  transition:
+    color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+.marker-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--c-marker);
+  transform-origin: left center;
+  transform: rotate(-1.5deg) scaleX(0);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .marker-sweep:hover {
+    color: var(--c-marker-fg);
+    border-color: transparent;
+  }
+  .marker-sweep:hover::before {
+    transform: rotate(-1.5deg) scaleX(1);
+  }
+}
+.marker-sweep:focus-visible {
+  color: var(--c-marker-fg);
+}
+.marker-sweep:focus-visible::before {
+  transform: rotate(-1.5deg) scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker-sweep,
+  .marker-sweep::before,
+  .marker-hover,
+  .marker-hover::before,
+  .marker-outline {
+    transition: none;
   }
 }
