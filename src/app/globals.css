@@ -21,8 +21,9 @@
   --c-accent-fg: #fafaf9;
   --c-marker: #e2ff5c;
   --c-marker-fg: #1a2000;
-  /* Açık zeminde görünür kalem tonu (ince çizgi, ikon): beyazda ~3:1 */
-  --c-marker-strong: #7a9a00;
+  /* Açık zeminde ince çizgi ve ikon için kalemin daha doygun fosforlu tonu
+     (parlak #e2ff5c beyazda kayboluyordu; zeytin tonu fosforlu durmuyordu) */
+  --c-marker-strong: #c2ec00;
   --c-danger: #c62828;
   --c-danger-hover: #a81f1f;
   --c-danger-soft: #fdecec;

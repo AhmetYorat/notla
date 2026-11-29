@@ -30,7 +30,7 @@ Tailwind sınıfı olarak kullanılır: `bg-bg`, `text-fg-muted`, `border-border
 | `accent-fg` | `#fafaf9` | `#18181b` | Mürekkep zemini üstündeki metin |
 | `marker` | `#e2ff5c` | `#d4f53c` | **Sadece fosforlu kalem** (logo, `<Highlight>`, metin seçimi) |
 | `marker-fg` | `#1a2000` | `#1a2000` | Kalem üstündeki metin |
-| `marker-strong` | `#7a9a00` | `#d4f53c` | Küçük kalem renkli ikonlar (arama ikonu). Açık modda koyu ton: parlak kalem beyazda görünmez |
+| `marker-strong` | `#c2ec00` | `#d4f53c` | İnce kalem çizgisi ve küçük ikonlar (arama ikonu, input alt çizgisi, dosya alanı, ilerleme çubuğu). Açık modda kalemin daha doygun fosforlu tonu: parlak `marker` beyazda kayboluyor |
 | `danger` | `#c62828` | `#f87171` | Hata, silme |
 | `danger-hover` | `#a81f1f` | `#fca5a5` | Danger üstüne gelince |
 | `danger-soft` | `#fdecec` | `#3a1717` | Hata mesajı zemini |
