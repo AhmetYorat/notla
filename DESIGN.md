@@ -41,7 +41,7 @@ Başka renk yok. `marker` buton, zemin veya ikon rengi olarak kullanılmaz. Duru
 
 Notla'nın kimliği: ders notunun altını fosforlu kalemle çizmek. Nerede kullanılır:
 
-1. **Logo:** "Notla" kelimesinin tamamı kalemle çizili (layout.ta, sabit, animasyonsuz)
+1. **Logo:** "Notla" kelimesinin tamamı kalemle çizili (layout'ta, sabit, animasyonsuz)
 2. **`<Highlight>`:** Bir ekranda logo dışında **en fazla 1 tane**, 1–3 kelimelik kısa metin. Örnek: ana sayfa başlığındaki "tek yerde."
 3. **Metin seçimi:** `::selection` kalem rengindedir (global)
 
