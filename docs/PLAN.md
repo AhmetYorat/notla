@@ -2,7 +2,7 @@
 
 > BANÜ öğrencileri için not paylaşım platformu. Repo: https://github.com/AhmetYorat/notla
 
-> IEEE BANÜ CS teknik ekibi · 4 kişi · Son güncelleme: 28 Kasım 2026
+> IEEE BANÜ CS teknik ekibi · 4 kişi · Son güncelleme: 29 Kasım 2026
 
 ## 1. Ne yapıyoruz?
 
@@ -27,7 +27,7 @@ Bandırma Onyedi Eylül Üniversitesi öğrencilerinin ders notlarını paylaşt
 
 | Dönem | Hedef |
 |---|---|
-| **Hafta 0** · 30 Kas – 6 Ara | Sözleşme PR'ı (bkz. §4), herkesin ortamı kurulu |
+| **Hafta 0** · 30 Kas – 6 Ara | Sözleşme PR'ı (bkz. §5), herkesin ortamı kurulu, **alan adı kararı** (A'nın mail işi buna bağlı, bkz. §13) |
 | **Aralık** · 7 – 31 Ara | Herkes kendi dilimini sahte verilerle uçtan uca bitirir |
 | **Ocak** · finaller | Yavaş mod: sadece küçük düzeltmeler, zorunlu iş yok |
 | **Şubat başı** · tatil | Entegrasyon haftası (sahteleri kaldır), kapalı test, ekipçe 30–50 not yükle |
@@ -67,14 +67,14 @@ Her sahibin tabloları **kendi migration dosyasında** durur (`supabase/migratio
 
 | Tablo | Sahip | Önemli kolonlar |
 |---|---|---|
-| `profiles` | A | `id` (= auth kullanıcı), `full_name` (zorunlu, gerçek ad), `program_id?`, `role` (`user`/`admin`) |
+| `profiles` | A | `id` (= auth kullanıcı), `full_name` (zorunlu, gerçek ad), `program_id?`, `role` (`user`/`admin`) — kullanıcı `role`'ü **değiştiremez** (bkz. §6 A-6) |
 | `faculties` | B | `id`, `name` |
 | `departments` | B | `id`, `faculty_id`, `name` |
 | `programs` | B | `id`, `department_id`, `name`, `level` (`onlisans`/`lisans`) |
 | `courses` | B | `id`, `code` (tekil, örn. `YMM4123`), `name` |
 | `program_courses` | B | `program_id`, `course_id`, `semester` — ortak dersler (FIZ1101 gibi) tek kayıt olur |
 | `course_requests` | B | `id`, `code`, `name`, `requested_by`, `status` |
-| `notes` | C | `id`, `course_id`, `uploader_id`, `title`, `description?`, `term` (örn. `2026-Güz`), `instructor?`, `file_path`, `file_type`, `file_size`, `status` (`active`/`hidden`) |
+| `notes` | C | `id`, `course_id`, `uploader_id`, `title`, `description?`, `term` (örn. `2026-Güz`), `instructor?`, `file_path`, `file_type`, `file_size`, `status` (`pending`/`active`/`hidden`), `created_at` |
 | `reports` | D | `id`, `note_id`, `reporter_id`, `reason`, `details?`, `status` (`open`/`resolved`) |
 
 `notes.status` kolonu D'nin "notu gizle" işi için baştan konur. Adminin bu kolonu güncelleyebilmesini sağlayan RLS kuralını C yazar, D sadece kullanır.
@@ -98,7 +98,7 @@ Kurallar:
 - Klasör yapısı (§4'teki sayfalar boş `page.tsx` olarak)
 - Supabase istemci kurulumu, `.env.example` (Supabase + R2 anahtarları)
 - Yerel Supabase kurulumu için README adımları
-- CI: her PR'da `lint` + `typecheck` + `build`
+- CI: her PR'da `lint` + `typecheck` + `build` + `supabase test db` (RLS testleri, bkz. §12)
 - `DESIGN.md` ilk sürümü (D) ve ortak skill seti `.claude/skills/` altında (bkz. §9)
 
 ## 6. Kişi bazlı yol haritası
@@ -111,9 +111,13 @@ Her kişinin işleri **sırayla** yazıldı. Hiçbir madde başkasının bitirme
    - Şifre sıfırlama da mail kodu ile olur (nadir). Oturum süresi uzun tutulur (refresh token), böylece kullanıcı sık sık giriş yapmaz
 2. Sadece `@ogr.bandirma.edu.tr` kabul (hem arayüzde hem sunucuda)
 3. Resend (veya benzeri) SMTP bağlantısı. Supabase'in kendi mail limiti çok düşük. Mail sadece kayıt ve şifre sıfırlamada gittiği için ücretsiz kota rahat yeter
+   - ⚠️ Resend, **doğrulanmış bir alan adı** olmadan başkalarına mail göndermez. Alan adı gelene kadar A kendi mailiyle test eder, ama gerçek kayıt akışı alan adına bağlı
 4. `proxy.ts` ile giriş yapmamış kullanıcıyı `/giris`'e yönlendirme
 5. İlk girişte ad-soyad (zorunlu) ve program seçtiren kısa profil ekranı
 6. `profiles` RLS: herkes kendi profilini düzenler, isimler giriş yapmış herkese görünür
+   - **`role` kolonu kullanıcıya kapalı:** bir trigger, admin olmayan birinin `role`'ü değiştirmesini engeller. Yoksa herkes kendini admin yapabilir
+   - İlk admin elle atanır: Supabase SQL editöründen `update profiles set role = 'admin' where id = '...'`
+7. **Hesabımı sil** (KVKK): `/profil`'de buton, onaydan sonra auth kullanıcısı ve profil silinir. Notlara ne olacağı §13'te açık karar
 
 **Kişi B — Ders Kataloğu**
 1. Bologna seed script'i: her programın son 3–4 müfredatını çeker, koda göre birleştirir, seçmeli grup satırlarını (`BLMSEC3.YY` gibi) atar, sonucu `seed/courses.json`'a yazar. İstekler arası bekleme konur, tek seferlik çalışır
@@ -123,18 +127,27 @@ Her kişinin işleri **sırayla** yazıldı. Hiçbir madde başkasının bitirme
 5. "Dersimi bulamadım" formu + admin onay sayfası
 
 **Kişi C — Notlar**
-1. Cloudflare R2 ile yükleme: bucket **private** olur. Sunucu, giriş kontrolünden sonra kısa ömürlü yükleme linki (presigned URL) üretir, tarayıcı dosyayı doğrudan R2'ye gönderir. Sadece PDF/JPG/PNG, **en fazla 20 MB** (hem istemcide hem sunucuda kontrol)
+1. Cloudflare R2 ile yükleme: bucket **private** olur. Sadece PDF/JPG/PNG, **en fazla 20 MB**. Akış:
+   1. Kullanıcı formu gönderir → sunucu giriş ve günlük sınırı kontrol eder, notu **`pending`** olarak oluşturur
+   2. Sunucu kısa ömürlü yükleme linki (presigned URL) üretir. Link **dosya boyutunu ve türünü de imzalar**, böylece tarayıcı başka boyutta dosya gönderemez
+   3. Tarayıcı dosyayı doğrudan R2'ye yükler
+   4. Tarayıcı "bitti" der → sunucu R2'deki dosyanın **gerçek boyutuna ve ilk baytlarına** (PDF/JPG/PNG imzası) bakar. Uyuyorsa not `active` olur, uymuyorsa dosya ve not silinir
    - R2, Supabase'in RLS kurallarını bilmez. Bu yüzden indirme de sunucudan geçer: not `active` ve kullanıcı giriş yapmışsa kısa ömürlü bir indirme linki verilir. R2 anahtarları asla tarayıcıya gitmez
-2. `/yukle` formu (ders seçimi için `<CoursePicker>`)
-3. `/dersler/[kod]`: dersin bilgisi + notları, yeniden eskiye
-4. `/notlar/[id]`: önizleme, indirme, yükleyen adı, `<ReportButton>`
-5. `notes` RLS: `active` notları giriş yapmış herkes görür, kullanıcı sadece kendi notunu düzenler/siler, admin `status` değiştirebilir
+   - **Temizlik:** 24 saatten eski `pending` notlar ve dosyaları günde bir silinir (Vercel Cron)
+2. Kötüye kullanım ve depolama sınırları:
+   - Kullanıcı başına **günde en fazla 10 yükleme** (sunucuda, `notes` tablosundan sayılır)
+   - Görseller yüklenmeden önce tarayıcıda küçültülür (en uzun kenar ~2000 px, JPEG ~%80). Telefondan çekilen 8 MB'lık fotoğraf ~500 KB'a iner
+3. `/yukle` formu (ders seçimi için `<CoursePicker>`)
+4. `/dersler/[kod]`: dersin bilgisi + notları, yeniden eskiye
+5. `/notlar/[id]`: önizleme, indirme, yükleyen adı, `<ReportButton>`
+6. `notes` RLS: `active` notları giriş yapmış herkes görür, kullanıcı sadece kendi notunu düzenler/siler, admin `status` değiştirebilir
 
 **Kişi D — Moderasyon & Arayüz**
 1. `DESIGN.md` ilk sürümü (renk, yazı, boşluk, animasyon token'ları) + ortak layout, üst menü, `components/ui`
 2. Ana sayfa (son yüklenenler, popüler dersler, arama kutusu)
 3. `<ReportButton>` + `reports` tablosu ve RLS
 4. `/admin/raporlar`: açık raporlar, "notu gizle", "raporu kapat"
+   - `/admin` ana sayfasında toplam depolama kullanımı (R2 ücretsiz alanı 10 GB). 8 GB'ı geçince uyarı
 5. Kullanım şartları + KVKK aydınlatma metni + telif kaldırma talebi açıklaması
 6. Mobil görünüm turu (bütün sayfalar, Şubat'ta)
 
@@ -151,6 +164,8 @@ Sahte sürümlerin gerçekleriyle değiştirildiği tek hafta. Sıra:
 
 ## 8. Git ve PR düzeni
 
+- Repo **public**. GitHub Free'de branch koruması sadece public repolarda var, Vercel Hobby'de de ekipçe deploy sorunsuz olur
+- Public olduğu için: **anahtar, şifre, `.env` dosyası asla commit edilmez.** Gerçek değerler sadece `.env.local` ve Vercel ortam değişkenlerinde durur, repoda sadece `.env.example` (boş değerlerle) olur
 - `main` korumalı, doğrudan push yok
 - Branch adı: `<isim>/<kısa-konu>` (örn. `elif/upload-form`)
 - Küçük PR'lar (ideal: 1–2 günlük iş). En az 1 onay. Başka birinin klasörüne dokunuyorsa o kişi onaylar
@@ -191,11 +206,23 @@ Claude Code kullanmayan biri için skill'ler zorunlu değil. **`DESIGN.md`'ye uy
 Bir iş şu durumda bitmiş sayılır:
 - `main`'e merge edilmiş ve CI yeşil
 - Telefonda da düzgün görünüyor
-- RLS kuralı yazılmış ve "başkasının verisine erişemiyorum" diye elle denenmiş
+- RLS kuralı yazılmış ve **otomatik testi var** (`supabase/tests/`, bkz. §12)
 - Sahte veriyle de, (varsa) gerçek veriyle de çalışıyor
 - Arayüz işiyse: `DESIGN.md`'ye uyuyor ve `break-ui` ile en kötü veriyle (uzun ders adı, boş liste, uzun isim) denenmiş
 
-## 12. Kararlar
+## 12. Güvenlik ve işletme
+
+Kimsenin dilimine tam oturmayan ama atlanırsa pahalıya patlayacak işler.
+
+| Konu | Ne yapılır | Sahip |
+|---|---|---|
+| **RLS testleri** | Her sahip kendi tabloları için `supabase/tests/` altına test yazar: "öğrenci başkasının notunu silemez", "öğrenci kendini admin yapamaz", "`hidden` not görünmez" gibi. CI'da `supabase test db` ile çalışır. Güvenlik tamamen bu kurallara dayandığı için elle denemek yetmez | Her tablo sahibi |
+| **Yedek** | Supabase ücretsiz katmanında otomatik yedek **yok**. Haftalık bir GitHub Action `supabase db dump` alır, **şifreler** (age/gpg) ve ayrı bir private R2 bucket'ına (`notla-backups`) yükler. ⚠️ Repo public olduğu için yedek asla Actions artifact'ı olarak bırakılmaz, herkes indirebilir | Proje sorumlusu |
+| **Depolama bütçesi** | R2 ücretsiz alanı 10 GB. Görsel küçültme + günlük yükleme sınırı (§6 C-2) + admin panelinde doluluk göstergesi (§6 D-4) | C + D |
+| **Supabase duraklatma** | Ücretsiz proje 1 hafta hiç kullanılmazsa duraklatılır. Yayından sonra sorun olmaz, Ocak'taki sessiz dönemde dev projesi durabilir (panelden tek tıkla açılır) | Proje sorumlusu |
+| **KVKK hakları** | Hesap silme (§6 A-7), aydınlatma metni (§6 D-5). Yedeklerde silinen kullanıcı en fazla 4 hafta kalır (eski yedekler silinir) | A + D |
+
+## 13. Kararlar
 
 **Verilen (28 Kasım 2026)**
 - Görünen ad: **gerçek ad** (ad-soyad zorunlu)
@@ -204,6 +231,8 @@ Bir iş şu durumda bitmiş sayılır:
 - Dosya deposu: **Cloudflare R2** (private bucket, presigned URL)
 - Maksimum dosya boyutu: **20 MB**
 - Proje adı: **Notla** (29 Kasım 2026)
+- Repo: **public** (29 Kasım 2026)
 
 **Açık**
-- [ ] Alan adı
+- [ ] **Alan adı — Hafta 0 bitmeden.** A'yı bloke eder: alan adı olmadan doğrulama maili gitmez
+- [ ] Hesap silinince notlar: silinsin mi, yoksa "Silinmiş kullanıcı" adıyla kalsın mı? (Öneri: kalsın, isim kaldırılır. İsteyen önce notlarını kendisi silebilir)
