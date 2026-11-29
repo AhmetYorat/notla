@@ -44,7 +44,12 @@ Notla'nın kimliği: ders notunun altını fosforlu kalemle çizmek. Nerede kull
 1. **Logo:** "Notla" kelimesinin tamamı kalemle çizili (layout'ta, sabit, animasyonsuz)
 2. **`<Highlight>`:** Bir ekranda logo dışında **en fazla 1 tane**, 1–3 kelimelik kısa metin. Örnek: ana sayfa başlığındaki "tek yerde."
 3. **Metin seçimi:** `::selection` kalem rengindedir (global)
-4. **Not kartı hover'ı:** `<NoteCard>` başlığının tamamı logodaki gibi kalemle boyanır (`.marker-hover`, `--dur-base`) ve aynı anda dosya türü kutusunun çevresi kalemle çizilir (`.marker-outline`, `--dur-draw`). Sadece fareli cihazlarda ve klavye odağında. Bu ikisi karta aittir; başka yerde kullanılmaz.
+4. **Hover = kalem (sitenin ortak dili):** Fareyle üzerine gelinen her şey kalemle boyanır. Sadece fareli cihazlarda ve klavye odağında (`focus-visible`).
+   - **Bağlantılar ve metin:** `group` sınıflı öğenin içindeki `<span className="marker-hover">` yazının tamamı logodaki gibi boyanır (`--dur-base`). Menü, alt bilgi, not kartı başlığı, ders arama sonuçları, not sayfasındaki ders bağlantısı.
+   - **Butonlar:** `primary`, `secondary`, `ghost` otomatik olarak `marker-sweep` alır: kalem soldan sağa butonu boyar. `danger` hariç (kırmızı anlam taşır).
+   - **Dosya kutusu:** Not kartında kutunun çevresi kalemle çizilir (`.marker-outline`, `--dur-draw`).
+   - **İstisna:** Form seçenekleri (radyo/onay satırları) bağlantı değildir, sade `surface-muted` hover kullanır.
+   - Yeni bir bağlantı yazarken `hover:text-fg` gibi kendi hover'ını yazma; `group` + `marker-hover` kullan.
 
 `<Highlight animate>` kalemi soldan sağa çizer (`--dur-hero`, 650ms). **Sadece nadir görülen yerlerde** (ana sayfa başlığı, ilk yükleme sonrası teşekkür ekranı gibi). Listeler, ders sayfaları, sık açılan ekranlar animasyonsuz kullanır. Bileşen iki katmanlıdır: animasyon sırasında metin hiçbir an görünmez olmaz (koyu mod dahil).
 

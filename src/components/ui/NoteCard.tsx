@@ -89,9 +89,9 @@ export function NoteList({ notes, empty }: NoteListProps) {
           </p>
           <Link
             href="/yukle"
-            className="mt-2 font-medium text-fg underline underline-offset-4"
+            className="group mt-2 font-medium text-fg underline underline-offset-4"
           >
-            Not yükle
+            <span className="marker-hover">Not yükle</span>
           </Link>
         </div>
       )

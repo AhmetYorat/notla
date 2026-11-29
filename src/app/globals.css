@@ -259,7 +259,38 @@ body {
     stroke-dashoffset var(--dur-draw) linear;
 }
 
+/*
+ * Fosforlu kalem butonu: Button'un primary/secondary/ghost hover'ı.
+ * Kalem (arka plan görseli) butonun kendi renginin üstünden soldan sağa geçer,
+ * yazı kalem üstü rengine döner. Tailwind'in transition sınıfları katmanlı
+ * olduğu için buradaki transition onları ezer; transform (basma) da dahil.
+ */
+.marker-sweep {
+  background-image: linear-gradient(var(--c-marker), var(--c-marker));
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 0% 100%;
+  transition:
+    background-size var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .marker-sweep:hover {
+    background-size: 100% 100%;
+    color: var(--c-marker-fg);
+    border-color: var(--c-marker);
+  }
+}
+.marker-sweep:focus-visible {
+  background-size: 100% 100%;
+  color: var(--c-marker-fg);
+  border-color: var(--c-marker);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .marker-sweep,
   .marker-hover,
   .marker-outline {
     transition: none;

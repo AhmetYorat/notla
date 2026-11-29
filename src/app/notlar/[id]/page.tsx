@@ -50,9 +50,11 @@ export default async function NotPage({
           {course && (
             <Link
               href={`/dersler/${encodeURIComponent(course.code)}`}
-              className="self-start font-mono text-sm text-fg-muted hover:text-fg"
+              className="group self-start font-mono text-sm text-fg-muted"
             >
-              {course.code} · {course.name}
+              <span className="marker-hover">
+                {course.code} · {course.name}
+              </span>
             </Link>
           )}
           <h1 className="break-words text-balance text-3xl font-semibold tracking-tight">

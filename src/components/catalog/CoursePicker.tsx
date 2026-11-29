@@ -66,10 +66,10 @@ export function CoursePicker({
               <button
                 type="button"
                 onClick={() => onSelect(c)}
-                className="flex w-full items-baseline gap-3 rounded-md px-3 py-2.5 text-left hover:bg-surface-muted focus-visible:bg-surface-muted"
+                className="group flex w-full items-baseline gap-3 rounded-md px-3 py-2.5 text-left hover:bg-surface-muted focus-visible:bg-surface-muted"
               >
                 <span className="font-mono text-sm text-fg-muted">{c.code}</span>
-                <span className="text-fg">{c.name}</span>
+                <span className="marker-hover text-fg">{c.name}</span>
               </button>
             </li>
           ))}
@@ -78,8 +78,8 @@ export function CoursePicker({
       {query.trim() && !isPending && results.length === 0 && (
         <p className="absolute inset-x-0 top-full z-10 mt-2 rounded-lg border border-border bg-surface px-4 py-3 text-sm text-fg-muted shadow-md">
           Bu isimde bir ders bulamadık.{" "}
-          <a href="/ders-oner" className="font-medium text-fg underline underline-offset-4">
-            Dersi öner
+          <a href="/ders-oner" className="group font-medium text-fg underline underline-offset-4">
+            <span className="marker-hover">Dersi öner</span>
           </a>
         </p>
       )}

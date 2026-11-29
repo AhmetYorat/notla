@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 const linkClass =
-  "inline-flex items-center rounded-md px-3 py-2 text-sm font-medium text-fg-muted transition-colors duration-(--dur-fast) ease-out hover:text-fg";
+  "group inline-flex items-center rounded-md px-3 py-2 text-sm font-medium text-fg-muted";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -52,10 +52,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Link>
             <nav aria-label="Ana menü" className="flex flex-wrap items-center gap-1">
               <Link href="/dersler" className={linkClass}>
-                Dersler
+                <span className="marker-hover">Dersler</span>
               </Link>
               <Link href="/profil" className={linkClass} aria-label="Profil">
-                {/* Telefonda ikon, geniş ekranda yazı */}
+                {/* Telefonda ikon, geniş ekranda yazı; ikisi de kalemle boyanır */}
+                <span className="marker-hover inline-flex items-center">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 20 20"
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <path d="M3.75 17c.9-3 3.3-4.5 6.25-4.5S15.35 14 16.25 17" />
                 </svg>
                 <span className="hidden sm:inline">Profil</span>
+                </span>
               </Link>
               <Link
                 href="/yukle"
@@ -85,13 +87,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <nav aria-label="Alt bilgi">
               <ul className="flex flex-wrap gap-x-4 gap-y-1">
                 <li>
-                  <Link href="/kullanim-sartlari" className="hover:text-fg">
-                    Kullanım şartları
+                  <Link href="/kullanim-sartlari" className="group">
+                    <span className="marker-hover">Kullanım şartları</span>
                   </Link>
                 </li>
                 <li>
-                  <Link href="/kvkk" className="hover:text-fg">
-                    KVKK
+                  <Link href="/kvkk" className="group">
+                    <span className="marker-hover">KVKK</span>
                   </Link>
                 </li>
               </ul>
