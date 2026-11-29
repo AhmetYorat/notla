@@ -38,7 +38,7 @@ Bandırma Onyedi Eylül Üniversitesi öğrencilerinin ders notlarını paylaşt
 
 Amaç: **"X'in şunu bitirmesini bekliyorum" cümlesi hiç kurulmasın.**
 
-1. **Herkes bir özelliğin baştan sona sahibi (dikey dilim).** Sayfası, veritabanı tablosu, güvenlik kuralları (RLS) ve testi aynı kişide. "Biri frontend, biri backend" bölüşümü yok, çünkü bekleme orada başlar. **Tek istisna arayüz kalıbı:** ekranların görünümünü D çizer, sahibi mantığı bağlar (karma model, bkz. §4). Sahibi yine de kimseyi beklemez (aşağıdaki 1 gün kuralı)
+1. **Herkes bir özelliğin baştan sona sahibi (dikey dilim).** Sayfası, veritabanı tablosu, güvenlik kuralları (RLS) ve testi aynı kişide. "Biri frontend, biri backend" bölüşümü yok, çünkü bekleme orada başlar. Arayüz de buna dahil: herkes kendi ekranını yapar, tutarlılığı ortak tasarım sistemi sağlar (bkz. §4)
 2. **Önce sözleşme, sonra kod.** Hafta 0'da tablolar, tipler ve paylaşılan fonksiyonların imzaları tek bir PR ile `main`'e girer. Ondan sonra herkes bu imzalara göre yazar, içinin dolmasını beklemez.
 3. **Her bağımlılığın sahte bir yedeği var.** Başkasının işi hazır değilse sahte sürümü kullanırsın (bkz. §5). Gerçeği geldiğinde imza aynı olduğu için kodun değişmez.
 4. **Klasör sahipliği.** Herkes kendi klasörlerine yazar. Başkasının klasöründe değişiklik gerekiyorsa sahibine sorulur veya PR'da sahibi reviewer yapılır. Bu sayede merge conflict neredeyse hiç olmaz.
@@ -57,27 +57,17 @@ Amaç: **"X'in şunu bitirmesini bekliyorum" cümlesi hiç kurulmasın.**
 
 **Sen (proje sorumlusu)** bu dört kişiden biri olarak kendi dilimini yaparken ek olarak: Hafta 0 sözleşme PR'ını hazırlar, PR'ları inceler ve haftalık toplantıyı yönetirsin.
 
-### Arayüz: karma model (29 Kasım 2026)
+### Arayüz: herkes kendi ekranını yapar, D tasarım sistemini sağlar (29 Kasım 2026)
 
-Site tek elden çıkmış gibi görünsün diye **bütün ekranların görünümünü D çizer**; sayfanın **mantığını sahibi bağlar**. D ekranları sahte verilere (§5.2) karşı yapar, kimseyi beklemez.
+Herkes kendi sayfasının arayüzünü de yapar (dikey dilim). Site yine tek elden çıkmış gibi görünür, çünkü tasarım sistemi hazır ve herkes onu kullanır:
 
-| Sayfa | D: arayüz | Sahibi: mantık |
-|---|---|---|
-| `/giris`, `/auth/*` | Kayıt, 6 haneli kod, giriş, şifre sıfırlama ekranları; yükleniyor ve hata halleri | **A:** Supabase auth çağrıları, `@ogr` kontrolü, yönlendirmeler |
-| `/profil` | Profil formu, hesap silme onayı | **A:** kaydetme, hesap silme |
-| `/dersler` | Fakülte → program → ders göz atma ekranı | **B:** veri fonksiyonları (`catalog.ts`) |
-| `/ders-oner`, `/admin/ders-talepleri` | Öneri formu, talep listesi | **B:** kaydetme, onay/ret |
-| `/yukle` | Ders ve dönem seçimi, sürükle-bırak, ilerleme, yükleme sonrası teşekkür (animasyonlu kalem) | **C:** R2 yükleme, dosya doğrulama, önizleme üretimi, günlük sınır |
-| `/dersler/[kod]`, `/notlar/[id]` | ✓ yapıldı | **C:** gerçek veri, indirme linki |
-| `/`, `/admin/*`, yasal sayfalar | ✓ yapıldı | **D** |
+- **`DESIGN.md`** renkleri, yazıyı, boşlukları, fosforlu kalem dilini ve hover kurallarını tanımlar. Yeni renk ya da ölçü uydurulmaz.
+- **`src/components/ui/`** hazır bileşenler: `Button`, `Input`, `Card`, `NoteCard`/`NoteList`, `FileTypeIcon`, `NotePreview`, `Highlight`, `ReportButton`, `ThemeToggle`. Sayfa önce bunlarla kurulur.
+- **D, bileşen sağlayıcısıdır.** Bir sayfa için yeni bir parça gerekirse (6 haneli kod kutusu, dosya sürükle-bırak alanı, adım göstergesi gibi) sahibi D'den ister, D bileşeni yapar, sahibi kullanır. Beklememek için sahibi o arada sade bir yer tutucuyla ilerler (1 gün kuralı, §3).
+- **Arayüz içeren her PR'ı D onaylar** ve gerekirse cila turu yapar. Telefonda görünüm turu (Şubat) D'nin işi.
+- **Özel anlar D'de:** fosforlu kalemin animasyonlu kullanıldığı nadir ekranlar (ana sayfa başlığı, 404, yükleme sonrası teşekkür ekranı).
 
-**Nasıl işler:**
-1. D ekranı sahte veriyle bir PR'da açar, **sahibi reviewer** olur. Ekran, sahibinin fonksiyon imzalarını kullanır; imza değişmez.
-2. Sahibi mantığı o ekrana bağlar (form gönderimi, doğrulama, hata mesajları). Görünümü değiştirmesi gerekirse D'ye sorar.
-3. **Sahibi beklemez:** D'nin ekranı henüz yoksa mantığı `components/ui` ile yapılmış sade bir formda geliştirir, ekran gelince taşır (1 gün kuralı, §3).
-4. Arayüz içeren her PR'ı D onaylar (`DESIGN.md`).
-
-**D'nin ekran sırası** (kimin önce ihtiyacı varsa): A `/giris` → C `/yukle` → B `/dersler` → A `/profil` → B `/ders-oner` ve talepler.
+Neden karma model değil: ekranı D, mantığı sahibi yapınca her ekranda iki kişi olur; ya D sahibinin kararlarını (fonksiyon imzaları, akış) vermek zorunda kalır ya da onu bekler. Tasarım sistemi hazır olduğu için tutarlılığı ayrı bir ekran sahipliği olmadan sağlayabiliyoruz.
 
 ## 5. Sözleşmeler (Hafta 0 PR'ı)
 
@@ -172,8 +162,9 @@ Her kişinin işleri **sırayla** yazıldı. Hiçbir madde başkasının bitirme
 4. ✓ `/admin/raporlar`: açık raporlar, "notu gizle", "raporu kapat"
    - [ ] `/admin` ana sayfasında toplam depolama kullanımı (R2 ücretsiz alanı 10 GB). 8 GB'ı geçince uyarı — R2 bağlanınca
 5. ✓ Kullanım şartları + KVKK aydınlatma metni + telif bildirimi (taslak, hukuki inceleme bekliyor, §13)
-6. **Ekran kalıpları (karma model, §4):** `/giris` → `/yukle` → `/dersler` → `/profil` → `/ders-oner` ve talepler
-7. Mobil görünüm turu (bütün sayfalar, Şubat'ta)
+6. **Bileşen sağlayıcısı (§4):** istek geldikçe yeni ortak bileşenler. Şimdiden belli olanlar: 6 haneli kod kutusu (A), dosya sürükle-bırak alanı ve yükleme ilerlemesi (C), yükleme sonrası teşekkür ekranı (C ile birlikte, animasyonlu kalem)
+7. Arayüz PR'larını onaylama ve cila turu
+8. Mobil görünüm turu (bütün sayfalar, Şubat'ta)
 
 ## 7. Entegrasyon (Şubat başı)
 
@@ -256,7 +247,7 @@ Kimsenin dilimine tam oturmayan ama atlanırsa pahalıya patlayacak işler.
 - Maksimum dosya boyutu: **20 MB**
 - Proje adı: **Notla** (29 Kasım 2026)
 - Repo: **public** (29 Kasım 2026)
-- Arayüz iş bölümü: **karma model**, görünümü D çizer, mantığı sayfa sahibi bağlar (§4, 29 Kasım 2026)
+- Arayüz iş bölümü: **herkes kendi ekranını yapar**, D tasarım sistemini ve yeni bileşenleri sağlar, arayüz PR'larını onaylar (§4, 29 Kasım 2026)
 
 **Açık**
 - [ ] **Yasal metinler:** taslaklar hazır (`/kvkk`, `/kullanim-sartlari`). Yayından önce: veri sorumlusu ve iletişim e-postası `src/lib/site.ts`'e yazılacak, metinler hukukçuya/üniversite hukuk birimine okutulacak, sonra `legalDraft: false`. Kayıt ekranında (A) şartlara ve aydınlatma metnine bağlantı olacak
