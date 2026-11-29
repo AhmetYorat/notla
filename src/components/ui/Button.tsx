@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes } from "react";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
+export type ButtonVariant = "primary" | "ink" | "secondary" | "ghost" | "danger";
 export type ButtonSize = "sm" | "md";
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -19,10 +19,14 @@ const base =
 
 // primary: fosforlu kalem renginde (sayfadaki en önemli işlem markanın rengiyle).
 //   Hover'da logodaki gibi hafif eğilir ve bir ton koyulaşır (btn-marker, globals.css).
+// ink: alternatif ana buton (eski primary). Koyu dolu (koyu modda beyaz), hover'da
+//   kalem soldan sağa boyar. Yeşilin "kutlama" havası uymayan ciddi işlemler için
+//   (ör. admin "Onayla"). primary'nin YERİNE kullanılır, yanına konmaz.
 // marker-sweep: secondary/ghost hover'ında kalem soldan sağa butonu boyar.
 // danger bilerek kalemsiz: kırmızı anlam taşır.
 const variants: Record<ButtonVariant, string> = {
   primary: "btn-marker border border-marker-strong bg-marker text-marker-fg shadow-sm",
+  ink: "marker-sweep bg-accent text-accent-fg shadow-sm",
   secondary:
     "marker-sweep border border-border-strong bg-surface text-fg shadow-sm",
   ghost: "marker-sweep bg-transparent text-fg",

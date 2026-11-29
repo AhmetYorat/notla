@@ -54,9 +54,10 @@ export default function BilesenlerPage() {
         </p>
       </header>
 
-      <Section id="buton" title="Button" usage='<Button variant="primary|secondary|ghost|danger" size="sm|md">'>
+      <Section id="buton" title="Button" usage='<Button variant="primary|ink|secondary|ghost|danger" size="sm|md">'>
         <div className="flex flex-wrap items-center gap-3">
           <Button>Ana işlem</Button>
+          <Button variant="ink">Ana işlem (ink)</Button>
           <Button variant="secondary">İkincil</Button>
           <Button variant="ghost">Sade</Button>
           <Button variant="danger">Sil</Button>
