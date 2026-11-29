@@ -1,49 +1,70 @@
+// Sahibi: Kişi D
 import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
+import { buttonClassName } from "@/components/ui";
 import "./globals.css";
+
+// latin-ext: ğ, ş, ı, İ gibi Türkçe harfler için şart.
+const geist = Geist({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-geist",
+});
+const geistMono = Geist_Mono({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-geist-mono",
+});
 
 export const metadata: Metadata = {
   title: { template: "%s · Notla", default: "Notla" },
   description: "BANÜ öğrencileri için not paylaşım platformu",
 };
 
-const navLinks = [
-  { href: "/dersler", label: "Dersler" },
-  { href: "/yukle", label: "Yükle" },
-  { href: "/profil", label: "Profil" },
-];
-
 const linkClass =
-  "rounded-md px-3 py-2 text-sm font-medium text-fg-muted transition-colors duration-(--dur-fast) ease-out hover:bg-surface-muted hover:text-fg";
+  "rounded-md px-3 py-2 text-sm font-medium text-fg-muted transition-colors duration-(--dur-fast) ease-out hover:text-fg";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="tr" className="h-full">
+    <html
+      lang="tr"
+      className={`h-full ${geist.variable} ${geistMono.variable}`}
+    >
       <body className="flex min-h-full flex-col bg-bg text-fg">
-        <header className="border-b border-border bg-surface">
-          <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-2 px-4 py-2 sm:px-6">
+        <header className="sticky top-0 z-20 border-b border-border bg-bg/80 backdrop-blur-md">
+          <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-2 px-4 sm:px-6">
             <Link
               href="/"
-              className="rounded-md px-1 py-2 text-lg font-semibold tracking-tight text-fg"
+              aria-label="Notla ana sayfa"
+              className="rounded-md text-lg font-semibold tracking-tight text-fg"
             >
-              Notla
+              Not
+              <span className="relative isolate inline-block px-0.5">
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-[0.2em] bottom-[0.05em] -z-10 -rotate-2 rounded-sm bg-marker"
+                />
+                <span className="text-marker-fg">la</span>
+              </span>
             </Link>
-            <nav aria-label="Ana menü">
-              <ul className="flex items-center gap-1">
-                {navLinks.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} className={linkClass}>
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+            <nav aria-label="Ana menü" className="flex items-center gap-1">
+              <Link href="/dersler" className={linkClass}>
+                Dersler
+              </Link>
+              <Link href="/profil" className={linkClass}>
+                Profil
+              </Link>
+              <Link
+                href="/yukle"
+                className={buttonClassName({ size: "sm", className: "ml-1" })}
+              >
+                Not yükle
+              </Link>
             </nav>
           </div>
         </header>
         <div className="flex flex-1 flex-col">{children}</div>
         <footer className="border-t border-border">
-          <div className="mx-auto flex w-full max-w-5xl flex-col gap-2 px-4 py-6 text-sm text-fg-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="mx-auto flex w-full max-w-5xl flex-col gap-2 px-4 py-8 text-sm text-fg-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <nav aria-label="Alt bilgi">
               <ul className="flex flex-wrap gap-x-4 gap-y-1">
                 <li>
@@ -58,7 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </li>
               </ul>
             </nav>
-            <p>IEEE BANÜ CS</p>
+            <p>IEEE BANÜ CS ile öğrenciler tarafından yapıldı</p>
           </div>
         </footer>
       </body>

@@ -5,3 +5,6 @@ export type { InputProps } from "./Input";
 export { Card } from "./Card";
 export type { CardProps } from "./Card";
 export { ReportButton } from "./ReportButton";
+export { Highlight } from "./Highlight";
+export type { HighlightProps } from "./Highlight";
+export { buttonClassName } from "./Button";

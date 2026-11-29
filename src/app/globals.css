@@ -15,10 +15,12 @@
   --c-fg: #1c1c1a;
   --c-fg-muted: #5c5c57;
   --c-fg-subtle: #6b6b66;
-  --c-accent: #2f4fd8;
-  --c-accent-hover: #2440b8;
-  --c-accent-soft: #eaeefc;
-  --c-accent-fg: #ffffff;
+  --c-accent: #18181b;
+  --c-accent-hover: #3f3f46;
+  --c-accent-soft: #f0f0ee;
+  --c-accent-fg: #fafaf9;
+  --c-marker: #e2ff5c;
+  --c-marker-fg: #1a2000;
   --c-danger: #c62828;
   --c-danger-hover: #a81f1f;
   --c-danger-soft: #fdecec;
@@ -28,6 +30,7 @@
   --dur-fast: 120ms;
   --dur-base: 180ms;
   --dur-slow: 260ms;
+  --dur-hero: 650ms;
 
   color-scheme: light;
 }
@@ -43,10 +46,12 @@
     --c-fg: #ededeb;
     --c-fg-muted: #a3a39d;
     --c-fg-subtle: #8c8c86;
-    --c-accent: #7c93ff;
-    --c-accent-hover: #98aaff;
-    --c-accent-soft: #1e2547;
-    --c-accent-fg: #0e1230;
+    --c-accent: #fafaf9;
+    --c-accent-hover: #d4d4d8;
+    --c-accent-soft: #26262a;
+    --c-accent-fg: #18181b;
+    --c-marker: #d4f53c;
+    --c-marker-fg: #1a2000;
     --c-danger: #f87171;
     --c-danger-hover: #fca5a5;
     --c-danger-soft: #3a1717;
@@ -75,14 +80,17 @@
   --color-danger-hover: var(--c-danger-hover);
   --color-danger-soft: var(--c-danger-soft);
   --color-danger-fg: var(--c-danger-fg);
+  --color-marker: var(--c-marker);
+  --color-marker-fg: var(--c-marker-fg);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
 }
 
 @theme {
-  /* Yazı */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
+  /* Yazı (aileler yukarıda, Geist next/font ile layout.tsx'te yüklenir) */
   --text-*: initial;
   --text-xs: 0.75rem;
   --text-xs--line-height: 1rem;
@@ -98,6 +106,10 @@
   --text-2xl--line-height: 2.125rem;
   --text-3xl: 2.25rem;
   --text-3xl--line-height: 2.5rem;
+  --text-4xl: 3rem;
+  --text-4xl--line-height: 3.25rem;
+  --text-5xl: 3.75rem;
+  --text-5xl--line-height: 4rem;
 
   --font-weight-*: initial;
   --font-weight-normal: 400;
@@ -120,6 +132,17 @@
   --ease-*: initial;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* İmza animasyonu: fosforlu kalem soldan sağa çizilir (sadece <Highlight animate>) */
+  --animate-marker: marker-in var(--dur-hero) var(--ease-in-out) 250ms both;
+  @keyframes marker-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
 }
 
 html {
@@ -127,6 +150,7 @@ html {
   color: var(--c-fg);
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
+  accent-color: var(--c-accent);
 }
 
 body {
@@ -143,8 +167,10 @@ body {
   outline-offset: 2px;
 }
 
+/* Metin seçimi de fosforlu kalem: küçük ama akılda kalan bir detay */
 ::selection {
-  background: var(--c-accent-soft);
+  background: var(--c-marker);
+  color: var(--c-marker-fg);
 }
 
 /* Hareket azaltma: transform/kayma yok, sadece anlık renk/opaklık. */
@@ -154,6 +180,7 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
 }

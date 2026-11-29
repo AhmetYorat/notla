@@ -6,7 +6,9 @@ Tek kaynak. Sahibi: **Kişi D**. Renk, yazı, boşluk, köşe, gölge ve animasy
 
 **Kimse yeni renk, ölçü, gölge veya süre uydurmaz. Buradaki token'ları kullanır.** Bir token eksikse ya da değişmesi gerekiyorsa PR açılır, `DESIGN.md` ile `globals.css` birlikte değişir ve **D onaylar**. Rastgele hex, `text-[13px]`, `p-[7px]`, `rounded-[9px]`, `duration-[250ms]` yazılmaz. (`globals.css` Tailwind'in varsayılan renk, yazı ve köşe paletini kapatır; token dışı sınıflar etkisiz kalır.)
 
-Hissiyat: sade bir öğrenci aracı. Nötr zemin, tek vurgu rengi, az gölge, hızlı ve sakin hareket. Gösterişli değil.
+Hissiyat: **modern ve sade, ama birkaç yerde gerçekten özel.** Zeminin %95'i sakin: nötr renkler, mürekkep siyahı butonlar, ince çizgiler, bol boşluk. Kalan %5'te imzamız devreye girer: **fosforlu kalem** (bkz. aşağıda). Özel anlar az olduğu için özel kalır.
+
+Sürüm: **v2** (29 Kasım 2026).
 
 ## Renkler
 
@@ -22,23 +24,35 @@ Tailwind sınıfı olarak kullanılır: `bg-bg`, `text-fg-muted`, `border-border
 | `fg` | `#1c1c1a` | `#ededeb` | Ana metin |
 | `fg-muted` | `#5c5c57` | `#a3a39d` | İkincil metin |
 | `fg-subtle` | `#6b6b66` | `#8c8c86` | İpucu, yer tutucu (sadece büyük/yardımcı metin) |
-| `accent` | `#2f4fd8` | `#7c93ff` | Tek vurgu: birincil buton, bağlantı, odak |
-| `accent-hover` | `#2440b8` | `#98aaff` | Vurgu üstüne gelince |
-| `accent-soft` | `#eaeefc` | `#1e2547` | Vurgu tonlu hafif zemin |
-| `accent-fg` | `#ffffff` | `#0e1230` | Vurgu zemini üstündeki metin |
+| `accent` | `#18181b` | `#fafaf9` | Mürekkep: birincil buton, bağlantı, odak halkası |
+| `accent-hover` | `#3f3f46` | `#d4d4d8` | Mürekkep üstüne gelince |
+| `accent-soft` | `#f0f0ee` | `#26262a` | Hafif vurgulu zemin |
+| `accent-fg` | `#fafaf9` | `#18181b` | Mürekkep zemini üstündeki metin |
+| `marker` | `#e2ff5c` | `#d4f53c` | **Sadece fosforlu kalem** (logo, `<Highlight>`, metin seçimi) |
+| `marker-fg` | `#1a2000` | `#1a2000` | Kalem üstündeki metin |
 | `danger` | `#c62828` | `#f87171` | Hata, silme |
 | `danger-hover` | `#a81f1f` | `#fca5a5` | Danger üstüne gelince |
 | `danger-soft` | `#fdecec` | `#3a1717` | Hata mesajı zemini |
 | `danger-fg` | `#ffffff` | `#2a0a0a` | Danger zemini üstündeki metin |
 
-Başka renk yok. Durum bilgisini sadece renkle verme, metin veya ikon da ekle.
+Başka renk yok. `marker` buton, zemin veya ikon rengi olarak kullanılmaz. Durum bilgisini sadece renkle verme, metin veya ikon da ekle.
+
+## Fosforlu kalem (imza)
+
+Notla'nın kimliği: ders notunun altını fosforlu kalemle çizmek. Nerede kullanılır:
+
+1. **Logo:** "Not**la**" (layout'ta, sabit)
+2. **`<Highlight>`:** Bir ekranda logo dışında **en fazla 1 tane**, 1–3 kelimelik kısa metin. Örnek: ana sayfa başlığındaki "tek yerde."
+3. **Metin seçimi:** `::selection` kalem rengindedir (global)
+
+`<Highlight animate>` kalemi soldan sağa çizer (`--dur-hero`, 650ms). **Sadece nadir görülen yerlerde** (ana sayfa başlığı, ilk yükleme sonrası teşekkür ekranı gibi). Listeler, ders sayfaları, sık açılan ekranlar animasyonsuz kullanır. Bileşen iki katmanlıdır: animasyon sırasında metin hiçbir an görünmez olmaz (koyu mod dahil).
 
 ## Yazı
 
-Sistem yazı tipi (indirme yok, hızlı, Türkçe karakterler sorunsuz). Tek aile.
+**Geist** ve **Geist Mono**, `next/font` ile `layout.tsx`'te yüklenir (`latin-ext` alt kümesi Türkçe harfler için şart). Kendi sunucumuzdan gelir, Google'a istek gitmez.
 
-- `font-sans`: `ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`
-- `font-mono`: `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace` (ders kodları, dosya adları)
+- `font-sans`: Geist (yedek: sistem fontu)
+- `font-mono`: Geist Mono. Ders kodları (`YMM4123`), adım numaraları, dosya boyutları
 - Ağırlıklar: 400 (gövde), 500 (etiket, buton), 600 (başlık). Başka yok.
 
 | Token | Boyut / satır | Kullanım |
@@ -49,7 +63,9 @@ Sistem yazı tipi (indirme yok, hızlı, Türkçe karakterler sorunsuz). Tek ail
 | `text-lg` | 18px / 28px | Kart başlığı, giriş paragrafı |
 | `text-xl` | 22px / 28px | Bölüm başlığı |
 | `text-2xl` | 28px / 34px | Sayfa başlığı |
-| `text-3xl` | 36px / 40px | Ana sayfa başlığı (sadece `/`) |
+| `text-3xl` | 36px / 40px | Büyük sayfa başlığı |
+| `text-4xl` | 48px / 52px | Ana sayfa başlığı, mobil (sadece `/`) |
+| `text-5xl` | 60px / 64px | Ana sayfa başlığı, geniş ekran (sadece `/`) |
 
 Başlıklarda `tracking-tight`, `text-balance`. Paragraf genişliği en fazla `max-w-prose`.
 
@@ -85,7 +101,8 @@ Animasyon sadece geri bildirim ve yön tarifi içindir. Sık kullanılan, klavye
 | `ease-in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` | Ekranda yer değiştiren öğe |
 | `--dur-fast` | 120ms | Hover, renk, press |
 | `--dur-base` | 180ms | Küçük açılır öğe, mesaj belirmesi |
-| `--dur-slow` | 260ms | Panel, diyalog (en uzunu bu; 300ms üstü yok) |
+| `--dur-slow` | 260ms | Panel, diyalog (arayüzde en uzunu bu) |
+| `--dur-hero` | 650ms | **Sadece** `<Highlight animate>` (nadir görülen imza anı, arayüz kuralının tek istisnası) |
 
 Sınıf olarak: `duration-(--dur-fast)`, `ease-out`.
 
@@ -93,7 +110,7 @@ Press geri bildirimi: butonda `active:scale-[0.97]` (tek izinli köşeli değer)
 
 ## Odak halkası
 
-Klavyeyle odaklanan her etkileşimli öğede görünür: `:focus-visible` → 2px `accent` çizgi, 2px dışarıda offset. `globals.css` bunu global verir; `outline-none` yazılmaz. Koyu zeminde de `accent` kontrastı yeterlidir.
+Klavyeyle odaklanan her etkileşimli öğede görünür: `:focus-visible` → 2px `accent` (mürekkep) çizgi, 2px dışarıda offset. `globals.css` bunu global verir; `outline-none` yazılmaz. Form öğeleri (radyo, onay kutusu) `accent-color` ile mürekkep rengini alır.
 
 ## Erişilebilirlik
 
@@ -107,7 +124,9 @@ Klavyeyle odaklanan her etkileşimli öğede görünür: `:focus-visible` → 2p
 
 ## Bileşenler
 
-`src/components/ui/` altında, `index.ts` üzerinden alınır: `Button`, `Input`, `Card`, `ReportButton`. Yeni sayfa önce bunları kullanır; kendi buton/input stilini yazmaz. Prop imzaları değişmez, iç görünüm D tarafından güzelleştirilir (PLAN §5.2).
+`src/components/ui/` altında, `index.ts` üzerinden alınır: `Button`, `Input`, `Card`, `ReportButton`, `Highlight`. Bağlantıyı buton gibi göstermek için `buttonClassName({ variant, size })` kullan (`<Link className={buttonClassName({ size: "sm" })}>`). Yeni sayfa önce bunları kullanır; kendi buton/input stilini yazmaz.
+
+Buton hiyerarşisi: üst menüdeki "Not yükle" dışında, sayfa içeriğinde **en fazla 1 `primary`** (mürekkep). Gerisi `secondary` veya `ghost`. Prop imzaları değişmez, iç görünüm D tarafından güzelleştirilir (PLAN §5.2).
 
 ## Değişiklik süreci
 

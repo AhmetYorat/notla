@@ -28,6 +28,20 @@ const sizes: Record<ButtonSize, string> = {
   md: "h-11 px-4 text-base",
 };
 
+/**
+ * Bağlantıyı (<Link>) buton gibi göstermek için. Prop'lar Button ile aynı.
+ * Örnek: <Link href="/yukle" className={buttonClassName({ size: "sm" })}>
+ */
+export function buttonClassName({
+  variant = "primary",
+  size = "md",
+  className,
+}: { variant?: ButtonVariant; size?: ButtonSize; className?: string } = {}) {
+  return [base, variants[variant], sizes[size], className]
+    .filter(Boolean)
+    .join(" ");
+}
+
 export function Button({
   variant = "primary",
   size = "md",
@@ -38,9 +52,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={[base, variants[variant], sizes[size], className]
-        .filter(Boolean)
-        .join(" ")}
+      className={buttonClassName({ variant, size, className })}
       {...props}
     />
   );
