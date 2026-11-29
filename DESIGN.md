@@ -145,7 +145,7 @@ Klavyeyle odaklanan her etkileşimli öğede görünür: `:focus-visible` → 2p
 
 ## Bileşenler
 
-`src/components/ui/` altında, `index.ts` üzerinden alınır: `Button`, `Input`, `Card`, `ReportButton`, `Highlight`, `NoteCard`, `NoteList`, `formatFileSize`, `fileTypeLabel`, `FileTypeIcon`, `NotePreview`, `ThemeToggle`, `CodeInput`, `FileDropzone`, `UploadProgress`, `UploadSuccess`. **Hepsinin canlı örnekleri ve bütün durumları: `/dev/bilesenler`** (sadece geliştirmede). Yeni bir ekran yapmadan önce oraya bak. Not listesi gösteren her sayfa `<NoteList notes={...} />` kullanır, kendi kartını yazmaz.
+`src/components/ui/` altında, `index.ts` üzerinden alınır: `Button`, `Input`, `Card`, `ReportButton`, `Highlight`, `NoteCard`, `NoteList`, `formatFileSize`, `formatStorageSize`, `fileTypeLabel`, `FileTypeIcon`, `NotePreview`, `ThemeToggle`, `CodeInput`, `FileDropzone`, `UploadProgress`, `UploadSuccess`, `StorageMeter`. **Hepsinin canlı örnekleri ve bütün durumları: `/dev/bilesenler`** (sadece geliştirmede). Yeni bir ekran yapmadan önce oraya bak. Not listesi gösteren her sayfa `<NoteList notes={...} />` kullanır, kendi kartını yazmaz.
 
 Dosya türü kutusu (`<FileTypeIcon>`): listede notun solunda önizleme görseli **yok**, türe göre çizilmiş kutu var. PDF köşesi kıvrık sayfa, görsel (JPG/PNG) fotoğraf karesi. Neden: 48px'lik önizlemede yazı okunmuyor, gerçek fotoğraflar (yamuk, karanlık) listeyi kalabalıklaştırıyor ve koyu modda parlak beyaz kareler gözü başlıktan çekiyor.
 
@@ -176,3 +176,4 @@ Not: `globals.css`'e yeni bir sınıf eklendiğinde geliştirme sunucusu (Turbop
 | `FileDropzone` | C (`/yukle`) | Tür ve 20 MB kontrolünü tarayıcıda yapar (hızlı geri bildirim); asıl kontrol yine sunucuda. Ortada büyük sayfa ikonu: üzerine gelince çevresi kalemle çizilir (NoteCard ile aynı) ve kesikli çerçeve kalem yeşiline döner; sürüklenince alan kalem rengine boyanır |
 | `UploadProgress` | C (`/yukle`) | Kalem izi gibi kalın, düz uçlu çizgi. `value` 0–1; `null` verilirse belirsiz mod (sunucu dosyayı kontrol ederken) |
 | `UploadSuccess` | C (yükleme bitince) | Yüklenen notu sitedeki `NoteCard` ile gösterir. Animasyonlu kalemin kullanıldığı nadir anlardan biri; başka yerde benzerini yapma |
+| `StorageMeter` | D (`/admin`) | Depolama doluluğu. Kalem yeşili çubuk, uyarı eşiğinde ince çentik; eşik geçilince çubuk kırmızı ve altta ne yapılacağını söyleyen uyarı. Birimler ondalık (1 GB = 10⁹ bayt, R2 faturası gibi) |

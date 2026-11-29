@@ -3,6 +3,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { countOpenReports } from "@/lib/reports";
+import {
+  getStorageUsage,
+  STORAGE_LIMIT_BYTES,
+  STORAGE_WARN_BYTES,
+} from "@/lib/storage-usage";
+import { StorageMeter } from "@/components/ui";
 
 // Cache Components açık: oturum okuyan sayfa istek anında render edilir.
 export const instant = false;
@@ -11,7 +17,10 @@ export const metadata: Metadata = { title: "Yönetim" };
 
 export default async function AdminPage() {
   await requireAdmin();
-  const openReports = await countOpenReports();
+  const [openReports, usedBytes] = await Promise.all([
+    countOpenReports(),
+    getStorageUsage(),
+  ]);
 
   const cards = [
     {
@@ -51,7 +60,19 @@ export default async function AdminPage() {
           </li>
         ))}
       </ul>
-      {/* TODO(D): depolama doluluğu (R2 10 GB, 8 GB'ta uyarı) — R2 bağlanınca (PLAN §6 D-4) */}
+      <section
+        aria-labelledby="depolama"
+        className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-5"
+      >
+        <h2 id="depolama" className="font-medium text-fg">
+          Depolama
+        </h2>
+        <StorageMeter
+          usedBytes={usedBytes}
+          limitBytes={STORAGE_LIMIT_BYTES}
+          warnBytes={STORAGE_WARN_BYTES}
+        />
+      </section>
     </main>
   );
 }

@@ -62,7 +62,7 @@ Amaç: **"X'in şunu bitirmesini bekliyorum" cümlesi hiç kurulmasın.**
 Herkes kendi sayfasının arayüzünü de yapar (dikey dilim). Site yine tek elden çıkmış gibi görünür, çünkü tasarım sistemi hazır ve herkes onu kullanır:
 
 - **`DESIGN.md`** renkleri, yazıyı, boşlukları, fosforlu kalem dilini ve hover kurallarını tanımlar. Yeni renk ya da ölçü uydurulmaz.
-- **`src/components/ui/`** hazır bileşenler: `Button`, `Input`, `Card`, `NoteCard`/`NoteList`, `FileTypeIcon`, `NotePreview`, `Highlight`, `ReportButton`, `ThemeToggle`. Sayfa önce bunlarla kurulur.
+- **`src/components/ui/`** hazır bileşenler: `Button`, `Input`, `Card`, `NoteCard`/`NoteList`, `FileTypeIcon`, `NotePreview`, `Highlight`, `ReportButton`, `ThemeToggle`, `CodeInput`, `FileDropzone`, `UploadProgress`, `UploadSuccess`, `StorageMeter`. Sayfa önce bunlarla kurulur.
 - **D, bileşen sağlayıcısıdır.** Bir sayfa için yeni bir parça gerekirse (6 haneli kod kutusu, dosya sürükle-bırak alanı, adım göstergesi gibi) sahibi D'den ister, D bileşeni yapar, sahibi kullanır. Beklememek için sahibi o arada sade bir yer tutucuyla ilerler (1 gün kuralı, §3).
 - **Arayüz içeren her PR'ı D onaylar** ve gerekirse cila turu yapar. Telefonda görünüm turu (Şubat) D'nin işi.
 - **Özel anlar D'de:** fosforlu kalemin animasyonlu kullanıldığı nadir ekranlar (ana sayfa başlığı, 404, yükleme sonrası teşekkür ekranı).
@@ -160,9 +160,9 @@ Her kişinin işleri **sırayla** yazıldı. Hiçbir madde başkasının bitirme
 2. ✓ Ana sayfa (son yüklenenler, popüler dersler, arama kutusu)
 3. ✓ `<ReportButton>` + `reports` tablosu ve RLS (testleriyle)
 4. ✓ `/admin/raporlar`: açık raporlar, "notu gizle", "raporu kapat"
-   - [ ] `/admin` ana sayfasında toplam depolama kullanımı (R2 ücretsiz alanı 10 GB). 8 GB'ı geçince uyarı — R2 bağlanınca
+   - ✓ `/admin` ana sayfasında toplam depolama kullanımı (R2 ücretsiz alanı 10 GB), 8 GB'ı geçince uyarı. R2'yi beklemeden `notes.file_size` toplamından hesaplanır (`admin_storage_usage()`, sadece admin; gizli notlar da sayılır)
 5. ✓ Kullanım şartları + KVKK aydınlatma metni + telif bildirimi (taslak, hukuki inceleme bekliyor, §13)
-6. **Bileşen sağlayıcısı (§4):** istek geldikçe yeni ortak bileşenler. Şimdiden belli olanlar: 6 haneli kod kutusu (A), dosya sürükle-bırak alanı ve yükleme ilerlemesi (C), yükleme sonrası teşekkür ekranı (C ile birlikte, animasyonlu kalem)
+6. **Bileşen sağlayıcısı (§4):** istek geldikçe yeni ortak bileşenler. ✓ Şimdiden belli olanlar hazır: 6 haneli kod kutusu `CodeInput` (A), dosya sürükle-bırak alanı `FileDropzone` ve `UploadProgress` (C), teşekkür ekranı `UploadSuccess` (C). Canlı örnekler: `/dev/bilesenler`
 7. Arayüz PR'larını onaylama ve cila turu
 8. Mobil görünüm turu (bütün sayfalar, Şubat'ta)
 
