@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 const linkClass =
-  "rounded-md px-3 py-2 text-sm font-medium text-fg-muted transition-colors duration-(--dur-fast) ease-out hover:text-fg";
+  "inline-flex items-center rounded-md px-3 py-2 text-sm font-medium text-fg-muted transition-colors duration-(--dur-fast) ease-out hover:text-fg";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -37,7 +37,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         className="flex min-h-full flex-col bg-bg text-fg"
       >
         <header className="sticky top-0 z-20 border-b border-border bg-bg/80 backdrop-blur-md">
-          <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-2 px-4 sm:px-6">
+          {/* flex-wrap: çok dar ekranda / büyük yazıda menü yana taşmaz, alt satıra iner */}
+          <div className="mx-auto flex min-h-14 w-full max-w-5xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-4 py-2 sm:px-6">
             <Link
               href="/"
               aria-label="Notla ana sayfa"
@@ -49,12 +50,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               />
               Notla
             </Link>
-            <nav aria-label="Ana menü" className="flex items-center gap-1">
+            <nav aria-label="Ana menü" className="flex flex-wrap items-center gap-1">
               <Link href="/dersler" className={linkClass}>
                 Dersler
               </Link>
-              <Link href="/profil" className={linkClass}>
-                Profil
+              <Link href="/profil" className={linkClass} aria-label="Profil">
+                {/* Telefonda ikon, geniş ekranda yazı */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  className="size-5 sm:hidden"
+                >
+                  <circle cx="10" cy="7" r="3.25" />
+                  <path d="M3.75 17c.9-3 3.3-4.5 6.25-4.5S15.35 14 16.25 17" />
+                </svg>
+                <span className="hidden sm:inline">Profil</span>
               </Link>
               <Link
                 href="/yukle"

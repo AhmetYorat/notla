@@ -44,6 +44,7 @@ Notla'nın kimliği: ders notunun altını fosforlu kalemle çizmek. Nerede kull
 1. **Logo:** "Notla" kelimesinin tamamı kalemle çizili (layout'ta, sabit, animasyonsuz)
 2. **`<Highlight>`:** Bir ekranda logo dışında **en fazla 1 tane**, 1–3 kelimelik kısa metin. Örnek: ana sayfa başlığındaki "tek yerde."
 3. **Metin seçimi:** `::selection` kalem rengindedir (global)
+4. **Not kartı hover'ı:** `<NoteCard>` başlığının tamamı logodaki gibi kalemle boyanır (`.marker-hover`, `--dur-base`, sadece fareli cihazlarda ve klavye odağında). Bu bir istisna değil, kartın kendisine ait; başka yerde `.marker-hover` kullanılmaz.
 
 `<Highlight animate>` kalemi soldan sağa çizer (`--dur-hero`, 650ms). **Sadece nadir görülen yerlerde** (ana sayfa başlığı, ilk yükleme sonrası teşekkür ekranı gibi). Listeler, ders sayfaları, sık açılan ekranlar animasyonsuz kullanır. Bileşen iki katmanlıdır: animasyon sırasında metin hiçbir an görünmez olmaz (koyu mod dahil).
 
@@ -124,7 +125,7 @@ Klavyeyle odaklanan her etkileşimli öğede görünür: `:focus-visible` → 2p
 
 ## Bileşenler
 
-`src/components/ui/` altında, `index.ts` üzerinden alınır: `Button`, `Input`, `Card`, `ReportButton`, `Highlight`. Bağlantıyı buton gibi göstermek için `buttonClassName({ variant, size })` kullan (`<Link className={buttonClassName({ size: "sm" })}>`). Yeni sayfa önce bunları kullanır; kendi buton/input stilini yazmaz.
+`src/components/ui/` altında, `index.ts` üzerinden alınır: `Button`, `Input`, `Card`, `ReportButton`, `Highlight`, `NoteCard`, `NoteList`, `formatFileSize`, `fileTypeLabel`. Not listesi gösteren her sayfa `<NoteList notes={...} />` kullanır, kendi kartını yazmaz. Bağlantıyı buton gibi göstermek için `buttonClassName({ variant, size })` kullan (`<Link className={buttonClassName({ size: "sm" })}>`). Yeni sayfa önce bunları kullanır; kendi buton/input stilini yazmaz.
 
 Buton hiyerarşisi: üst menüdeki "Not yükle" dışında, sayfa içeriğinde **en fazla 1 `primary`** (mürekkep). Gerisi `secondary` veya `ghost`. Prop imzaları değişmez, iç görünüm D tarafından güzelleştirilir (PLAN §5.2).
 
@@ -135,3 +136,7 @@ Buton hiyerarşisi: üst menüdeki "Not yükle" dışında, sayfa içeriğinde *
 3. D onaylar. Sadece sayfa düzeni için yeni token gerekmez; önce mevcutlarla çöz.
 
 Oturumda yaptığın tasarım düzeltmelerini kalıcı kural yapmak için `/learn-taste` (bkz. PLAN §9).
+
+## Stres testi (break-ui)
+
+`/dev/not-karti` sayfası (sadece geliştirmede, üretimde 404) `<NoteCard>`'ı demo, en kötü, boş, tek ve 1.000 satır verisiyle gösterir. Veri: `src/components/ui/__fixtures__/notes.ts`. Kartı değiştiren herkes PR açmadan önce bu sayfaya 320px genişlikte ve 200% yazı boyutunda bakar. Yeni bir liste/kart bileşeni yazılırsa aynı düzenle kendi test sayfası eklenir.

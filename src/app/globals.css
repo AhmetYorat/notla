@@ -184,3 +184,40 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * Fosforlu kalem hover'ı: <NoteCard> başlığının tamamı logodaki gibi boyanır.
+ * Kalem soldan sağa geçer, metin rengi aynı anda kalem üstü rengine döner.
+ * Başlık iki satıra kırılsa da her satır ayrı boyanır (box-decoration-break).
+ * Sık görülen bir hover olduğu için hızlı (--dur-base) ve sadece fareli cihazlarda;
+ * klavye odağında da (focus-visible) boyanır.
+ */
+.marker-hover {
+  padding: 0 0.25rem;
+  margin: 0 -0.25rem;
+  border-radius: 4px;
+  background-image: linear-gradient(var(--c-marker), var(--c-marker));
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 0% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition:
+    background-size var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .marker-hover {
+    background-size: 100% 100%;
+    color: var(--c-marker-fg);
+  }
+}
+.group:focus-visible .marker-hover {
+  background-size: 100% 100%;
+  color: var(--c-marker-fg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .marker-hover {
+    transition: none;
+  }
+}

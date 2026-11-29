@@ -6,10 +6,25 @@ import data from "../../seed/fixtures/notes.json";
 // Modül içi kopya; setNoteStatus bunu günceller (sunucu yeniden başlayınca sıfırlanır).
 const store: Note[] = structuredClone(data.notes) as unknown as Note[];
 
-export async function listNotesByCourse(courseId: string): Promise<Note[]> {
-  return store
+/**
+ * Dersin aktif notları, yeniden eskiye.
+ * options.limit/offset isteğe bağlı (sayfalama); verilmezse hepsi döner.
+ */
+export async function listNotesByCourse(
+  courseId: string,
+  options: { limit?: number; offset?: number } = {},
+): Promise<Note[]> {
+  const { limit, offset = 0 } = options;
+  const all = store
     .filter((n) => n.courseId === courseId && n.status === "active")
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  return limit === undefined ? all.slice(offset) : all.slice(offset, offset + limit);
+}
+
+/** Dersin aktif not sayısı ("12 not paylaşıldı", "Daha fazla göster" için). */
+export async function countNotesByCourse(courseId: string): Promise<number> {
+  return store.filter((n) => n.courseId === courseId && n.status === "active")
+    .length;
 }
 
 export async function getNote(id: string): Promise<Note | null> {

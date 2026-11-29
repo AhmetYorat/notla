@@ -69,6 +69,10 @@ export type NoteFileType = (typeof ALLOWED_FILE_TYPES)[number];
 /** 20 MB (bkz. PLAN §13) */
 export const MAX_FILE_SIZE = 20 * 1024 * 1024;
 
+/** Dönem biçimi; DB'deki notes_term_format kısıtıyla aynı. */
+export const TERM_SEASONS = ["Güz", "Bahar", "Yaz"] as const;
+export const NOTE_TERM_PATTERN = /^[0-9]{4}-(Güz|Bahar|Yaz)$/;
+
 /** Kullanıcı başına günlük yükleme sınırı (bkz. PLAN §6 C-2) */
 export const DAILY_UPLOAD_LIMIT = 10;
 
@@ -80,7 +84,7 @@ export type Note = {
   uploaderName: string;
   title: string;
   description: string | null;
-  /** Örn. "2026-Güz", "2027-Bahar" */
+  /** "2026-Güz", "2027-Bahar", "2026-Yaz". Biçim DB'de zorunlu (NOTE_TERM_PATTERN). */
   term: string;
   instructor: string | null;
   /** R2 içindeki anahtar. Tarayıcıya asla doğrudan link olarak verilmez. */

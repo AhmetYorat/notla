@@ -8,3 +8,6 @@ export { ReportButton } from "./ReportButton";
 export { Highlight } from "./Highlight";
 export type { HighlightProps } from "./Highlight";
 export { buttonClassName } from "./Button";
+export { NoteCard, NoteList } from "./NoteCard";
+export type { NoteCardProps, NoteListProps } from "./NoteCard";
+export { formatFileSize, fileTypeLabel } from "./format";
