@@ -1,7 +1,12 @@
 // Sahibi: Kişi D
-import Link from "next/link";
-import { Highlight, buttonClassName } from "@/components/ui";
+import { Suspense } from "react";
+import { Highlight } from "@/components/ui";
 import { HomeSearch } from "./_components/HomeSearch";
+import {
+  PopularCourses,
+  RecentNotes,
+  RecentNotesSkeleton,
+} from "./_components/HomeFeed";
 
 const steps = [
   {
@@ -56,26 +61,13 @@ export default function Home() {
         </ol>
       </section>
 
-      <section
-        aria-labelledby="son-yuklenenler"
-        className="flex flex-col gap-6"
-      >
-        <h2 id="son-yuklenenler" className="text-sm font-medium text-fg-muted">
-          Son yüklenenler
-        </h2>
-        <div className="flex flex-col items-start gap-4 rounded-lg border border-dashed border-border-strong p-8">
-          <p className="text-lg font-semibold tracking-tight">
-            İlk notu sen bırak
-          </p>
-          <p className="max-w-prose text-fg-muted">
-            Yeni yüklenen notlar burada görünecek. Elinde bir dersin özeti
-            varsa birkaç dakikada paylaşabilirsin.
-          </p>
-          <Link href="/yukle" className={buttonClassName({ variant: "secondary" })}>
-            Not yükle
-          </Link>
-        </div>
-      </section>
+      <Suspense fallback={<RecentNotesSkeleton />}>
+        <RecentNotes />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <PopularCourses />
+      </Suspense>
     </main>
   );
 }

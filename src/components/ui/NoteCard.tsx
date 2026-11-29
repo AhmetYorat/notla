@@ -8,7 +8,10 @@ export type NoteCardProps = {
   note: Pick<
     Note,
     "id" | "title" | "uploaderName" | "term" | "fileType" | "fileSize"
-  >;
+  > & {
+    /** Verilirse başlığın üstünde ders kodu görünür (ders sayfası dışındaki listeler). */
+    course?: { code: string; name: string } | null;
+  };
 };
 
 /**
@@ -25,6 +28,11 @@ export function NoteCard({ note }: NoteCardProps) {
     >
       <FileTypeIcon type={note.fileType} />
       <span className="flex min-w-0 flex-1 flex-col gap-1">
+        {note.course && (
+          <span className="truncate font-mono text-xs text-fg-muted" title={note.course.name}>
+            {note.course.code} · {note.course.name}
+          </span>
+        )}
         {/* Kalem dış span'de (inline-block, kırpılmaz); 2 satır kırpması iç span'de */}
         <span className="marker-hover inline-block max-w-full self-start font-medium text-fg">
           <span className="line-clamp-2 break-words">{note.title}</span>
