@@ -53,7 +53,7 @@ export function CoursePicker({
           placeholder="Ders kodu ya da adı: YMM4123, Fizik…"
           value={query}
           onChange={(e) => handleChange(e.target.value)}
-          className="h-14 w-full rounded-lg border border-border-strong bg-surface pl-12 pr-4 text-base text-fg shadow-sm transition-[border-color,box-shadow] duration-(--dur-fast) ease-out placeholder:text-fg-subtle"
+          className="h-14 w-full rounded-lg border border-border-strong bg-surface pl-12 pr-4 text-base text-fg shadow-sm transition-[border-color,box-shadow] duration-(--dur-fast) ease-out placeholder:text-fg-subtle hover:border-fg-subtle"
         />
       </div>
       <p className="sr-only" role="status" aria-live="polite">

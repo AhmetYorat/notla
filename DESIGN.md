@@ -30,13 +30,21 @@ Tailwind sınıfı olarak kullanılır: `bg-bg`, `text-fg-muted`, `border-border
 | `accent-fg` | `#fafaf9` | `#18181b` | Mürekkep zemini üstündeki metin |
 | `marker` | `#e2ff5c` | `#d4f53c` | **Sadece fosforlu kalem** (logo, `<Highlight>`, metin seçimi) |
 | `marker-fg` | `#1a2000` | `#1a2000` | Kalem üstündeki metin |
-| `marker-strong` | `#7a9a00` | `#d4f53c` | İnce kalem çizgisi ve ikon (yazı alanı çerçevesi, arama ikonu). Açık modda koyu ton: parlak kalem beyazda görünmez |
+| `marker-strong` | `#7a9a00` | `#d4f53c` | Küçük kalem renkli ikonlar (arama ikonu). Açık modda koyu ton: parlak kalem beyazda görünmez |
 | `danger` | `#c62828` | `#f87171` | Hata, silme |
 | `danger-hover` | `#a81f1f` | `#fca5a5` | Danger üstüne gelince |
 | `danger-soft` | `#fdecec` | `#3a1717` | Hata mesajı zemini |
 | `danger-fg` | `#ffffff` | `#2a0a0a` | Danger zemini üstündeki metin |
 
 Başka renk yok. `marker` buton, zemin veya ikon rengi olarak kullanılmaz. Durum bilgisini sadece renkle verme, metin veya ikon da ekle.
+
+## Tema
+
+Açık/koyu varsayılan olarak sistem tercihini izler. Üst menüdeki tema düğmesi (`<ThemeToggle>`) Sistem → Açık → Koyu arasında geçer; seçim tarayıcıda (`localStorage`, `notla-tema`) saklanır ve `<html data-theme>`'e yazılır. İlk boyamadan önce `layout.tsx`'teki `beforeInteractive` betiği uygular, sayfa yanıp sönmez. Koyu değerler `globals.css`'te iki yerde aynıdır (`[data-theme="dark"]` ve sistem koyu + seçim yok); bir renk değişirse ikisi birlikte değişir.
+
+## İkonlar ve paylaşım görseli
+
+`src/app/favicon.ico`, `icon.png`, `apple-icon.png`: eğik kalem kare içinde "N". `src/app/opengraph-image.png` (1200×630): WhatsApp/Twitter önizlemesi; koyu zemin, logo, kalemle vurgulu başlık. Hepsi Geist ile üretildi; değiştirirken aynı dili koru. Paylaşım linklerinin tam adresi için `NEXT_PUBLIC_SITE_URL` (alan adı belli olunca).
 
 ## Fosforlu kalem (imza)
 
@@ -118,7 +126,7 @@ Press geri bildirimi: butonda `active:scale-[0.97]` (tek izinli köşeli değer)
 
 ## Odak halkası
 
-Klavyeyle odaklanan her etkileşimli öğede görünür: `:focus-visible` → 2px `accent` (mürekkep) çizgi, 2px dışarıda offset. `globals.css` bunu global verir; `outline-none` yazılmaz. Form öğeleri (radyo, onay kutusu) `accent-color` ile mürekkep rengini alır. Yazı alanları (arama, input, textarea, select) üzerine gelince ve odaklanınca **aynı ince çerçeve, rengi kalem yeşili** olur (`marker-strong`; globals.css'te global kural, bileşende ayrıca yazma). Arama ikonu da `marker-strong`.
+Klavyeyle odaklanan her etkileşimli öğede görünür: `:focus-visible` → 2px `accent` (mürekkep) çizgi, 2px dışarıda offset. `globals.css` bunu global verir; `outline-none` yazılmaz. Form öğeleri (radyo, onay kutusu) `accent-color` ile mürekkep rengini alır. Yazı alanlarının çerçevesi nötr kalır (yeşil değil); arama ikonu `marker-strong`. **İstisna:** yazı alanlarında kalın odak çizgisi yok (tıklayınca ağır duruyordu); odak, çerçevenin `fg-muted`'a koyulaşmasıyla gösterilir (globals.css, global kural).
 
 ## Erişilebilirlik
 

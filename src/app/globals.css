@@ -38,9 +38,36 @@
   color-scheme: light;
 }
 
-/* Koyu mod */
+/*
+ * Koyu mod. Tema düğmesi <html data-theme="light|dark"> yazar; yoksa sistem
+ * tercihi geçerli. Aynı değerler iki yerde: kullanıcı "Koyu" seçtiyse ve
+ * seçim yokken sistem koyu moddaysa.
+ */
+:root[data-theme="dark"] {
+    --c-bg: #121211;
+    --c-surface: #1b1b1a;
+    --c-surface-muted: #252523;
+    --c-border: #333330;
+    --c-border-strong: #4a4a46;
+    --c-fg: #ededeb;
+    --c-fg-muted: #a3a39d;
+    --c-fg-subtle: #8c8c86;
+    --c-accent: #fafaf9;
+    --c-accent-hover: #d4d4d8;
+    --c-accent-soft: #26262a;
+    --c-accent-fg: #18181b;
+    --c-marker: #d4f53c;
+    --c-marker-fg: #1a2000;
+    --c-marker-strong: #d4f53c;
+    --c-danger: #f87171;
+    --c-danger-hover: #fca5a5;
+    --c-danger-soft: #3a1717;
+    --c-danger-fg: #2a0a0a;
+
+    color-scheme: dark;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --c-bg: #121211;
     --c-surface: #1b1b1a;
     --c-surface-muted: #252523;
@@ -173,27 +200,15 @@ body {
 }
 
 /*
- * Yazı alanları (arama, input, textarea): üzerine gelince ve odaklanınca
- * çerçeve aynı incelikte kalır, sadece rengi kalem yeşiline döner.
- * Açık modda marker-strong (zeytin yeşili): parlak kalem beyazda görünmüyor.
+ * Yazı alanları (arama, input, textarea): genel kalın odak çizgisi yok,
+ * tıklayınca ağır duruyordu. Odak, çerçevenin koyulaşmasıyla gösterilir
+ * (klavyeyle gezen de nerede olduğunu görür).
  */
-input:not([type="checkbox"], [type="radio"]),
-textarea,
-select {
-  transition: border-color var(--dur-fast) var(--ease-out);
-}
-@media (hover: hover) and (pointer: fine) {
-  input:not([type="checkbox"], [type="radio"]):hover,
-  textarea:hover,
-  select:hover {
-    border-color: var(--c-marker-strong);
-  }
-}
 input:not([type="checkbox"], [type="radio"]):focus-visible,
 textarea:focus-visible,
 select:focus-visible {
   outline: none;
-  border-color: var(--c-marker-strong);
+  border-color: var(--c-fg-muted);
 }
 
 /* Metin seçimi de fosforlu kalem: küçük ama akılda kalan bir detay */

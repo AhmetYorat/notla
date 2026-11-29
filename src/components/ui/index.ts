@@ -13,3 +13,4 @@ export type { NoteCardProps, NoteListProps } from "./NoteCard";
 export { formatFileSize, fileTypeLabel } from "./format";
 export { FileTypeIcon } from "./FileTypeIcon";
 export { NotePreview } from "./NotePreview";
+export { ThemeToggle, THEME_STORAGE_KEY } from "./ThemeToggle";

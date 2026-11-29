@@ -2,7 +2,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
-import { buttonClassName } from "@/components/ui";
+import Script from "next/script";
+import { ThemeToggle, buttonClassName } from "@/components/ui";
 import "./globals.css";
 
 // latin-ext: ğ, ş, ı, İ gibi Türkçe harfler için şart.
@@ -15,9 +16,23 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
 });
 
+// Paylaşım görselinin (opengraph-image) tam adresi için. Alan adı belli olunca
+// NEXT_PUBLIC_SITE_URL ayarlanır; Vercel'de yoksa proje adresi kullanılır.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: { template: "%s · Notla", default: "Notla" },
   description: "BANÜ öğrencileri için not paylaşım platformu",
+  openGraph: {
+    siteName: "Notla",
+    locale: "tr_TR",
+    type: "website",
+  },
 };
 
 const linkClass =
@@ -28,7 +43,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="tr"
       className={`h-full ${geist.variable} ${geistMono.variable}`}
+      // Tema betiği data-theme'i React'tan önce yazar; bu fark beklenen bir şey.
+      suppressHydrationWarning
     >
+
       {/* suppressHydrationWarning: tarayıcı eklentileri (ColorZilla, Grammarly...)
           <body>'ye özellik ekliyor. Sadece body'nin kendi özelliklerini susturur,
           içerideki gerçek uyumsuzluklar yine uyarı verir. */}
@@ -51,6 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Notla
             </Link>
             <nav aria-label="Ana menü" className="flex flex-wrap items-center gap-1">
+              <ThemeToggle />
               <Link href="/dersler" className={linkClass}>
                 <span className="marker-hover">Dersler</span>
               </Link>
@@ -98,6 +117,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </nav>
           </div>
         </header>
+        {/* İlk boyamadan önce kayıtlı temayı uygula (açık/koyu yanıp sönmesin).
+            beforeInteractive: HTML'e gömülür, Next kodundan önce çalışır.
+            Anahtar ThemeToggle'daki THEME_STORAGE_KEY ile aynı. */}
+        <Script id="notla-tema" strategy="beforeInteractive">
+          {`try{var t=localStorage.getItem("notla-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`}
+        </Script>
         <div className="flex flex-1 flex-col">{children}</div>
         <footer className="border-t border-border">
           <div className="mx-auto flex w-full max-w-5xl flex-col gap-2 px-4 py-8 text-sm text-fg-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
