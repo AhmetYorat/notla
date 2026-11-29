@@ -224,19 +224,28 @@ body {
 .marker-outline {
   fill: none;
   stroke: var(--c-marker);
-  /* butt: yuvarlak uç, çizgi gizliyken köşede nokta bırakıyordu */
+  /*
+   * Gizliyken köşede iz kalmasın diye üç önlem: düz uç (butt), çizgiden uzun
+   * boşluk (dasharray "1 2": yuvarlama farkında bile boşluk yolu kaplar) ve
+   * opacity 0. Hover'da opaklık hemen gelir, çizgi --dur-slow'da çizilir.
+   */
   stroke-linecap: butt;
-  stroke-dasharray: 1;
+  stroke-dasharray: 1 2;
   stroke-dashoffset: 1;
-  transition: stroke-dashoffset var(--dur-slow) var(--ease-out);
+  opacity: 0;
+  transition:
+    stroke-dashoffset var(--dur-slow) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
   .group:hover .marker-outline {
     stroke-dashoffset: 0;
+    opacity: 1;
   }
 }
 .group:focus-visible .marker-outline {
   stroke-dashoffset: 0;
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
