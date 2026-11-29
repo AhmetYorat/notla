@@ -24,8 +24,8 @@ Tailwind sınıfı olarak kullanılır: `bg-bg`, `text-fg-muted`, `border-border
 | `fg` | `#1c1c1a` | `#ededeb` | Ana metin |
 | `fg-muted` | `#5c5c57` | `#a3a39d` | İkincil metin |
 | `fg-subtle` | `#65655f` | `#8c8c86` | İpucu, yer tutucu (sadece büyük/yardımcı metin) |
-| `accent` | `#18181b` | `#fafaf9` | Mürekkep: birincil buton, bağlantı, odak halkası |
-| `accent-hover` | `#3f3f46` | `#d4d4d8` | Mürekkep üstüne gelince |
+| `accent` | `#18181b` | `#eceae3` | Mürekkep: birincil buton, bağlantı, odak halkası |
+| `accent-hover` | `#3f3f46` | `#d6d4cc` | Mürekkep üstüne gelince |
 | `accent-soft` | `#eceae3` | `#26262a` | Hafif vurgulu zemin |
 | `accent-fg` | `#fafaf9` | `#18181b` | Mürekkep zemini üstündeki metin |
 | `marker` | `#e2ff5c` | `#d4f53c` | **Sadece fosforlu kalem** (logo, `<Highlight>`, metin seçimi) |
