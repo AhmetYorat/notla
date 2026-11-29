@@ -19,14 +19,14 @@ const base =
 
 // primary: fosforlu kalem renginde (sayfadaki en önemli işlem markanın rengiyle).
 //   Hover'da logodaki gibi hafif eğilir ve bir ton koyulaşır (btn-marker, globals.css).
-// ink: alternatif ana buton (eski primary). Koyu dolu (koyu modda beyaz), hover'da
-//   kalem soldan sağa boyar. Yeşilin "kutlama" havası uymayan ciddi işlemler için
+// ink: alternatif ana buton (eski primary). Koyu dolu (koyu modda beyaz), yazının
+//   altı her zaman kalemle çizili; hover'da zemin bir ton açılır. Yeşilin "kutlama" havası uymayan ciddi işlemler için
 //   (ör. admin "Onayla"). primary'nin YERİNE kullanılır, yanına konmaz.
 // marker-sweep: secondary/ghost hover'ında kalem soldan sağa butonu boyar.
 // danger bilerek kalemsiz: kırmızı anlam taşır.
 const variants: Record<ButtonVariant, string> = {
   primary: "btn-marker border border-marker-strong bg-marker text-marker-fg shadow-sm",
-  ink: "marker-sweep bg-accent text-accent-fg shadow-sm",
+  ink: "bg-accent text-accent-fg shadow-sm underline decoration-marker-strong decoration-[3px] underline-offset-[6px] hover:bg-accent-hover",
   secondary:
     "marker-sweep border border-border-strong bg-surface text-fg shadow-sm",
   ghost: "marker-sweep bg-transparent text-fg",
