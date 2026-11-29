@@ -72,10 +72,27 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <span className="hidden sm:inline">Profil</span>
                 </span>
               </Link>
+              {/* Menüde sakin (secondary): koyu modda beyaz primary hap logodaki
+                  kalemle yarışıyordu. Hover'da yine kalemle boyanır. */}
               <Link
                 href="/yukle"
-                className={buttonClassName({ size: "sm", className: "ml-1" })}
+                className={buttonClassName({
+                  variant: "secondary",
+                  size: "sm",
+                  className: "ml-1 shadow-none",
+                })}
               >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  className="size-4"
+                >
+                  <path d="M10 4.5v11M4.5 10h11" />
+                </svg>
                 Not yükle
               </Link>
             </nav>

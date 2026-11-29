@@ -137,7 +137,7 @@ Dosya türü kutusu (`<FileTypeIcon>`): listede notun solunda önizleme görseli
 
 Büyük önizleme (`<NotePreview>`): not sayfasında, 3:4 dikey sayfa, sayfanın üstü görünür. Önizleme yoksa ya da link açılmazsa dosya türü kutusu ve "Önizleme yok" yazısı çıkar, boş kutu hiçbir zaman çıkmaz. Telefonda küçük (başlık ilk ekranda kalsın). Örnek önizlemeler `public/ornek-onizleme/` altında (sadece sahte veri için). Bağlantıyı buton gibi göstermek için `buttonClassName({ variant, size })` kullan (`<Link className={buttonClassName({ size: "sm" })}>`). Yeni sayfa önce bunları kullanır; kendi buton/input stilini yazmaz.
 
-Buton hiyerarşisi: üst menüdeki "Not yükle" dışında, sayfa içeriğinde **en fazla 1 `primary`** (mürekkep). Gerisi `secondary` veya `ghost`. Prop imzaları değişmez, iç görünüm D tarafından güzelleştirilir (PLAN §5.2).
+Buton hiyerarşisi: sayfa içeriğinde **en fazla 1 `primary`** (mürekkep). Gerisi `secondary` veya `ghost`. Üst menüdeki "Not yükle" `secondary` + "+" ikonudur: koyu modda beyaz `primary` hap logodaki kalemle yarışıyordu, menü sakin kalır. Prop imzaları değişmez, iç görünüm D tarafından güzelleştirilir (PLAN §5.2).
 
 ## Değişiklik süreci
 
