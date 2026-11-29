@@ -16,17 +16,17 @@ Tailwind sınıfı olarak kullanılır: `bg-bg`, `text-fg-muted`, `border-border
 
 | Token | Açık | Koyu | Kullanım |
 |---|---|---|---|
-| `bg` | `#fafaf9` | `#121211` | Sayfa zemini |
-| `surface` | `#ffffff` | `#1b1b1a` | Kart, input, menü |
-| `surface-muted` | `#f3f3f1` | `#252523` | Hover zemini, ikincil alan |
-| `border` | `#e3e3df` | `#333330` | Çizgi, kart kenarı |
-| `border-strong` | `#c9c9c3` | `#4a4a46` | Input kenarı |
+| `bg` | `#f3f2ed` | `#121211` | Sayfa zemini |
+| `surface` | `#fbfaf7` | `#1b1b1a` | Kart, input, menü |
+| `surface-muted` | `#ebeae4` | `#252523` | Hover zemini, ikincil alan |
+| `border` | `#dedcd4` | `#333330` | Çizgi, kart kenarı |
+| `border-strong` | `#c4c2b9` | `#4a4a46` | Input kenarı |
 | `fg` | `#1c1c1a` | `#ededeb` | Ana metin |
 | `fg-muted` | `#5c5c57` | `#a3a39d` | İkincil metin |
-| `fg-subtle` | `#6b6b66` | `#8c8c86` | İpucu, yer tutucu (sadece büyük/yardımcı metin) |
+| `fg-subtle` | `#65655f` | `#8c8c86` | İpucu, yer tutucu (sadece büyük/yardımcı metin) |
 | `accent` | `#18181b` | `#fafaf9` | Mürekkep: birincil buton, bağlantı, odak halkası |
 | `accent-hover` | `#3f3f46` | `#d4d4d8` | Mürekkep üstüne gelince |
-| `accent-soft` | `#f0f0ee` | `#26262a` | Hafif vurgulu zemin |
+| `accent-soft` | `#eceae3` | `#26262a` | Hafif vurgulu zemin |
 | `accent-fg` | `#fafaf9` | `#18181b` | Mürekkep zemini üstündeki metin |
 | `marker` | `#e2ff5c` | `#d4f53c` | **Sadece fosforlu kalem** (logo, `<Highlight>`, metin seçimi) |
 | `marker-fg` | `#1a2000` | `#1a2000` | Kalem üstündeki metin |

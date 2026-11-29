@@ -5,19 +5,20 @@
  * Değerler DESIGN.md ile birebir aynı kalmalı; değişiklik PR + D onayı ister.
  */
 
-/* Ham renk değişkenleri: açık mod */
+/* Ham renk değişkenleri: açık mod. Zemin "kağıt" tonu: tam beyaz göz alıyordu;
+   hafif sıcak ama sarıya kaçmayan gri-bej (sarı zeminde kalem yeşili kirlenir). */
 :root {
-  --c-bg: #fafaf9;
-  --c-surface: #ffffff;
-  --c-surface-muted: #f3f3f1;
-  --c-border: #e3e3df;
-  --c-border-strong: #c9c9c3;
+  --c-bg: #f3f2ed;
+  --c-surface: #fbfaf7;
+  --c-surface-muted: #ebeae4;
+  --c-border: #dedcd4;
+  --c-border-strong: #c4c2b9;
   --c-fg: #1c1c1a;
   --c-fg-muted: #5c5c57;
-  --c-fg-subtle: #6b6b66;
+  --c-fg-subtle: #65655f;
   --c-accent: #18181b;
   --c-accent-hover: #3f3f46;
-  --c-accent-soft: #f0f0ee;
+  --c-accent-soft: #eceae3;
   --c-accent-fg: #fafaf9;
   --c-marker: #e2ff5c;
   --c-marker-fg: #1a2000;
