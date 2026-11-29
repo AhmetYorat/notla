@@ -235,7 +235,11 @@ Kurallar:
 ## 8. Sık karşılaşılan sorunlar
 
 **Site tasarımsız görünüyor (renkler yok, siyah-beyaz)**
-Geliştirme sunucusu bazen CSS değişikliğini ya da branch değişikliğini kaçırıyor. `npm run dev`'i durdur (`Ctrl+C`) ve yeniden başlat.
+Geliştirme sunucusu bazen CSS değişikliğini ya da branch değişikliğini kaçırıyor. `npm run dev`'i durdur (`Ctrl+C`) ve yeniden başlat. Yeniden başlatmak da yetmezse önbelleği sil, sonra tekrar başlat (özellikle `git checkout` + `git pull` sonrası olur):
+
+```bash
+rm -rf .next/dev
+```
 
 **`npx supabase start` hata veriyor**
 Docker Desktop açık mı? `docker info` komutu hata vermeden çalışmalı. Açıksa bir kez `npx supabase stop` deyip tekrar başlat.
