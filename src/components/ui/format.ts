@@ -20,3 +20,14 @@ const typeLabels: Record<NoteFileType, string> = {
 export function fileTypeLabel(type: NoteFileType): string {
   return typeLabels[type] ?? "DOSYA";
 }
+
+const storageFormat = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 2 });
+
+/**
+ * Depolama miktarı (ondalık birimler, R2 faturası gibi: 1 GB = 10^9 bayt).
+ * 2_300_000_000 → "2,3 GB", 48_000_000 → "48 MB", 0 → "0 MB"
+ */
+export function formatStorageSize(bytes: number): string {
+  if (bytes >= 1e9) return `${storageFormat.format(bytes / 1e9)} GB`;
+  return `${storageFormat.format(Math.round(bytes / 1e6 * 10) / 10)} MB`;
+}

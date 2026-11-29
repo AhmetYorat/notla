@@ -9,6 +9,7 @@ import {
   Card,
   Highlight,
   NoteList,
+  StorageMeter,
   UploadSuccess,
 } from "@/components/ui";
 import { demoNotes } from "@/components/ui/__fixtures__/notes";
@@ -96,6 +97,13 @@ export default function BilesenlerPage() {
             }}
           />
         </Card>
+      </Section>
+
+      <Section id="depolama" title="StorageMeter (/admin)" usage="<StorageMeter usedBytes limitBytes warnBytes />">
+        <div className="flex flex-col gap-8">
+          <StorageMeter usedBytes={2.3e9} limitBytes={10e9} warnBytes={8e9} />
+          <StorageMeter usedBytes={8.6e9} limitBytes={10e9} warnBytes={8e9} />
+        </div>
       </Section>
 
       <Section id="not" title="NoteList / NoteCard" usage="<NoteList notes empty? />  ·  stres testi: /dev/not-karti">
