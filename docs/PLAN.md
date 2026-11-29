@@ -1,4 +1,6 @@
-# BANÜ Not Paylaşım — Ekip Planı
+# Notla — Ekip Planı
+
+> BANÜ öğrencileri için not paylaşım platformu. Repo: https://github.com/AhmetYorat/notla
 
 > IEEE BANÜ CS teknik ekibi · 4 kişi · Son güncelleme: 28 Kasım 2026
 
@@ -201,6 +203,7 @@ Bir iş şu durumda bitmiş sayılır:
 - Mail kodu: **sadece ilk kayıtta** hesap aktifleştirme (ve şifre sıfırlama). Normal giriş mail + platform şifresi (29 Kasım 2026)
 - Dosya deposu: **Cloudflare R2** (private bucket, presigned URL)
 - Maksimum dosya boyutu: **20 MB**
+- Proje adı: **Notla** (29 Kasım 2026)
 
 **Açık**
-- [ ] Projenin adı ve alan adı
+- [ ] Alan adı
