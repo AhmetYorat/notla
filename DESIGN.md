@@ -54,7 +54,7 @@ Notla'nın kimliği: ders notunun altını fosforlu kalemle çizmek. Nerede kull
 2. **`<Highlight>`:** Bir ekranda logo dışında **en fazla 1 tane**, 1–3 kelimelik kısa metin. Örnek: ana sayfa başlığındaki "tek yerde."
 3. **Metin seçimi:** `::selection` kalem rengindedir (global)
 4. **Hover = kalem (sitenin ortak dili):** Fareyle üzerine gelinen her şey kalemle boyanır. Sadece fareli cihazlarda ve klavye odağında (`focus-visible`).
-   - **Bağlantılar ve metin:** `group` sınıflı öğenin içindeki `<span className="marker-hover">` yazının tamamı logodaki gibi **hafif eğik** (-1.5°) kalemle boyanır (`--dur-base`). Uzun/çok satırlı metinde eğim yazıdan kayar; o yüzden not kartı başlığı düzdür (`[--marker-tilt:0deg]`). Menü, alt bilgi, not kartı başlığı, ders arama sonuçları, not sayfasındaki ders bağlantısı.
+   - **Bağlantılar ve metin:** `group` sınıflı öğenin içindeki `<span className="marker-hover">` yazının tamamı kalemle boyanır (`--dur-base`). **Varsayılan düz**: açı sabit olduğu için uzun yazıda eğik kalem yazıdan kayar. Sadece kısa olduğu bilinen yerler (menü, alt bilgi, tema düğmesi) `[--marker-tilt:-1.5deg]` ile logodaki gibi eğik olur. Uzunluğu değişebilen metne (başlık, ders adı) eğim verme. Menü, alt bilgi, not kartı başlığı, ders arama sonuçları, not sayfasındaki ders bağlantısı.
    - **Butonlar:** `primary`, `secondary`, `ghost` otomatik olarak `marker-sweep` alır: hafif eğik kalem soldan sağa butonu boyar, köşeleri butondan azıcık taşar. `danger` hariç (kırmızı anlam taşır).
    - **Dosya kutusu:** Not kartında kutunun çevresi kalemle çizilir (`.marker-outline`, `--dur-draw`).
    - **İstisna:** Form seçenekleri (radyo/onay satırları) bağlantı değildir, sade `surface-muted` hover kullanır.

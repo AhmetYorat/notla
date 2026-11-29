@@ -71,11 +71,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <nav aria-label="Ana menü" className="flex flex-wrap items-center gap-1">
               <ThemeToggle />
               <Link href="/dersler" className={linkClass}>
-                <span className="marker-hover">Dersler</span>
+                <span className="marker-hover [--marker-tilt:-1.5deg]">Dersler</span>
               </Link>
               <Link href="/profil" className={linkClass} aria-label="Profil">
                 {/* Telefonda ikon, geniş ekranda yazı; ikisi de kalemle boyanır */}
-                <span className="marker-hover inline-flex items-center">
+                <span className="marker-hover inline-flex items-center [--marker-tilt:-1.5deg]">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 20 20"
@@ -130,12 +130,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <ul className="flex flex-wrap gap-x-4 gap-y-1">
                 <li>
                   <Link href="/kullanim-sartlari" className="group">
-                    <span className="marker-hover">Kullanım şartları</span>
+                    <span className="marker-hover [--marker-tilt:-1.5deg]">Kullanım şartları</span>
                   </Link>
                 </li>
                 <li>
                   <Link href="/kvkk" className="group">
-                    <span className="marker-hover">KVKK</span>
+                    <span className="marker-hover [--marker-tilt:-1.5deg]">KVKK</span>
                   </Link>
                 </li>
               </ul>

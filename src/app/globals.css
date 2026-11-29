@@ -231,11 +231,11 @@ select:focus-visible {
 
 /*
  * Fosforlu kalem hover'ı (bağlantılar, menü, not kartı başlığı).
- * Kalem yazının arkasında ayrı bir katman (::before): logodaki gibi hafif eğik
- * (--marker-tilt, varsayılan -1.5deg) ve hover'da soldan sağa açılır
- * (scaleX 0 → 1, sadece transform: akıcı). Yazı aynı anda kalem üstü rengine döner.
- * Uzun/çok satırlı metinde eğim yazıdan kayar: not kartı başlığı
- * [--marker-tilt:0deg] ile düz kalır.
+ * Kalem yazının arkasında ayrı bir katman (::before); hover'da soldan sağa
+ * açılır (scaleX 0 → 1, sadece transform: akıcı). Yazı kalem üstü rengine döner.
+ * Varsayılan DÜZ: açı sabit olduğu için uzun yazıda eğik kalem yazıdan kayıyor.
+ * Kısa olduğu bilinen yerler (menü, alt bilgi) [--marker-tilt:-1.5deg] ile
+ * logodaki gibi eğik olur.
  * Çok satırlı metinde (not başlığı) sarmalayan span inline-block olmalı.
  */
 .marker-hover {
@@ -251,7 +251,7 @@ select:focus-visible {
   border-radius: 4px;
   background: var(--c-marker);
   transform-origin: left center;
-  transform: rotate(var(--marker-tilt, -1.5deg)) scaleX(0);
+  transform: rotate(var(--marker-tilt, 0deg)) scaleX(0);
   transition: transform var(--dur-base) var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
@@ -259,14 +259,14 @@ select:focus-visible {
     color: var(--c-marker-fg);
   }
   .group:hover .marker-hover::before {
-    transform: rotate(var(--marker-tilt, -1.5deg)) scaleX(1);
+    transform: rotate(var(--marker-tilt, 0deg)) scaleX(1);
   }
 }
 .group:focus-visible .marker-hover {
   color: var(--c-marker-fg);
 }
 .group:focus-visible .marker-hover::before {
-  transform: rotate(var(--marker-tilt, -1.5deg)) scaleX(1);
+  transform: rotate(var(--marker-tilt, 0deg)) scaleX(1);
 }
 /*
  * Fosforlu kalem çerçevesi: <FileTypeIcon> kutusunun çevresi hover'da kalemle

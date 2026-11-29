@@ -51,7 +51,7 @@ export function ThemeToggle() {
       title={`Tema: ${LABELS[theme]}`}
       className="group inline-flex size-9 items-center justify-center rounded-md text-fg-muted"
     >
-      <span className="marker-hover inline-flex size-6 items-center justify-center">
+      <span className="marker-hover inline-flex size-6 items-center justify-center [--marker-tilt:-1.5deg]">
         <svg
           aria-hidden="true"
           viewBox="0 0 20 20"
