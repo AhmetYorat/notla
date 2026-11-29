@@ -8,7 +8,7 @@ Bandırma Onyedi Eylül Üniversitesi öğrencilerinin ders notlarını paylaşt
 
 **MVP kapsamı**
 
-- Sadece `@ogr.bandirma.edu.tr` öğrenci maili ile giriş (şifresiz, mailden gelen link/kod). Personel mailleri MVP'de yok
+- Sadece `@ogr.bandirma.edu.tr` öğrenci maili ile kayıt. Mail kodu **sadece ilk kayıtta** hesabı aktifleştirmek için gelir, sonraki girişler mail + platform şifresiyle olur (mail kotası korunur). Personel mailleri MVP'de yok
 - Fakülte → bölüm → program → ders yapısı (Bologna kataloğundan hazır gelir)
 - Not yükleme (PDF / görsel), derse göre listeleme, arama, önizleme, indirme
 - Yükleyenin **gerçek adı** notta görünür (profilde ad-soyad zorunlu)
@@ -104,9 +104,11 @@ Kurallar:
 Her kişinin işleri **sırayla** yazıldı. Hiçbir madde başkasının bitirmesini gerektirmiyor.
 
 **Kişi A — Giriş & Profil**
-1. Supabase Auth ile mailden link/kod ile giriş
+1. Kayıt: mail + şifre ile `signUp`, Supabase mailine gelen 6 haneli kodla (`verifyOtp`, type `signup`) hesap aktifleşir. Sonraki girişler `signInWithPassword`, mail gitmez
+   - Şifre platforma özeldir. Kayıt ekranında "UBYS şifrenizi kullanmayın" uyarısı olur
+   - Şifre sıfırlama da mail kodu ile olur (nadir). Oturum süresi uzun tutulur (refresh token), böylece kullanıcı sık sık giriş yapmaz
 2. Sadece `@ogr.bandirma.edu.tr` kabul (hem arayüzde hem sunucuda)
-3. Resend (veya benzeri) SMTP bağlantısı. Supabase'in kendi mail limiti çok düşük
+3. Resend (veya benzeri) SMTP bağlantısı. Supabase'in kendi mail limiti çok düşük. Mail sadece kayıt ve şifre sıfırlamada gittiği için ücretsiz kota rahat yeter
 4. `proxy.ts` ile giriş yapmamış kullanıcıyı `/giris`'e yönlendirme
 5. İlk girişte ad-soyad (zorunlu) ve program seçtiren kısa profil ekranı
 6. `profiles` RLS: herkes kendi profilini düzenler, isimler giriş yapmış herkese görünür
@@ -196,6 +198,7 @@ Bir iş şu durumda bitmiş sayılır:
 **Verilen (28 Kasım 2026)**
 - Görünen ad: **gerçek ad** (ad-soyad zorunlu)
 - Giriş: **sadece öğrenci** (`@ogr.bandirma.edu.tr`), personel MVP'de yok
+- Mail kodu: **sadece ilk kayıtta** hesap aktifleştirme (ve şifre sıfırlama). Normal giriş mail + platform şifresi (29 Kasım 2026)
 - Dosya deposu: **Cloudflare R2** (private bucket, presigned URL)
 - Maksimum dosya boyutu: **20 MB**
 
