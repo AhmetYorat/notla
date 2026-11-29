@@ -31,6 +31,7 @@
   --dur-base: 180ms;
   --dur-slow: 260ms;
   --dur-hero: 650ms;
+  --dur-draw: 600ms;
 
   color-scheme: light;
 }
@@ -225,27 +226,36 @@ body {
   fill: none;
   stroke: var(--c-marker);
   /*
-   * Gizliyken köşede iz kalmasın diye üç önlem: düz uç (butt), çizgiden uzun
-   * boşluk (dasharray "1 2": yuvarlama farkında bile boşluk yolu kaplar) ve
-   * opacity 0. Hover'da opaklık hemen gelir, çizgi --dur-slow'da çizilir.
+   * Gizliyken iz kalmasın: düz uç (butt), çizgiden uzun boşluk ve opacity 0.
+   * Çizilince ek yeri kalmasın: çizgi yolun %4 fazlası (1.04), sonu başının
+   * üstüne biner; yol da köşeden değil kenarın ortasından başlar (FileTypeIcon).
+   * Asimetrik: hover'da çizgi --dur-draw (600ms) ile kalem gibi çizilir;
+   * ayrılınca --dur-fast'te söner, sonra sessizce başa sarılır.
    */
   stroke-linecap: butt;
-  stroke-dasharray: 1 2;
-  stroke-dashoffset: 1;
+  stroke-dasharray: 1.04 2;
+  stroke-dashoffset: 1.04;
   opacity: 0;
+  /* Çıkış: önce söner, söndükten sonra başa sarılır (görünmeden) */
   transition:
-    stroke-dashoffset var(--dur-slow) var(--ease-out),
-    opacity var(--dur-fast) var(--ease-out);
+    opacity var(--dur-fast) var(--ease-out),
+    stroke-dashoffset 0s linear var(--dur-fast);
 }
 @media (hover: hover) and (pointer: fine) {
   .group:hover .marker-outline {
     stroke-dashoffset: 0;
     opacity: 1;
+    transition:
+      opacity 0s,
+      stroke-dashoffset var(--dur-draw) var(--ease-in-out);
   }
 }
 .group:focus-visible .marker-outline {
   stroke-dashoffset: 0;
   opacity: 1;
+  transition:
+    opacity 0s,
+    stroke-dashoffset var(--dur-draw) var(--ease-in-out);
 }
 
 @media (prefers-reduced-motion: reduce) {

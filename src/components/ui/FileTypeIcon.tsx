@@ -37,8 +37,9 @@ export function FileTypeIcon({ type }: { type: NoteFileType }) {
               strokeWidth="1.5"
             />
             {/* Hover: kalem sayfanın çevresini çizer (globals.css .marker-outline) */}
+            {/* Sol kenarın ortasından başlar: uçlar köşede değil düz çizgide buluşur */}
             <path
-              d="M6 1.5h20.5L38.5 13.5v29a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-37a4 4 0 0 1 4-4Z"
+              d="M2 24V5.5a4 4 0 0 1 4-4h20.5l12 12v29a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"
               pathLength={1}
               className="marker-outline"
               strokeWidth="3"
@@ -63,12 +64,9 @@ export function FileTypeIcon({ type }: { type: NoteFileType }) {
               strokeWidth="1.5"
             />
             {/* Hover: kalem karenin çevresini çizer */}
-            <rect
-              x="1.75"
-              y="1.75"
-              width="36.5"
-              height="44.5"
-              rx="5"
+            {/* rect yerine path: başlangıç sol kenarın ortasında (köşede ek yeri kalmasın) */}
+            <path
+              d="M1.75 24V6.75a5 5 0 0 1 5-5h26.5a5 5 0 0 1 5 5v34.5a5 5 0 0 1-5 5H6.75a5 5 0 0 1-5-5Z"
               pathLength={1}
               className="marker-outline"
               strokeWidth="3"

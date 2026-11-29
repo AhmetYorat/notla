@@ -44,7 +44,7 @@ Notla'nın kimliği: ders notunun altını fosforlu kalemle çizmek. Nerede kull
 1. **Logo:** "Notla" kelimesinin tamamı kalemle çizili (layout'ta, sabit, animasyonsuz)
 2. **`<Highlight>`:** Bir ekranda logo dışında **en fazla 1 tane**, 1–3 kelimelik kısa metin. Örnek: ana sayfa başlığındaki "tek yerde."
 3. **Metin seçimi:** `::selection` kalem rengindedir (global)
-4. **Not kartı hover'ı:** `<NoteCard>` başlığının tamamı logodaki gibi kalemle boyanır (`.marker-hover`, `--dur-base`) ve aynı anda dosya türü kutusunun çevresi kalemle çizilir (`.marker-outline`, `--dur-slow`). Sadece fareli cihazlarda ve klavye odağında. Bu ikisi karta aittir; başka yerde kullanılmaz.
+4. **Not kartı hover'ı:** `<NoteCard>` başlığının tamamı logodaki gibi kalemle boyanır (`.marker-hover`, `--dur-base`) ve aynı anda dosya türü kutusunun çevresi kalemle çizilir (`.marker-outline`, `--dur-draw`). Sadece fareli cihazlarda ve klavye odağında. Bu ikisi karta aittir; başka yerde kullanılmaz.
 
 `<Highlight animate>` kalemi soldan sağa çizer (`--dur-hero`, 650ms). **Sadece nadir görülen yerlerde** (ana sayfa başlığı, ilk yükleme sonrası teşekkür ekranı gibi). Listeler, ders sayfaları, sık açılan ekranlar animasyonsuz kullanır. Bileşen iki katmanlıdır: animasyon sırasında metin hiçbir an görünmez olmaz (koyu mod dahil).
 
@@ -104,6 +104,7 @@ Animasyon sadece geri bildirim ve yön tarifi içindir. Sık kullanılan, klavye
 | `--dur-base` | 180ms | Küçük açılır öğe, mesaj belirmesi |
 | `--dur-slow` | 260ms | Panel, diyalog (arayüzde en uzunu bu) |
 | `--dur-hero` | 650ms | **Sadece** `<Highlight animate>` (nadir görülen imza anı, arayüz kuralının tek istisnası) |
+| `--dur-draw` | 600ms | **Sadece** `.marker-outline`: kalemin dosya kutusunun çevresini çizişi. Bilerek yavaş, kullanıcı çizildiğini görsün; ayrılınca `--dur-fast`'te söner |
 
 Sınıf olarak: `duration-(--dur-fast)`, `ease-out`.
 
