@@ -21,6 +21,8 @@
   --c-accent-fg: #fafaf9;
   --c-marker: #e2ff5c;
   --c-marker-fg: #1a2000;
+  /* Açık zeminde görünür kalem tonu (ince çizgi, ikon): beyazda ~3:1 */
+  --c-marker-strong: #7a9a00;
   --c-danger: #c62828;
   --c-danger-hover: #a81f1f;
   --c-danger-soft: #fdecec;
@@ -53,6 +55,7 @@
     --c-accent-fg: #18181b;
     --c-marker: #d4f53c;
     --c-marker-fg: #1a2000;
+    --c-marker-strong: #d4f53c;
     --c-danger: #f87171;
     --c-danger-hover: #fca5a5;
     --c-danger-soft: #3a1717;
@@ -83,6 +86,7 @@
   --color-danger-fg: var(--c-danger-fg);
   --color-marker: var(--c-marker);
   --color-marker-fg: var(--c-marker-fg);
+  --color-marker-strong: var(--c-marker-strong);
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, sans-serif;
@@ -169,16 +173,27 @@ body {
 }
 
 /*
- * Yazı alanları (arama, input, textarea) odaklanınca: koyu çerçeve + dışında
- * kalın fosforlu kalem halkası. Sadece kalem rengi açık zeminde ~1.2:1 kalır,
- * koyu çerçeve odak göstergesinin okunmasını sağlar (3:1+).
+ * Yazı alanları (arama, input, textarea): üzerine gelince ve odaklanınca
+ * çerçeve aynı incelikte kalır, sadece rengi kalem yeşiline döner.
+ * Açık modda marker-strong (zeytin yeşili): parlak kalem beyazda görünmüyor.
  */
+input:not([type="checkbox"], [type="radio"]),
+textarea,
+select {
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  input:not([type="checkbox"], [type="radio"]):hover,
+  textarea:hover,
+  select:hover {
+    border-color: var(--c-marker-strong);
+  }
+}
 input:not([type="checkbox"], [type="radio"]):focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 3px solid var(--c-marker);
-  outline-offset: 0;
-  border-color: var(--c-fg);
+  outline: none;
+  border-color: var(--c-marker-strong);
 }
 
 /* Metin seçimi de fosforlu kalem: küçük ama akılda kalan bir detay */

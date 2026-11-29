@@ -37,7 +37,7 @@ export function CoursePicker({
         <svg
           aria-hidden="true"
           viewBox="0 0 20 20"
-          className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-fg-subtle"
+          className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-marker-strong"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.75"
@@ -53,7 +53,7 @@ export function CoursePicker({
           placeholder="Ders kodu ya da adı: YMM4123, Fizik…"
           value={query}
           onChange={(e) => handleChange(e.target.value)}
-          className="h-14 w-full rounded-lg border border-border-strong bg-surface pl-12 pr-4 text-base text-fg shadow-sm transition-[border-color,box-shadow] duration-(--dur-fast) ease-out placeholder:text-fg-subtle hover:border-fg-subtle focus-visible:shadow-md"
+          className="h-14 w-full rounded-lg border border-border-strong bg-surface pl-12 pr-4 text-base text-fg shadow-sm transition-[border-color,box-shadow] duration-(--dur-fast) ease-out placeholder:text-fg-subtle"
         />
       </div>
       <p className="sr-only" role="status" aria-live="polite">
