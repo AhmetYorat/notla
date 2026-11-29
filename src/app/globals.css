@@ -187,35 +187,43 @@ body {
 }
 
 /*
- * Fosforlu kalem hover'ı: <NoteCard> başlığının tamamı logodaki gibi boyanır.
- * Kalem soldan sağa geçer, metin rengi aynı anda kalem üstü rengine döner.
- * Başlık iki satıra kırılsa da her satır ayrı boyanır (box-decoration-break).
- * Sık görülen bir hover olduğu için hızlı (--dur-base) ve sadece fareli cihazlarda;
- * klavye odağında da (focus-visible) boyanır.
+ * Fosforlu kalem hover'ı (bağlantılar, menü, not kartı başlığı).
+ * Kalem yazının arkasında ayrı bir katman (::before): logodaki gibi hafif eğik
+ * (--marker-tilt, varsayılan -1.5deg) ve hover'da soldan sağa açılır
+ * (scaleX 0 → 1, sadece transform: akıcı). Yazı aynı anda kalem üstü rengine döner.
+ * Uzun/çok satırlı metinde eğim yazıdan kayar: not kartı başlığı
+ * [--marker-tilt:0deg] ile düz kalır.
+ * Çok satırlı metinde (not başlığı) sarmalayan span inline-block olmalı.
  */
 .marker-hover {
-  padding: 0 0.25rem;
-  margin: 0 -0.25rem;
+  position: relative;
+  isolation: isolate;
+  transition: color var(--dur-base) var(--ease-out);
+}
+.marker-hover::before {
+  content: "";
+  position: absolute;
+  inset: 0.06em -0.25em 0;
+  z-index: -1;
   border-radius: 4px;
-  background-image: linear-gradient(var(--c-marker), var(--c-marker));
-  background-repeat: no-repeat;
-  background-position: 0 0;
-  background-size: 0% 100%;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  transition:
-    background-size var(--dur-base) var(--ease-out),
-    color var(--dur-base) var(--ease-out);
+  background: var(--c-marker);
+  transform-origin: left center;
+  transform: rotate(var(--marker-tilt, -1.5deg)) scaleX(0);
+  transition: transform var(--dur-base) var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
   .group:hover .marker-hover {
-    background-size: 100% 100%;
     color: var(--c-marker-fg);
+  }
+  .group:hover .marker-hover::before {
+    transform: rotate(var(--marker-tilt, -1.5deg)) scaleX(1);
   }
 }
 .group:focus-visible .marker-hover {
-  background-size: 100% 100%;
   color: var(--c-marker-fg);
+}
+.group:focus-visible .marker-hover::before {
+  transform: rotate(var(--marker-tilt, -1.5deg)) scaleX(1);
 }
 /*
  * Fosforlu kalem çerçevesi: <FileTypeIcon> kutusunun çevresi hover'da kalemle
@@ -261,37 +269,50 @@ body {
 
 /*
  * Fosforlu kalem butonu: Button'un primary/secondary/ghost hover'ı.
- * Kalem (arka plan görseli) butonun kendi renginin üstünden soldan sağa geçer,
- * yazı kalem üstü rengine döner. Tailwind'in transition sınıfları katmanlı
- * olduğu için buradaki transition onları ezer; transform (basma) da dahil.
+ * Kalem butonun arkasında, logodaki gibi hafif eğik katman (::before);
+ * hover'da soldan sağa açılır. Köşeleri butondan hafifçe taşar: kalem izi hissi.
+ * Tailwind'in transition sınıfları katmanlı olduğu için buradakiler onları ezer.
  */
 .marker-sweep {
-  background-image: linear-gradient(var(--c-marker), var(--c-marker));
-  background-repeat: no-repeat;
-  background-position: 0 0;
-  background-size: 0% 100%;
+  position: relative;
+  isolation: isolate;
   transition:
-    background-size var(--dur-base) var(--ease-out),
     color var(--dur-base) var(--ease-out),
     border-color var(--dur-base) var(--ease-out),
     transform var(--dur-fast) var(--ease-out);
 }
+.marker-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--c-marker);
+  transform-origin: left center;
+  transform: rotate(-1.5deg) scaleX(0);
+  transition: transform var(--dur-base) var(--ease-out);
+}
 @media (hover: hover) and (pointer: fine) {
   .marker-sweep:hover {
-    background-size: 100% 100%;
     color: var(--c-marker-fg);
-    border-color: var(--c-marker);
+    border-color: transparent;
+  }
+  .marker-sweep:hover::before {
+    transform: rotate(-1.5deg) scaleX(1);
   }
 }
 .marker-sweep:focus-visible {
-  background-size: 100% 100%;
   color: var(--c-marker-fg);
-  border-color: var(--c-marker);
+}
+.marker-sweep:focus-visible::before {
+  transform: rotate(-1.5deg) scaleX(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .marker-sweep,
+  .marker-sweep::before,
   .marker-hover,
+  .marker-hover::before,
   .marker-outline {
     transition: none;
   }

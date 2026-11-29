@@ -25,9 +25,10 @@ export function NoteCard({ note }: NoteCardProps) {
     >
       <FileTypeIcon type={note.fileType} />
       <span className="flex min-w-0 flex-1 flex-col gap-1">
-        {/* -mx-1 px-1: line-clamp kırpmasın diye kalem kenar payına yer açar */}
-        <span className="-mx-1 line-clamp-2 break-words px-1 font-medium text-fg">
-          <span className="marker-hover">{note.title}</span>
+        {/* Kalem dış span'de (inline-block, kırpılmaz); 2 satır kırpması iç span'de.
+            Başlık uzun olabildiği için kalem düz: [--marker-tilt:0deg] */}
+        <span className="marker-hover inline-block max-w-full self-start font-medium text-fg [--marker-tilt:0deg]">
+          <span className="line-clamp-2 break-words">{note.title}</span>
         </span>
         {/* İsim ve "dönem · boyut" ayrı gruplar: satır kırılınca yeni satır
             "·" ile başlamaz. Uzun isim kesilir, tam hali title'da. */}
