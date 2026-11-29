@@ -35,16 +35,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link
               href="/"
               aria-label="Notla ana sayfa"
-              className="rounded-md text-lg font-semibold tracking-tight text-fg"
+              className="relative isolate rounded-md px-1.5 text-lg font-semibold tracking-tight text-marker-fg"
             >
-              Not
-              <span className="relative isolate inline-block px-0.5">
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-[0.2em] bottom-[0.05em] -z-10 -rotate-2 rounded-sm bg-marker"
-                />
-                <span className="text-marker-fg">la</span>
-              </span>
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-[0.18em] bottom-[0.06em] -z-10 -rotate-2 rounded-sm bg-marker"
+              />
+              Notla
             </Link>
             <nav aria-label="Ana menü" className="flex items-center gap-1">
               <Link href="/dersler" className={linkClass}>
