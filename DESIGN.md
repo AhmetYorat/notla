@@ -16,17 +16,17 @@ Tailwind sınıfı olarak kullanılır: `bg-bg`, `text-fg-muted`, `border-border
 
 | Token | Açık | Koyu | Kullanım |
 |---|---|---|---|
-| `bg` | `#fafaf9` | `#121211` | Sayfa zemini |
-| `surface` | `#ffffff` | `#1b1b1a` | Kart, input, menü |
-| `surface-muted` | `#f3f3f1` | `#252523` | Hover zemini, ikincil alan |
-| `border` | `#e3e3df` | `#333330` | Çizgi, kart kenarı |
-| `border-strong` | `#c9c9c3` | `#4a4a46` | Input kenarı |
+| `bg` | `#f3f2ed` | `#121211` | Sayfa zemini |
+| `surface` | `#fbfaf7` | `#1b1b1a` | Kart, input, menü |
+| `surface-muted` | `#ebeae4` | `#252523` | Hover zemini, ikincil alan |
+| `border` | `#dedcd4` | `#333330` | Çizgi, kart kenarı |
+| `border-strong` | `#c4c2b9` | `#4a4a46` | Input kenarı |
 | `fg` | `#1c1c1a` | `#ededeb` | Ana metin |
 | `fg-muted` | `#5c5c57` | `#a3a39d` | İkincil metin |
-| `fg-subtle` | `#6b6b66` | `#8c8c86` | İpucu, yer tutucu (sadece büyük/yardımcı metin) |
-| `accent` | `#18181b` | `#fafaf9` | Mürekkep: birincil buton, bağlantı, odak halkası |
-| `accent-hover` | `#3f3f46` | `#d4d4d8` | Mürekkep üstüne gelince |
-| `accent-soft` | `#f0f0ee` | `#26262a` | Hafif vurgulu zemin |
+| `fg-subtle` | `#65655f` | `#8c8c86` | İpucu, yer tutucu (sadece büyük/yardımcı metin) |
+| `accent` | `#18181b` | `#eceae3` | Mürekkep: birincil buton, bağlantı, odak halkası |
+| `accent-hover` | `#3f3f46` | `#d6d4cc` | Mürekkep üstüne gelince |
+| `accent-soft` | `#eceae3` | `#26262a` | Hafif vurgulu zemin |
 | `accent-fg` | `#fafaf9` | `#18181b` | Mürekkep zemini üstündeki metin |
 | `marker` | `#e2ff5c` | `#d4f53c` | **Sadece fosforlu kalem** (logo, `<Highlight>`, metin seçimi) |
 | `marker-fg` | `#1a2000` | `#1a2000` | Kalem üstündeki metin |
@@ -35,8 +35,13 @@ Tailwind sınıfı olarak kullanılır: `bg-bg`, `text-fg-muted`, `border-border
 | `danger-hover` | `#a81f1f` | `#fca5a5` | Danger üstüne gelince |
 | `danger-soft` | `#fdecec` | `#3a1717` | Hata mesajı zemini |
 | `danger-fg` | `#ffffff` | `#2a0a0a` | Danger zemini üstündeki metin |
+| `grid` | `#e6e4dc` | `#1c1c1a` | Sadece kareli defter zemini çizgisi (CSS değişkeni `--c-grid`, Tailwind sınıfı yok) |
 
 Başka renk yok. `marker` zemin rengi olarak kullanılmaz; **tek istisna ana buton** (`primary`): sayfadaki en önemli işlem markanın rengiyle işaretlenir. Durum bilgisini sadece renkle verme, metin veya ikon da ekle.
+
+## Kareli defter zemini
+
+Sayfa zemini (`body`) silik kareli defter deseni taşır: 28px kareler, 1px `grid` çizgisi. Üstte görünür, ~900px'te kağıda karışıp kaybolur; sayfayla birlikte kayar. `globals.css`'te tek yerde, resim dosyası yok. Kartlar, input'lar ve menüler kendi düz zemini (`surface`) ile üstünde durur; yazının doğrudan ızgara üstüne geldiği uzun metin alanı yapma. Çizgi rengi her zaman `border`'dan belirgin şekilde soluk kalır, yoksa kart kenarlarıyla karışır.
 
 ## Tema
 

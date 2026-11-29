@@ -5,19 +5,20 @@
  * Değerler DESIGN.md ile birebir aynı kalmalı; değişiklik PR + D onayı ister.
  */
 
-/* Ham renk değişkenleri: açık mod */
+/* Ham renk değişkenleri: açık mod. Zemin "kağıt" tonu: tam beyaz göz alıyordu;
+   hafif sıcak ama sarıya kaçmayan gri-bej (sarı zeminde kalem yeşili kirlenir). */
 :root {
-  --c-bg: #fafaf9;
-  --c-surface: #ffffff;
-  --c-surface-muted: #f3f3f1;
-  --c-border: #e3e3df;
-  --c-border-strong: #c9c9c3;
+  --c-bg: #f3f2ed;
+  --c-surface: #fbfaf7;
+  --c-surface-muted: #ebeae4;
+  --c-border: #dedcd4;
+  --c-border-strong: #c4c2b9;
   --c-fg: #1c1c1a;
   --c-fg-muted: #5c5c57;
-  --c-fg-subtle: #6b6b66;
+  --c-fg-subtle: #65655f;
   --c-accent: #18181b;
   --c-accent-hover: #3f3f46;
-  --c-accent-soft: #f0f0ee;
+  --c-accent-soft: #eceae3;
   --c-accent-fg: #fafaf9;
   --c-marker: #e2ff5c;
   --c-marker-fg: #1a2000;
@@ -28,6 +29,8 @@
   --c-danger-hover: #a81f1f;
   --c-danger-soft: #fdecec;
   --c-danger-fg: #ffffff;
+  /* Kareli defter zemini çizgisi: çerçeveden belirgin şekilde soluk */
+  --c-grid: #e6e4dc;
 
   /* Hareket süreleri */
   --dur-fast: 120ms;
@@ -53,8 +56,8 @@
     --c-fg: #ededeb;
     --c-fg-muted: #a3a39d;
     --c-fg-subtle: #8c8c86;
-    --c-accent: #fafaf9;
-    --c-accent-hover: #d4d4d8;
+    --c-accent: #eceae3;
+    --c-accent-hover: #d6d4cc;
     --c-accent-soft: #26262a;
     --c-accent-fg: #18181b;
     --c-marker: #d4f53c;
@@ -64,6 +67,7 @@
     --c-danger-hover: #fca5a5;
     --c-danger-soft: #3a1717;
     --c-danger-fg: #2a0a0a;
+    --c-grid: #1c1c1a;
 
     color-scheme: dark;
 }
@@ -77,8 +81,8 @@
     --c-fg: #ededeb;
     --c-fg-muted: #a3a39d;
     --c-fg-subtle: #8c8c86;
-    --c-accent: #fafaf9;
-    --c-accent-hover: #d4d4d8;
+    --c-accent: #eceae3;
+    --c-accent-hover: #d6d4cc;
     --c-accent-soft: #26262a;
     --c-accent-fg: #18181b;
     --c-marker: #d4f53c;
@@ -88,6 +92,7 @@
     --c-danger-hover: #fca5a5;
     --c-danger-soft: #3a1717;
     --c-danger-fg: #2a0a0a;
+    --c-grid: #1c1c1a;
 
     color-scheme: dark;
   }
@@ -186,6 +191,24 @@ html {
   accent-color: var(--c-accent);
 }
 
+/*
+ * Kareli defter zemini: 28px kareler, sayfanın üstünde görünür, aşağı doğru
+ * kağıda karışıp kaybolur (bütün sayfayı kaplayınca "şablon" gibi duruyordu).
+ * Kartlar ve yazı alanları kendi düz zeminiyle üstünde durur. Sayfayla kayar.
+ * En üstteki katman solma perdesi; altındaki ikisi yatay ve dikey çizgiler.
+ */
+body {
+  background-image:
+    linear-gradient(to bottom, transparent 0, var(--c-bg) 900px),
+    linear-gradient(to bottom, var(--c-grid) 1px, transparent 1px),
+    linear-gradient(to right, var(--c-grid) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    28px 28px,
+    28px 28px;
+  background-repeat: no-repeat, repeat, repeat;
+  background-position: top center;
+}
 body {
   font-family: var(--font-sans);
   font-size: 1rem;
