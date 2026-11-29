@@ -113,12 +113,15 @@ Notlar, dersler ve raporlar da şimdilik **sahte veriden** gelir (`seed/fixtures
 
 ## 3. Faydalı adresler
 
+En kolayı: geliştirmede menüdeki kesikli çerçeveli **DEV** düğmesi. Bütün test sayfaları ve hangi sahte kullanıcıyla girdiğin orada. (Yayındaki sitede görünmez.)
+
 `npm run dev` ve `npx supabase start` çalışırken:
 
 | Adres | Ne var |
 |---|---|
 | http://localhost:3000 | Site |
 | http://localhost:3000/dersler/ymm4123 | Örnek bir ders sayfası |
+| http://localhost:3000/dev/bilesenler | **Bileşen vitrini:** bütün ortak bileşenler, bütün durumlarıyla. Ekranını kurmadan önce buraya bak. Sadece geliştirmede açılır |
 | http://localhost:3000/dev/not-karti | Not kartının stres testi (uzun başlık, boş liste, 1.000 not…). Sadece geliştirmede açılır |
 | http://localhost:54323 | **Supabase Studio**: tabloları ve verileri görsel olarak incele |
 | http://localhost:54324 | **Mailpit**: yerelde gönderilen e-postalar buraya düşer (kayıt kodu maillerini gerçek mail atmadan görmek için) |

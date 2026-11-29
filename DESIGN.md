@@ -30,13 +30,13 @@ Tailwind sınıfı olarak kullanılır: `bg-bg`, `text-fg-muted`, `border-border
 | `accent-fg` | `#fafaf9` | `#18181b` | Mürekkep zemini üstündeki metin |
 | `marker` | `#e2ff5c` | `#d4f53c` | **Sadece fosforlu kalem** (logo, `<Highlight>`, metin seçimi) |
 | `marker-fg` | `#1a2000` | `#1a2000` | Kalem üstündeki metin |
-| `marker-strong` | `#7a9a00` | `#d4f53c` | Küçük kalem renkli ikonlar (arama ikonu). Açık modda koyu ton: parlak kalem beyazda görünmez |
+| `marker-strong` | `#c2ec00` | `#d4f53c` | İnce kalem çizgisi ve küçük ikonlar (arama ikonu, input alt çizgisi, dosya alanı, ilerleme çubuğu). Açık modda kalemin daha doygun fosforlu tonu: parlak `marker` beyazda kayboluyor |
 | `danger` | `#c62828` | `#f87171` | Hata, silme |
 | `danger-hover` | `#a81f1f` | `#fca5a5` | Danger üstüne gelince |
 | `danger-soft` | `#fdecec` | `#3a1717` | Hata mesajı zemini |
 | `danger-fg` | `#ffffff` | `#2a0a0a` | Danger zemini üstündeki metin |
 
-Başka renk yok. `marker` buton, zemin veya ikon rengi olarak kullanılmaz. Durum bilgisini sadece renkle verme, metin veya ikon da ekle.
+Başka renk yok. `marker` zemin rengi olarak kullanılmaz; **tek istisna ana buton** (`primary`): sayfadaki en önemli işlem markanın rengiyle işaretlenir. Durum bilgisini sadece renkle verme, metin veya ikon da ekle.
 
 ## Tema
 
@@ -55,7 +55,7 @@ Notla'nın kimliği: ders notunun altını fosforlu kalemle çizmek. Nerede kull
 3. **Metin seçimi:** `::selection` kalem rengindedir (global)
 4. **Hover = kalem (sitenin ortak dili):** Fareyle üzerine gelinen her şey kalemle boyanır. Sadece fareli cihazlarda ve klavye odağında (`focus-visible`).
    - **Bağlantılar ve metin:** `group` sınıflı öğenin içindeki `<span className="marker-hover">` yazının tamamı kalemle boyanır (`--dur-base`). **Varsayılan düz**: açı sabit olduğu için uzun yazıda eğik kalem yazıdan kayar. Sadece kısa olduğu bilinen yerler (menü, alt bilgi, tema düğmesi) `[--marker-tilt:-1.5deg]` ile logodaki gibi eğik olur. Uzunluğu değişebilen metne (başlık, ders adı) eğim verme. Menü, alt bilgi, not kartı başlığı, ders arama sonuçları, not sayfasındaki ders bağlantısı.
-   - **Butonlar:** `primary`, `secondary`, `ghost` otomatik olarak `marker-sweep` alır: hafif eğik kalem soldan sağa butonu boyar, köşeleri butondan azıcık taşar. `danger` hariç (kırmızı anlam taşır).
+   - **Butonlar:** `primary` zaten kalem renginde; hover'da logodaki gibi -1.5° eğilir ve bir ton koyulaşır. `secondary` ve `ghost` `marker-sweep` alır: hafif eğik kalem soldan sağa butonu boyar. `ink` alternatif ana buton (eski primary): koyu dolu, koyu modda beyaz, yazının altı her zaman fosforlu kalemle çizili, hover'da kalem butonu tamamen boyar (`marker-sweep`). `danger` durağanken yumuşak (açık kırmızı zemin, kırmızı yazı), hover'da tam kırmızı. **Pasif** butonlar içi boş, kesikli çerçeveli ve soluk yazılı ("şu an kullanılamaz"). `danger` hariç (kırmızı anlam taşır).
    - **Dosya kutusu:** Not kartında kutunun çevresi kalemle çizilir (`.marker-outline`, `--dur-draw`).
    - **İstisna:** Form seçenekleri (radyo/onay satırları) bağlantı değildir, sade `surface-muted` hover kullanır.
    - Yeni bir bağlantı yazarken `hover:text-fg` gibi kendi hover'ını yazma; `group` + `marker-hover` kullan.
@@ -140,13 +140,13 @@ Klavyeyle odaklanan her etkileşimli öğede görünür: `:focus-visible` → 2p
 
 ## Bileşenler
 
-`src/components/ui/` altında, `index.ts` üzerinden alınır: `Button`, `Input`, `Card`, `ReportButton`, `Highlight`, `NoteCard`, `NoteList`, `formatFileSize`, `fileTypeLabel`, `FileTypeIcon`, `NotePreview`. Not listesi gösteren her sayfa `<NoteList notes={...} />` kullanır, kendi kartını yazmaz.
+`src/components/ui/` altında, `index.ts` üzerinden alınır: `Button`, `Input`, `Card`, `ReportButton`, `Highlight`, `NoteCard`, `NoteList`, `formatFileSize`, `fileTypeLabel`, `FileTypeIcon`, `NotePreview`, `ThemeToggle`, `CodeInput`, `FileDropzone`, `UploadProgress`, `UploadSuccess`. **Hepsinin canlı örnekleri ve bütün durumları: `/dev/bilesenler`** (sadece geliştirmede). Yeni bir ekran yapmadan önce oraya bak. Not listesi gösteren her sayfa `<NoteList notes={...} />` kullanır, kendi kartını yazmaz.
 
 Dosya türü kutusu (`<FileTypeIcon>`): listede notun solunda önizleme görseli **yok**, türe göre çizilmiş kutu var. PDF köşesi kıvrık sayfa, görsel (JPG/PNG) fotoğraf karesi. Neden: 48px'lik önizlemede yazı okunmuyor, gerçek fotoğraflar (yamuk, karanlık) listeyi kalabalıklaştırıyor ve koyu modda parlak beyaz kareler gözü başlıktan çekiyor.
 
 Büyük önizleme (`<NotePreview>`): not sayfasında, 3:4 dikey sayfa, sayfanın üstü görünür. Önizleme yoksa ya da link açılmazsa dosya türü kutusu ve "Önizleme yok" yazısı çıkar, boş kutu hiçbir zaman çıkmaz. Telefonda küçük (başlık ilk ekranda kalsın). Örnek önizlemeler `public/ornek-onizleme/` altında (sadece sahte veri için). Bağlantıyı buton gibi göstermek için `buttonClassName({ variant, size })` kullan (`<Link className={buttonClassName({ size: "sm" })}>`). Yeni sayfa önce bunları kullanır; kendi buton/input stilini yazmaz.
 
-Buton hiyerarşisi: sayfa içeriğinde **en fazla 1 `primary`** (mürekkep). Gerisi `secondary` veya `ghost`. Üst menüdeki "Not yükle" `secondary` + "+" ikonudur: koyu modda beyaz `primary` hap logodaki kalemle yarışıyordu, menü sakin kalır. Prop imzaları değişmez, iç görünüm D tarafından güzelleştirilir (PLAN §5.2).
+Buton hiyerarşisi: sayfa içeriğinde **en fazla 1 `primary`** (fosforlu kalem renginde; hover'da logodaki gibi hafif eğilir ve koyulaşır). Gerisi `secondary` veya `ghost`. Yeşilin uymadığı ciddi işlemlerde (ör. admin "Onayla", "Kalıcı olarak kaldır" onayı öncesi) `primary` yerine `ink` kullanılır; ikisi aynı ekranda yan yana konmaz, çünkü iki ana işlem gibi görünür. Üst menüdeki "Not yükle" ve teşekkür ekranındaki "Notu gör" `ink`'tir (alt çizgisi kalemle çizili, hover'da kalem tamamen boyar). Prop imzaları değişmez, iç görünüm D tarafından güzelleştirilir (PLAN §5.2).
 
 ## Değişiklik süreci
 
@@ -161,3 +161,13 @@ Oturumda yaptığın tasarım düzeltmelerini kalıcı kural yapmak için `/lear
 `/dev/not-karti` sayfası (sadece geliştirmede, üretimde 404) `<NoteCard>`'ı demo, en kötü, boş, tek ve 1.000 satır verisiyle gösterir. Veri: `src/components/ui/__fixtures__/notes.ts`. Kartı değiştiren herkes PR açmadan önce bu sayfaya 320px genişlikte ve 200% yazı boyutunda bakar. Yeni bir liste/kart bileşeni yazılırsa aynı düzenle kendi test sayfası eklenir.
 
 Not: `globals.css`'e yeni bir sınıf eklendiğinde geliştirme sunucusu (Turbopack) bazen eski CSS'i vermeye devam ediyor. Kural tarayıcıda yoksa `npm run dev`'i durdurup yeniden başlat.
+
+## Yeni bileşenlerin kullanımı
+
+| Bileşen | Kim kullanır | Not |
+|---|---|---|
+| `Input` | Herkes (formlar) | Odaklanınca alt kenara soldan sağa kalem çizgisi çekilir (satırın altını çizmek gibi); çerçeve nötr kalır, hatada çizgi kırmızı |
+| `CodeInput` | A (kayıt, şifre sıfırlama) | Görünürde 6 kutu, altta tek input: telefonun koddan doldurma önerisi ve yapıştırma çalışır. `onComplete` son rakamda bir kez çağrılır. Tamamlanınca kutular soldan sağa kalemle boyanır |
+| `FileDropzone` | C (`/yukle`) | Tür ve 20 MB kontrolünü tarayıcıda yapar (hızlı geri bildirim); asıl kontrol yine sunucuda. Ortada büyük sayfa ikonu: üzerine gelince çevresi kalemle çizilir (NoteCard ile aynı) ve kesikli çerçeve kalem yeşiline döner; sürüklenince alan kalem rengine boyanır |
+| `UploadProgress` | C (`/yukle`) | Kalem izi gibi kalın, düz uçlu çizgi. `value` 0–1; `null` verilirse belirsiz mod (sunucu dosyayı kontrol ederken) |
+| `UploadSuccess` | C (yükleme bitince) | Yüklenen notu sitedeki `NoteCard` ile gösterir. Animasyonlu kalemin kullanıldığı nadir anlardan biri; başka yerde benzerini yapma |
