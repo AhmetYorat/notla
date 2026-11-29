@@ -102,7 +102,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link
                 href="/yukle"
                 className={buttonClassName({
-                  variant: "secondary",
+                  variant: "ink",
                   size: "sm",
                   className: "ml-1 shadow-none",
                 })}

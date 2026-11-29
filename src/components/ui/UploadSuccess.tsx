@@ -33,7 +33,7 @@ export function UploadSuccess({
         <NoteCard note={note} />
       </div>
       <div className="flex flex-wrap gap-3">
-        <Link href={`/notlar/${note.id}`} className={buttonClassName()}>
+        <Link href={`/notlar/${note.id}`} className={buttonClassName({ variant: "ink" })}>
           Notu gör
         </Link>
         <Link href={uploadAnotherHref} className={buttonClassName({ variant: "secondary" })}>
