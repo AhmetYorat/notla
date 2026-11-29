@@ -1,26 +1,159 @@
 @import "tailwindcss";
 
+/*
+ * Notla tasarım token'ları. Kaynak: DESIGN.md (sahibi D).
+ * Değerler DESIGN.md ile birebir aynı kalmalı; değişiklik PR + D onayı ister.
+ */
+
+/* Ham renk değişkenleri: açık mod */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --c-bg: #fafaf9;
+  --c-surface: #ffffff;
+  --c-surface-muted: #f3f3f1;
+  --c-border: #e3e3df;
+  --c-border-strong: #c9c9c3;
+  --c-fg: #1c1c1a;
+  --c-fg-muted: #5c5c57;
+  --c-fg-subtle: #6b6b66;
+  --c-accent: #2f4fd8;
+  --c-accent-hover: #2440b8;
+  --c-accent-soft: #eaeefc;
+  --c-accent-fg: #ffffff;
+  --c-danger: #c62828;
+  --c-danger-hover: #a81f1f;
+  --c-danger-soft: #fdecec;
+  --c-danger-fg: #ffffff;
+
+  /* Hareket süreleri */
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 260ms;
+
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* Koyu mod */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --c-bg: #121211;
+    --c-surface: #1b1b1a;
+    --c-surface-muted: #252523;
+    --c-border: #333330;
+    --c-border-strong: #4a4a46;
+    --c-fg: #ededeb;
+    --c-fg-muted: #a3a39d;
+    --c-fg-subtle: #8c8c86;
+    --c-accent: #7c93ff;
+    --c-accent-hover: #98aaff;
+    --c-accent-soft: #1e2547;
+    --c-accent-fg: #0e1230;
+    --c-danger: #f87171;
+    --c-danger-hover: #fca5a5;
+    --c-danger-soft: #3a1717;
+    --c-danger-fg: #2a0a0a;
+
+    color-scheme: dark;
   }
 }
 
+/* Tailwind'in varsayılan renk/yazı/köşe/gölge paletleri kapalı: sadece aşağıdakiler var. */
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-muted: var(--c-surface-muted);
+  --color-border: var(--c-border);
+  --color-border-strong: var(--c-border-strong);
+  --color-fg: var(--c-fg);
+  --color-fg-muted: var(--c-fg-muted);
+  --color-fg-subtle: var(--c-fg-subtle);
+  --color-accent: var(--c-accent);
+  --color-accent-hover: var(--c-accent-hover);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-accent-fg: var(--c-accent-fg);
+  --color-danger: var(--c-danger);
+  --color-danger-hover: var(--c-danger-hover);
+  --color-danger-soft: var(--c-danger-soft);
+  --color-danger-fg: var(--c-danger-fg);
+}
+
+@theme {
+  /* Yazı */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2.125rem;
+  --text-3xl: 2.25rem;
+  --text-3xl--line-height: 2.5rem;
+
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* Köşe yarıçapı */
+  --radius-*: initial;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  /* Gölge */
+  --shadow-*: initial;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 6px 16px rgb(0 0 0 / 0.1);
+
+  /* Animasyon eğrileri */
+  --ease-*: initial;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+html {
+  background: var(--c-bg);
+  color: var(--c-fg);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Odak halkası: klavyeyle odaklanan her öğede görünür. */
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--c-accent-soft);
+}
+
+/* Hareket azaltma: transform/kayma yok, sadece anlık renk/opaklık. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
 }

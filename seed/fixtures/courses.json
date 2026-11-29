@@ -1,0 +1,40 @@
+{
+  "_aciklama": "Hafta 0 sahte verisi. Gerçek katalog B'nin Bologna seed script'inden gelir (seed/courses.json). Bu dosya sadece geliştirme içindir.",
+  "faculties": [
+    { "id": "f0000000-0000-4000-8000-000000000001", "name": "Mühendislik ve Doğa Bilimleri Fakültesi" }
+  ],
+  "departments": [
+    { "id": "d0000000-0000-4000-8000-000000000001", "facultyId": "f0000000-0000-4000-8000-000000000001", "name": "Yazılım Mühendisliği" },
+    { "id": "d0000000-0000-4000-8000-000000000002", "facultyId": "f0000000-0000-4000-8000-000000000001", "name": "Bilgisayar Mühendisliği" }
+  ],
+  "programs": [
+    { "id": "a0000000-0000-4000-8000-000000000001", "departmentId": "d0000000-0000-4000-8000-000000000001", "name": "Yazılım Mühendisliği", "level": "lisans" },
+    { "id": "a0000000-0000-4000-8000-000000000002", "departmentId": "d0000000-0000-4000-8000-000000000002", "name": "Bilgisayar Mühendisliği", "level": "lisans" }
+  ],
+  "courses": [
+    { "id": "c0000000-0000-4000-8000-000000000001", "code": "YMM4123", "name": "Yazılım Test ve Doğrulama" },
+    { "id": "c0000000-0000-4000-8000-000000000002", "code": "FIZ1101", "name": "Fizik I" },
+    { "id": "c0000000-0000-4000-8000-000000000003", "code": "MAT1101", "name": "Matematik I" },
+    { "id": "c0000000-0000-4000-8000-000000000004", "code": "MAT1102", "name": "Matematik II" },
+    { "id": "c0000000-0000-4000-8000-000000000005", "code": "YMM1001", "name": "Programlamaya Giriş" },
+    { "id": "c0000000-0000-4000-8000-000000000006", "code": "YMM2003", "name": "Veri Yapıları ve Algoritmalar" },
+    { "id": "c0000000-0000-4000-8000-000000000007", "code": "YMM3005", "name": "Veritabanı Yönetim Sistemleri" },
+    { "id": "c0000000-0000-4000-8000-000000000008", "code": "YMM3007", "name": "İşletim Sistemleri" },
+    { "id": "c0000000-0000-4000-8000-000000000009", "code": "BLM2001", "name": "Ayrık Matematik" },
+    { "id": "c0000000-0000-4000-8000-000000000010", "code": "TDL1001", "name": "Türk Dili I" }
+  ],
+  "programCourses": [
+    { "programId": "a0000000-0000-4000-8000-000000000001", "courseId": "c0000000-0000-4000-8000-000000000001", "semester": 7 },
+    { "programId": "a0000000-0000-4000-8000-000000000001", "courseId": "c0000000-0000-4000-8000-000000000002", "semester": 1 },
+    { "programId": "a0000000-0000-4000-8000-000000000002", "courseId": "c0000000-0000-4000-8000-000000000002", "semester": 1 },
+    { "programId": "a0000000-0000-4000-8000-000000000001", "courseId": "c0000000-0000-4000-8000-000000000003", "semester": 1 },
+    { "programId": "a0000000-0000-4000-8000-000000000002", "courseId": "c0000000-0000-4000-8000-000000000003", "semester": 1 },
+    { "programId": "a0000000-0000-4000-8000-000000000001", "courseId": "c0000000-0000-4000-8000-000000000004", "semester": 2 },
+    { "programId": "a0000000-0000-4000-8000-000000000001", "courseId": "c0000000-0000-4000-8000-000000000005", "semester": 1 },
+    { "programId": "a0000000-0000-4000-8000-000000000001", "courseId": "c0000000-0000-4000-8000-000000000006", "semester": 3 },
+    { "programId": "a0000000-0000-4000-8000-000000000001", "courseId": "c0000000-0000-4000-8000-000000000007", "semester": 5 },
+    { "programId": "a0000000-0000-4000-8000-000000000001", "courseId": "c0000000-0000-4000-8000-000000000008", "semester": 5 },
+    { "programId": "a0000000-0000-4000-8000-000000000002", "courseId": "c0000000-0000-4000-8000-000000000009", "semester": 3 },
+    { "programId": "a0000000-0000-4000-8000-000000000001", "courseId": "c0000000-0000-4000-8000-000000000010", "semester": 1 }
+  ]
+}
