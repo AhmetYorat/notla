@@ -168,6 +168,19 @@ body {
   outline-offset: 2px;
 }
 
+/*
+ * Yazı alanları (arama, input, textarea) odaklanınca: koyu çerçeve + dışında
+ * kalın fosforlu kalem halkası. Sadece kalem rengi açık zeminde ~1.2:1 kalır,
+ * koyu çerçeve odak göstergesinin okunmasını sağlar (3:1+).
+ */
+input:not([type="checkbox"], [type="radio"]):focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--c-marker);
+  outline-offset: 0;
+  border-color: var(--c-fg);
+}
+
 /* Metin seçimi de fosforlu kalem: küçük ama akılda kalan bir detay */
 ::selection {
   background: var(--c-marker);

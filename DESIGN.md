@@ -117,7 +117,7 @@ Press geri bildirimi: butonda `active:scale-[0.97]` (tek izinli köşeli değer)
 
 ## Odak halkası
 
-Klavyeyle odaklanan her etkileşimli öğede görünür: `:focus-visible` → 2px `accent` (mürekkep) çizgi, 2px dışarıda offset. `globals.css` bunu global verir; `outline-none` yazılmaz. Form öğeleri (radyo, onay kutusu) `accent-color` ile mürekkep rengini alır.
+Klavyeyle odaklanan her etkileşimli öğede görünür: `:focus-visible` → 2px `accent` (mürekkep) çizgi, 2px dışarıda offset. `globals.css` bunu global verir; `outline-none` yazılmaz. Form öğeleri (radyo, onay kutusu) `accent-color` ile mürekkep rengini alır. Yazı alanları (arama, input, textarea, select) odaklanınca **koyu çerçeve + 3px fosforlu kalem halkası** alır (globals.css, global kural; bileşende ayrıca yazma).
 
 ## Erişilebilirlik
 
