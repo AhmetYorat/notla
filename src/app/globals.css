@@ -351,6 +351,29 @@ select:focus-visible {
   transform: rotate(-1.5deg) scaleX(1);
 }
 
+/* <CodeInput>: aktif boş kutudaki yanıp sönen imleç */
+.code-caret {
+  animation: code-caret 1s steps(1) infinite;
+}
+@keyframes code-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* <UploadProgress> belirsiz durum: kalem çubukta soldan sağa gidip gelir */
+.upload-indeterminate {
+  animation: upload-indeterminate 1.4s var(--ease-in-out) infinite;
+}
+@keyframes upload-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marker-sweep,
   .marker-sweep::before,
@@ -358,5 +381,13 @@ select:focus-visible {
   .marker-hover::before,
   .marker-outline {
     transition: none;
+  }
+  /* Hareket yok: imleç sabit, belirsiz çubuk ortada sabit durur */
+  .code-caret,
+  .upload-indeterminate {
+    animation: none;
+  }
+  .upload-indeterminate {
+    transform: translateX(100%);
   }
 }

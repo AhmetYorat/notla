@@ -140,7 +140,7 @@ Klavyeyle odaklanan her etkileşimli öğede görünür: `:focus-visible` → 2p
 
 ## Bileşenler
 
-`src/components/ui/` altında, `index.ts` üzerinden alınır: `Button`, `Input`, `Card`, `ReportButton`, `Highlight`, `NoteCard`, `NoteList`, `formatFileSize`, `fileTypeLabel`, `FileTypeIcon`, `NotePreview`. Not listesi gösteren her sayfa `<NoteList notes={...} />` kullanır, kendi kartını yazmaz.
+`src/components/ui/` altında, `index.ts` üzerinden alınır: `Button`, `Input`, `Card`, `ReportButton`, `Highlight`, `NoteCard`, `NoteList`, `formatFileSize`, `fileTypeLabel`, `FileTypeIcon`, `NotePreview`, `ThemeToggle`, `CodeInput`, `FileDropzone`, `UploadProgress`, `UploadSuccess`. **Hepsinin canlı örnekleri ve bütün durumları: `/dev/bilesenler`** (sadece geliştirmede). Yeni bir ekran yapmadan önce oraya bak. Not listesi gösteren her sayfa `<NoteList notes={...} />` kullanır, kendi kartını yazmaz.
 
 Dosya türü kutusu (`<FileTypeIcon>`): listede notun solunda önizleme görseli **yok**, türe göre çizilmiş kutu var. PDF köşesi kıvrık sayfa, görsel (JPG/PNG) fotoğraf karesi. Neden: 48px'lik önizlemede yazı okunmuyor, gerçek fotoğraflar (yamuk, karanlık) listeyi kalabalıklaştırıyor ve koyu modda parlak beyaz kareler gözü başlıktan çekiyor.
 
@@ -161,3 +161,12 @@ Oturumda yaptığın tasarım düzeltmelerini kalıcı kural yapmak için `/lear
 `/dev/not-karti` sayfası (sadece geliştirmede, üretimde 404) `<NoteCard>`'ı demo, en kötü, boş, tek ve 1.000 satır verisiyle gösterir. Veri: `src/components/ui/__fixtures__/notes.ts`. Kartı değiştiren herkes PR açmadan önce bu sayfaya 320px genişlikte ve 200% yazı boyutunda bakar. Yeni bir liste/kart bileşeni yazılırsa aynı düzenle kendi test sayfası eklenir.
 
 Not: `globals.css`'e yeni bir sınıf eklendiğinde geliştirme sunucusu (Turbopack) bazen eski CSS'i vermeye devam ediyor. Kural tarayıcıda yoksa `npm run dev`'i durdurup yeniden başlat.
+
+## Yeni bileşenlerin kullanımı
+
+| Bileşen | Kim kullanır | Not |
+|---|---|---|
+| `CodeInput` | A (kayıt, şifre sıfırlama) | Görünürde 6 kutu, altta tek input: telefonun koddan doldurma önerisi ve yapıştırma çalışır. `onComplete` son rakamda bir kez çağrılır |
+| `FileDropzone` | C (`/yukle`) | Tür ve 20 MB kontrolünü tarayıcıda yapar (hızlı geri bildirim); asıl kontrol yine sunucuda. Sürüklenince çerçeve kalem yeşili |
+| `UploadProgress` | C (`/yukle`) | `value` 0–1; `null` verilirse belirsiz mod (sunucu dosyayı kontrol ederken) |
+| `UploadSuccess` | C (yükleme bitince) | Animasyonlu kalemin kullanıldığı nadir anlardan biri; başka yerde benzerini yapma |
