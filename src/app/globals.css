@@ -31,7 +31,7 @@
   --dur-base: 180ms;
   --dur-slow: 260ms;
   --dur-hero: 650ms;
-  --dur-draw: 600ms;
+  --dur-draw: 700ms;
 
   color-scheme: light;
 }
@@ -229,7 +229,8 @@ body {
    * Gizliyken iz kalmasın: düz uç (butt), çizgiden uzun boşluk ve opacity 0.
    * Çizilince ek yeri kalmasın: çizgi yolun %4 fazlası (1.04), sonu başının
    * üstüne biner; yol da köşeden değil kenarın ortasından başlar (FileTypeIcon).
-   * Asimetrik: hover'da çizgi --dur-draw (600ms) ile kalem gibi çizilir;
+   * Asimetrik: hover'da çizgi --dur-draw (700ms) boyunca SABİT hızla (linear)
+   * kalem gibi çizilir (ease-in-out ortada hızlanıp "birden çizildi" hissi veriyordu);
    * ayrılınca --dur-fast'te söner, sonra sessizce başa sarılır.
    */
   stroke-linecap: butt;
@@ -247,7 +248,7 @@ body {
     opacity: 1;
     transition:
       opacity 0s,
-      stroke-dashoffset var(--dur-draw) var(--ease-in-out);
+      stroke-dashoffset var(--dur-draw) linear;
   }
 }
 .group:focus-visible .marker-outline {
@@ -255,7 +256,7 @@ body {
   opacity: 1;
   transition:
     opacity 0s,
-    stroke-dashoffset var(--dur-draw) var(--ease-in-out);
+    stroke-dashoffset var(--dur-draw) linear;
 }
 
 @media (prefers-reduced-motion: reduce) {
