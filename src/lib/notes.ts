@@ -42,7 +42,7 @@ export async function countNotesByCourse(courseId: string): Promise<number> {
     .length;
 }
 
-export async function getNote(id: string): Promise<Note | null> {
+export async function getNote(id: string): Promise<NoteWithThumbnail | null> {
   const n = store.find((x) => x.id === id);
   return n && n.status === "active" ? withThumbnail(n) : null;
 }

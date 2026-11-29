@@ -216,8 +216,32 @@ body {
   background-size: 100% 100%;
   color: var(--c-marker-fg);
 }
+/*
+ * Fosforlu kalem çerçevesi: <FileTypeIcon> kutusunun çevresi hover'da kalemle
+ * çizilir. SVG yolu pathLength=1 ile normalize edilir; dashoffset 1 → 0 çizgiyi
+ * baştan sona "çizer". Başlık boyamasıyla aynı anda başlar, biraz daha uzun sürer.
+ */
+.marker-outline {
+  fill: none;
+  stroke: var(--c-marker);
+  /* butt: yuvarlak uç, çizgi gizliyken köşede nokta bırakıyordu */
+  stroke-linecap: butt;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--dur-slow) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .marker-outline {
+    stroke-dashoffset: 0;
+  }
+}
+.group:focus-visible .marker-outline {
+  stroke-dashoffset: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .marker-hover {
+  .marker-hover,
+  .marker-outline {
     transition: none;
   }
 }

@@ -11,3 +11,5 @@ export { buttonClassName } from "./Button";
 export { NoteCard, NoteList } from "./NoteCard";
 export type { NoteCardProps, NoteListProps } from "./NoteCard";
 export { formatFileSize, fileTypeLabel } from "./format";
+export { FileTypeIcon } from "./FileTypeIcon";
+export { NotePreview } from "./NotePreview";
