@@ -35,8 +35,13 @@ Tailwind sınıfı olarak kullanılır: `bg-bg`, `text-fg-muted`, `border-border
 | `danger-hover` | `#a81f1f` | `#fca5a5` | Danger üstüne gelince |
 | `danger-soft` | `#fdecec` | `#3a1717` | Hata mesajı zemini |
 | `danger-fg` | `#ffffff` | `#2a0a0a` | Danger zemini üstündeki metin |
+| `grid` | `#e6e4dc` | `#1c1c1a` | Sadece kareli defter zemini çizgisi (CSS değişkeni `--c-grid`, Tailwind sınıfı yok) |
 
 Başka renk yok. `marker` zemin rengi olarak kullanılmaz; **tek istisna ana buton** (`primary`): sayfadaki en önemli işlem markanın rengiyle işaretlenir. Durum bilgisini sadece renkle verme, metin veya ikon da ekle.
+
+## Kareli defter zemini
+
+Sayfa zemini (`body`) silik kareli defter deseni taşır: 28px kareler, 1px `grid` çizgisi. Üstte görünür, ~900px'te kağıda karışıp kaybolur; sayfayla birlikte kayar. `globals.css`'te tek yerde, resim dosyası yok. Kartlar, input'lar ve menüler kendi düz zemini (`surface`) ile üstünde durur; yazının doğrudan ızgara üstüne geldiği uzun metin alanı yapma. Çizgi rengi her zaman `border`'dan belirgin şekilde soluk kalır, yoksa kart kenarlarıyla karışır.
 
 ## Tema
 
