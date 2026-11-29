@@ -18,8 +18,9 @@ const geistMono = Geist_Mono({
 
 // Paylaşım görselinin (opengraph-image) tam adresi için. Alan adı belli olunca
 // NEXT_PUBLIC_SITE_URL ayarlanır; Vercel'de yoksa proje adresi kullanılır.
+// "||" bilerek: .env.example kopyalanınca değer boş metin ("") olur, ?? onu yakalamaz.
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
+  process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000");
