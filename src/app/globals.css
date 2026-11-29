@@ -31,7 +31,7 @@
   --dur-base: 180ms;
   --dur-slow: 260ms;
   --dur-hero: 650ms;
-  --dur-draw: 700ms;
+  --dur-draw: 600ms;
 
   color-scheme: light;
 }
@@ -229,7 +229,7 @@ body {
    * Gizliyken iz kalmasın: düz uç (butt), çizgiden uzun boşluk ve opacity 0.
    * Çizilince ek yeri kalmasın: çizgi yolun %4 fazlası (1.04), sonu başının
    * üstüne biner; yol da köşeden değil kenarın ortasından başlar (FileTypeIcon).
-   * Asimetrik: hover'da çizgi --dur-draw (700ms) boyunca SABİT hızla (linear)
+   * Asimetrik: hover'da çizgi --dur-draw (600ms) boyunca SABİT hızla (linear)
    * kalem gibi çizilir (ease-in-out ortada hızlanıp "birden çizildi" hissi veriyordu);
    * ayrılınca --dur-fast'te söner, sonra sessizce başa sarılır.
    */

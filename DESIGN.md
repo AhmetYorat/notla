@@ -104,7 +104,7 @@ Animasyon sadece geri bildirim ve yön tarifi içindir. Sık kullanılan, klavye
 | `--dur-base` | 180ms | Küçük açılır öğe, mesaj belirmesi |
 | `--dur-slow` | 260ms | Panel, diyalog (arayüzde en uzunu bu) |
 | `--dur-hero` | 650ms | **Sadece** `<Highlight animate>` (nadir görülen imza anı, arayüz kuralının tek istisnası) |
-| `--dur-draw` | 700ms | **Sadece** `.marker-outline`: kalemin dosya kutusunun çevresini çizişi. Bilerek yavaş ve **sabit hızlı (`linear`)**: kalem hareketi gibi baştan sona aynı hızla ilerler, kullanıcı çizildiğini görür. Ayrılınca `--dur-fast`'te söner |
+| `--dur-draw` | 600ms | **Sadece** `.marker-outline`: kalemin dosya kutusunun çevresini çizişi. Bilerek yavaş ve **sabit hızlı (`linear`)**: kalem hareketi gibi baştan sona aynı hızla ilerler, kullanıcı çizildiğini görür. Ayrılınca `--dur-fast`'te söner |
 
 Sınıf olarak: `duration-(--dur-fast)`, `ease-out`.
 
