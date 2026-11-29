@@ -2,13 +2,11 @@
 import Link from "next/link";
 import { buttonClassName } from "./Button";
 import { Highlight } from "./Highlight";
+import { NoteCard, type NoteCardProps } from "./NoteCard";
 
 export type UploadSuccessProps = {
-  noteTitle: string;
-  /** Yüklenen notun sayfası, örn. /notlar/<id> */
-  noteHref: string;
-  /** Örn. "YMM4123 · Yazılım Test ve Doğrulama" */
-  courseLabel?: string;
+  /** Yüklenen not: sitedeki not kartının aynısıyla gösterilir. */
+  note: NoteCardProps["note"];
   /** "Bir not daha yükle" bağlantısı. Varsayılan /yukle */
   uploadAnotherHref?: string;
 };
@@ -19,9 +17,7 @@ export type UploadSuccessProps = {
  * role="status": ekran okuyucu "Notun yayında" diye duyurur.
  */
 export function UploadSuccess({
-  noteTitle,
-  noteHref,
-  courseLabel,
+  note,
   uploadAnotherHref = "/yukle",
 }: UploadSuccessProps) {
   return (
@@ -33,14 +29,11 @@ export function UploadSuccess({
         Bir sonraki dönem bu dersi alan biri, senin sayende daha rahat
         çalışacak.
       </p>
-      <div className="flex w-full max-w-md flex-col gap-1 rounded-lg border border-border bg-surface p-4">
-        {courseLabel && (
-          <span className="truncate font-mono text-xs text-fg-muted">{courseLabel}</span>
-        )}
-        <span className="line-clamp-2 break-words font-medium text-fg">{noteTitle}</span>
+      <div className="w-full max-w-xl overflow-hidden rounded-lg border border-border bg-surface p-1">
+        <NoteCard note={note} />
       </div>
       <div className="flex flex-wrap gap-3">
-        <Link href={noteHref} className={buttonClassName()}>
+        <Link href={`/notlar/${note.id}`} className={buttonClassName()}>
           Notu gör
         </Link>
         <Link href={uploadAnotherHref} className={buttonClassName({ variant: "secondary" })}>

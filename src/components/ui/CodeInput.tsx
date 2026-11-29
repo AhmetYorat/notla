@@ -21,7 +21,8 @@ export type CodeInputProps = {
  * 6 haneli doğrulama kodu kutusu.
  * Görünürde ayrı kutular, altta TEK bir gerçek input: telefonun "koddan
  * doldur" önerisi (autocomplete="one-time-code"), yapıştırma ve ekran
- * okuyucular sorunsuz çalışır. Aktif kutu kalem yeşiliyle işaretlenir.
+ * okuyucular sorunsuz çalışır. Aktif kutu kalem yeşiliyle işaretlenir;
+ * 6 rakam tamamlanınca kutular soldan sağa kalemle boyanır.
  */
 export function CodeInput({
   label,
@@ -40,6 +41,8 @@ export function CodeInput({
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
   const active = Math.min(value.length, length - 1);
+  // Tamamlanınca kutular soldan sağa kalemle boyanır (hata yoksa)
+  const complete = value.length === length && !error && !disabled;
 
   function handleChange(raw: string) {
     const digits = raw.replace(/\D/g, "").slice(0, length);
@@ -66,14 +69,19 @@ export function CodeInput({
             <span
               key={i}
               aria-hidden="true"
+              style={complete ? { transitionDelay: `${i * 45}ms` } : undefined}
               className={[
-                "flex h-14 w-11 items-center justify-center rounded-md border bg-surface font-mono text-2xl font-semibold text-fg shadow-sm",
-                "transition-colors duration-(--dur-fast) ease-out sm:w-12",
-                error
-                  ? "border-danger"
-                  : isActive
-                    ? "border-marker-strong ring-1 ring-marker-strong"
-                    : "border-border-strong",
+                "flex h-14 w-11 items-center justify-center rounded-md border font-mono text-2xl font-semibold shadow-sm",
+                "transition-[background-color,border-color,color] duration-(--dur-base) ease-out sm:w-12",
+                complete
+                  ? "border-marker bg-marker text-marker-fg"
+                  : error
+                    ? "border-danger bg-surface text-fg"
+                    : isActive
+                      ? "border-marker-strong bg-surface text-fg ring-1 ring-marker-strong"
+                      : char
+                        ? "border-fg-subtle bg-surface text-fg"
+                        : "border-border-strong bg-surface text-fg",
                 disabled ? "opacity-50" : "",
               ].join(" ")}
             >

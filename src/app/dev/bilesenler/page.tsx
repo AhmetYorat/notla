@@ -81,12 +81,18 @@ export default function BilesenlerPage() {
         <ProgressDemo />
       </Section>
 
-      <Section id="tesekkur" title="UploadSuccess (C: yükleme bitince)" usage="<UploadSuccess noteTitle noteHref courseLabel />">
+      <Section id="tesekkur" title="UploadSuccess (C: yükleme bitince)" usage="<UploadSuccess note uploadAnotherHref? />">
         <Card>
           <UploadSuccess
-            noteTitle="Vize öncesi özet — test seviyeleri"
-            noteHref="/notlar/e0000000-0000-4000-8000-000000000001"
-            courseLabel="YMM4123 · Yazılım Test ve Doğrulama"
+            note={{
+              id: "e0000000-0000-4000-8000-000000000001",
+              title: "Vize öncesi özet — test seviyeleri",
+              uploaderName: "Deneme Öğrenci",
+              term: "2026-Güz",
+              fileType: "application/pdf",
+              fileSize: 1843200,
+              course: { code: "YMM4123", name: "Yazılım Test ve Doğrulama" },
+            }}
           />
         </Card>
       </Section>

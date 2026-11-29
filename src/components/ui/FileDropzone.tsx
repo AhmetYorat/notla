@@ -117,30 +117,46 @@ export function FileDropzone({
         className={[
           "group flex cursor-pointer flex-col items-center gap-3 rounded-lg border-2 border-dashed px-6 py-10 text-center",
           "transition-colors duration-(--dur-fast) ease-out",
-          "has-[:focus-visible]:border-fg-muted",
+          "has-[:focus-visible]:border-marker-strong",
           dragging
-            ? "border-marker-strong bg-surface-muted"
+            ? "border-marker-strong bg-marker/10"
             : shownError
               ? "border-danger"
-              : "border-border-strong hover:border-fg-subtle",
+              : "border-border-strong hover:border-marker-strong",
           disabled ? "pointer-events-none opacity-50" : "",
         ].join(" ")}
       >
+        {/* Not kartlarındaki sayfa ikonunun büyüğü, içinde yukarı ok.
+            Üzerine gelince çevresi kalemle çizilir (NoteCard ile aynı dil). */}
         <svg
           aria-hidden="true"
-          viewBox="0 0 24 24"
+          viewBox="0 0 40 48"
           fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
           strokeLinejoin="round"
-          className={[
-            "size-8 transition-colors duration-(--dur-fast) ease-out",
-            dragging ? "text-marker-strong" : "text-fg-subtle",
-          ].join(" ")}
+          strokeLinecap="round"
+          className="h-16 w-14"
         >
-          <path d="M12 15V4m0 0-4 4m4-4 4 4" />
-          <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+          <path
+            d="M6 1.5h20.5L38.5 13.5v29a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-37a4 4 0 0 1 4-4Z"
+            className={dragging ? "fill-marker stroke-marker-strong" : "fill-surface stroke-border-strong"}
+            strokeWidth="1.5"
+          />
+          <path
+            d="M26.5 1.5v8a4 4 0 0 0 4 4h8"
+            className={dragging ? "fill-marker stroke-marker-strong" : "fill-surface-muted stroke-border-strong"}
+            strokeWidth="1.5"
+          />
+          <path
+            d="M2 24V5.5a4 4 0 0 1 4-4h20.5l12 12v29a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"
+            pathLength={1}
+            className="marker-outline"
+            strokeWidth="3"
+          />
+          <path
+            d="M20 36V20m0 0-5.5 5.5M20 20l5.5 5.5"
+            className={dragging ? "stroke-marker-fg" : "stroke-fg-muted"}
+            strokeWidth="2"
+          />
         </svg>
         <span className="text-base text-fg">
           {dragging ? (

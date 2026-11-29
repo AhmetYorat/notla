@@ -8,7 +8,7 @@ export type UploadProgressProps = {
 };
 
 /**
- * Yükleme ilerlemesi: kalem renginde dolan ince çubuk.
+ * Yükleme ilerlemesi: kalemle çiziliyormuş gibi dolan kalın, düz uçlu çizgi.
  * Dolum transform (scaleX) ile: akıcı. Belirsiz durumda kalem çubukta gidip gelir;
  * hareket azaltma açıksa sabit yarım çubuk görünür.
  */
@@ -28,13 +28,13 @@ export function UploadProgress({ value, label }: UploadProgressProps) {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={pct ?? undefined}
-        className="relative h-2 overflow-hidden rounded-full bg-surface-muted"
+        className="relative h-3 overflow-hidden rounded-sm bg-surface-muted"
       >
         {pct === null ? (
-          <span className="upload-indeterminate absolute inset-y-0 left-0 w-1/3 rounded-full bg-marker-strong" />
+          <span className="upload-indeterminate absolute inset-y-0 left-0 w-1/3 rounded-[2px] bg-marker-strong" />
         ) : (
           <span
-            className="absolute inset-0 origin-left rounded-full bg-marker-strong transition-transform duration-(--dur-base) ease-out"
+            className="absolute inset-0 origin-left rounded-[2px] bg-marker-strong transition-transform duration-(--dur-base) ease-out"
             style={{ transform: `scaleX(${pct / 100})` }}
           />
         )}
