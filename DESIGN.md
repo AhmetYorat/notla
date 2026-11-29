@@ -1,6 +1,6 @@
 # Notla Tasarım Rehberi
 
-Tek kaynak. Sahibi: **Kişi D**. Renk, yazı, boşluk, köşe, gölge ve animasyon değerleri sadece burada tanımlıdır ve `src/app/globals.css` içindeki `@theme` bloğuyla **birebir aynıdır**.
+Tek kaynak. Sahibi: **Kişi D**. Bütün ekranların görünümünü D çizer, sayfa sahipleri mantığı bağlar (karma model, PLAN §4). Renk, yazı, boşluk, köşe, gölge ve animasyon değerleri sadece burada tanımlıdır ve `src/app/globals.css` içindeki `@theme` bloğuyla **birebir aynıdır**.
 
 ## Kural
 
