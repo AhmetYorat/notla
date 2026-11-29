@@ -166,6 +166,7 @@ Not: `globals.css`'e yeni bir sınıf eklendiğinde geliştirme sunucusu (Turbop
 
 | Bileşen | Kim kullanır | Not |
 |---|---|---|
+| `Input` | Herkes (formlar) | Odaklanınca alt kenara soldan sağa kalem çizgisi çekilir (satırın altını çizmek gibi); çerçeve nötr kalır, hatada çizgi kırmızı |
 | `CodeInput` | A (kayıt, şifre sıfırlama) | Görünürde 6 kutu, altta tek input: telefonun koddan doldurma önerisi ve yapıştırma çalışır. `onComplete` son rakamda bir kez çağrılır. Tamamlanınca kutular soldan sağa kalemle boyanır |
 | `FileDropzone` | C (`/yukle`) | Tür ve 20 MB kontrolünü tarayıcıda yapar (hızlı geri bildirim); asıl kontrol yine sunucuda. Ortada büyük sayfa ikonu: üzerine gelince çevresi kalemle çizilir (NoteCard ile aynı) ve kesikli çerçeve kalem yeşiline döner; sürüklenince alan kalem rengine boyanır |
 | `UploadProgress` | C (`/yukle`) | Kalem izi gibi kalın, düz uçlu çizgi. `value` 0–1; `null` verilirse belirsiz mod (sunucu dosyayı kontrol ederken) |
