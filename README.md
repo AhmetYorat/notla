@@ -113,6 +113,8 @@ Notlar, dersler ve raporlar da şimdilik **sahte veriden** gelir (`seed/fixtures
 
 ## 3. Faydalı adresler
 
+En kolayı: geliştirmede menüdeki kesikli çerçeveli **DEV** düğmesi. Bütün test sayfaları ve hangi sahte kullanıcıyla girdiğin orada. (Yayındaki sitede görünmez.)
+
 `npm run dev` ve `npx supabase start` çalışırken:
 
 | Adres | Ne var |

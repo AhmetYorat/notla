@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import Script from "next/script";
 import { ThemeToggle, buttonClassName } from "@/components/ui";
+import { DevMenu } from "./_components/DevMenu";
 import "./globals.css";
 
 // latin-ext: ğ, ş, ı, İ gibi Türkçe harfler için şart.
@@ -70,6 +71,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Notla
             </Link>
             <nav aria-label="Ana menü" className="flex flex-wrap items-center gap-1">
+              {/* GEÇİCİ, sadece geliştirmede: test sayfaları menüsü. Yayında görünmez. */}
+              {process.env.NODE_ENV !== "production" && (
+                <DevMenu fakeUser={process.env.DEV_FAKE_USER || null} />
+              )}
               <ThemeToggle />
               <Link href="/dersler" className={linkClass}>
                 <span className="marker-hover [--marker-tilt:-1.5deg]">Dersler</span>
