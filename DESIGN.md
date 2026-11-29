@@ -35,7 +35,7 @@ Tailwind sınıfı olarak kullanılır: `bg-bg`, `text-fg-muted`, `border-border
 | `danger-hover` | `#a81f1f` | `#fca5a5` | Danger üstüne gelince |
 | `danger-soft` | `#fdecec` | `#3a1717` | Hata mesajı zemini |
 | `danger-fg` | `#ffffff` | `#2a0a0a` | Danger zemini üstündeki metin |
-| `grid` | `#e6e4dc` | `#1c1c1a` | Sadece kareli defter zemini çizgisi (CSS değişkeni `--c-grid`, Tailwind sınıfı yok) |
+| `grid` | `#e6e4dc` | `#242422` | Sadece kareli defter zemini çizgisi (CSS değişkeni `--c-grid`, Tailwind sınıfı yok) |
 
 Başka renk yok. `marker` zemin rengi olarak kullanılmaz; **tek istisna ana buton** (`primary`): sayfadaki en önemli işlem markanın rengiyle işaretlenir. Durum bilgisini sadece renkle verme, metin veya ikon da ekle.
 
@@ -165,7 +165,7 @@ Oturumda yaptığın tasarım düzeltmelerini kalıcı kural yapmak için `/lear
 
 `/dev/not-karti` sayfası (sadece geliştirmede, üretimde 404) `<NoteCard>`'ı demo, en kötü, boş, tek ve 1.000 satır verisiyle gösterir. Veri: `src/components/ui/__fixtures__/notes.ts`. Kartı değiştiren herkes PR açmadan önce bu sayfaya 320px genişlikte ve 200% yazı boyutunda bakar. Yeni bir liste/kart bileşeni yazılırsa aynı düzenle kendi test sayfası eklenir.
 
-Not: `globals.css`'e yeni bir sınıf eklendiğinde geliştirme sunucusu (Turbopack) bazen eski CSS'i vermeye devam ediyor. Kural tarayıcıda yoksa `npm run dev`'i durdurup yeniden başlat.
+Not: `globals.css`'e yeni bir sınıf eklendiğinde geliştirme sunucusu (Turbopack) bazen eski CSS'i vermeye devam ediyor. Kural tarayıcıda yoksa `npm run dev`'i durdurup yeniden başlat; o da yetmezse `rm -rf .next/dev` ile önbelleği sil.
 
 ## Yeni bileşenlerin kullanımı
 
