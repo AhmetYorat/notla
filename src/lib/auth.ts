@@ -1,6 +1,7 @@
 // Sahibi: Kişi A
 // Hafta 0: DEV_FAKE_USER ile sahte kullanıcı. İmzalar değişmez.
 import { cache } from "react";
+import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import type { CurrentUser } from "@/lib/types";
 import { createClient } from "@/lib/supabase/server";
@@ -22,9 +23,20 @@ const FAKE_USERS: Record<"student" | "admin", CurrentUser> = {
   },
 };
 
-function getFakeUser(): CurrentUser | null {
+/**
+ * SADECE GELİŞTİRME: DEV menüsündeki rol seçicinin çerezi (Kişi D).
+ * DEV_FAKE_USER tanımlıyken geçerli; değeri student | admin | misafir.
+ * Sabit adı/değerleri src/lib/dev-role.ts ile aynı.
+ */
+const DEV_ROLE_COOKIE = "notla-dev-rol";
+
+/**
+ * Sahte kullanıcı. undefined: sahte mod kapalı (gerçek giriş).
+ * null: sahte modda "misafir" (giriş yapmamış gibi).
+ */
+async function getFakeUser(): Promise<CurrentUser | null | undefined> {
   const flag = process.env.DEV_FAKE_USER;
-  if (!flag) return null;
+  if (!flag) return undefined;
 
   // Güvenlik: sahte kullanıcı üretimde asla çalışmamalı.
   if (process.env.NODE_ENV === "production") {
@@ -35,13 +47,18 @@ function getFakeUser(): CurrentUser | null {
   if (flag !== "student" && flag !== "admin") {
     throw new Error('DEV_FAKE_USER "student" veya "admin" olmalı.');
   }
+
+  // DEV menüsünden seçilen rol, .env'deki varsayılanı ezer.
+  const picked = (await cookies()).get(DEV_ROLE_COOKIE)?.value;
+  if (picked === "misafir") return null;
+  if (picked === "student" || picked === "admin") return FAKE_USERS[picked];
   return FAKE_USERS[flag];
 }
 
 /** Giriş yapmış kullanıcı; yoksa null. */
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
-  const fake = getFakeUser();
-  if (fake) return fake;
+  const fake = await getFakeUser();
+  if (fake !== undefined) return fake;
 
   // TODO(A): gerçek yolu geliştir (hata durumları, profil yoksa vb.)
   const supabase = await createClient();

@@ -105,6 +105,8 @@ Giriş sistemi (Kişi A'nın işi) bitene kadar herkes **sahte bir kullanıcıyl
 
 Değiştirdikten sonra `npm run dev`'i durdurup yeniden başlat.
 
+**Hızlı geçiş:** Sunucuyu yeniden başlatmadan rol değiştirmek için üst menüdeki **DEV** düğmesini aç, en üstteki **Öğrenci / Admin / Misafir** seçicisini kullan. Seçim tarayıcında çerezle saklanır ve `.env.local`'deki değeri ezer (`DEV_FAKE_USER` dolu olmalı). **Misafir** giriş yapmamış biri gibidir. Yetkiyle ilgili bir PR'ı onaylamadan önce üç rolde de bak.
+
 Notlar, dersler ve raporlar da şimdilik **sahte veriden** gelir (`seed/fixtures/`). Fonksiyonların imzaları gerçeği gelince de aynı kalacak, yani yazdığın kod değişmeyecek (bkz. [PLAN §5](docs/PLAN.md)).
 
 > Güvenlik: sahte kullanıcı yalnızca geliştirmede çalışır. Üretimde `DEV_FAKE_USER` tanımlıysa uygulama bilerek hata verir.
@@ -248,7 +250,7 @@ Docker Desktop açık mı? `docker info` komutu hata vermeden çalışmalı. Aç
 `.env.local` dosyan var mı ve `NEXT_PUBLIC_SUPABASE_URL` dolu mu? `DEV_FAKE_USER` değeri sadece `student` ya da `admin` olabilir.
 
 **`/admin` 404 veriyor**
-Normal: öğrenci olarak admin sayfaları bilerek "bulunamadı" der. `DEV_FAKE_USER=admin` yap ve sunucuyu yeniden başlat.
+Normal: öğrenci olarak admin sayfaları bilerek "bulunamadı" der. DEV menüsünden rolü **Admin** yap (ya da `DEV_FAKE_USER=admin` yapıp sunucuyu yeniden başlat).
 
 **Port 3000 dolu**
 Next otomatik olarak 3001'e geçer; terminalde yazan adresi kullan.
